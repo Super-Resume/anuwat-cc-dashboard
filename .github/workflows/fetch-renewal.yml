@@ -20,9 +20,12 @@ jobs:
           DATE=$(TZ="Asia/Bangkok" date +"%d/%m/%Y")
           curl -s \
             -H "Cookie: ${{ secrets.SITE_COOKIES }}" \
-            -H "User-Agent: Mozilla/5.0" \
-            "https://aecall.superresume.com/ae/saleForecastReceivedByTrainer.jsp?date=${DATE}&type=current" \
-            -o "Renewal_$(TZ='Asia/Bangkok' date +'%b%Y').html"
+            -H "User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36" \
+            -H "Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8" \
+            -H "Accept-Language: th,en;q=0.9" \
+            -H "Referer: https://aecall.superresume.com/" \
+            "https://aecall.superresume.com/ae/saleForecastReceivedByTrainer.jsp?date=25/03/2026&type=current" \
+            -o "Renewal_Mar2026.html"
 
       - name: Commit and push
         run: |
