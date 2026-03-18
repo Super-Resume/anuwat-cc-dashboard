@@ -1793,7 +1793,6 @@
               <th style="text-align:center;">Usage%</th>
               <th style="text-align:center;">Post 1M</th>
               <th style="text-align:center;">Post 3M</th>
-              <th style="text-align:center;">Active Users</th>
               <th style="text-align:center;">Search%</th>
               <th style="text-align:center;">Happy</th>
               <th style="text-align:center;">Branding</th>
@@ -4045,7 +4044,7 @@ function renderHealthKPIs() {
   const avgScore = (healthData.reduce((s, d) => s + d.health_score, 0) / total).toFixed(0);
   const critical = healthData.filter(d => d.risk === 'Critical').length;
   const high = healthData.filter(d => d.risk === 'High').length;
-  const zeroUsage = healthData.filter(d => d.job_quota > 0 && d.usage_pct === 0).length;
+  const zeroUsage = healthData.filter(d => d.job_quota > 0 && d.job_quota !== 99999 && d.usage_pct === 0).length;
   const noPost3m = healthData.filter(d => d.db3m === 0).length;
 
   container.innerHTML = `
@@ -4111,14 +4110,16 @@ function renderHealthScoreHistogram() {
   if (!ctx) return;
   if (healthCharts.histogram) healthCharts.histogram.destroy();
 
-  const bins = [0,0,0,0,0,0,0,0,0,0]; // 0-10, 10-20, ..., 90-100
+  // Score is on a 0-10 scale; one bin per integer value 1-10
+  const bins = [0,0,0,0,0,0,0,0,0,0]; // index 0 = score 1, index 9 = score 10
   healthData.forEach(d => {
-    const idx = Math.min(Math.floor(d.health_score / 10), 9);
+    const idx = Math.min(Math.max(Math.round(d.health_score) - 1, 0), 9);
     bins[idx]++;
   });
 
-  const labels = ['0-10','10-20','20-30','30-40','40-50','50-60','60-70','70-80','80-90','90-100'];
-  const colors = ['#dc2626','#dc2626','#f97316','#f97316','#eab308','#eab308','#84cc16','#22c55e','#22c55e','#22c55e'];
+  const labels = ['1','2','3','4','5','6','7','8','9','10'];
+  // Critical(1-3) = red, High(4-5) = orange, Medium(6-7) = yellow, Low(8-10) = green
+  const colors = ['#dc2626','#dc2626','#dc2626','#f97316','#f97316','#eab308','#eab308','#22c55e','#22c55e','#22c55e'];
 
   healthCharts.histogram = new Chart(ctx, {
     type: 'bar',
@@ -4144,7 +4145,7 @@ function renderHealthUsageChart() {
 
   const groups = { 'ไม่ใช้ (0%)': 0, '1-30%': 0, '30-50%': 0, '50-70%': 0, '70-100%': 0, '>100%': 0 };
   healthData.forEach(d => {
-    if (d.job_quota === 0) return;
+    if (d.job_quota === 0 || d.job_quota === 99999) return; // skip zero-quota and unlimited
     const p = d.usage_pct;
     if (p === 0) groups['ไม่ใช้ (0%)']++;
     else if (p <= 30) groups['1-30%']++;
@@ -4217,6 +4218,7 @@ function applyHealthFilters() {
     if (happyFilter && (d.happy_flag || 'ยังไม่รู้') !== happyFilter) return false;
     if (searchFilter && !d.company.toLowerCase().includes(searchFilter)) return false;
     if (usageFilter) {
+      if (d.job_quota === 99999) return false; // unlimited accounts excluded from usage filter
       if (usageFilter === 'zero' && d.usage_pct !== 0) return false;
       if (usageFilter === 'low' && (d.usage_pct === 0 || d.usage_pct >= 30)) return false;
       if (usageFilter === 'mid' && (d.usage_pct < 30 || d.usage_pct >= 70)) return false;
@@ -4243,8 +4245,9 @@ function renderHealthTable() {
 
   pageData.forEach((d, i) => {
     const riskClass = 'risk-' + d.risk.toLowerCase();
-    const scoreColor = d.health_score >= 70 ? '#22c55e' : d.health_score >= 45 ? '#eab308' : d.health_score >= 25 ? '#f97316' : '#dc2626';
-    const usageColor = d.usage_pct === 0 ? '#ef4444' : d.usage_pct < 30 ? '#f97316' : d.usage_pct < 70 ? '#eab308' : '#22c55e';
+    const scoreColor = d.health_score >= 8 ? '#22c55e' : d.health_score >= 6 ? '#eab308' : d.health_score >= 4 ? '#f97316' : '#dc2626';
+    const isUnlimited = d.job_quota === 99999;
+    const usageColor = isUnlimited ? '#6b7280' : d.usage_pct === 0 ? '#ef4444' : d.usage_pct < 30 ? '#f97316' : d.usage_pct < 70 ? '#eab308' : '#22c55e';
 
     const happyIcon = d.happy_flag === 'Happy ต่อแน่' ? '😊' : d.happy_flag === '50/50' ? '😐' : d.happy_flag === 'ไม่ Happy' ? '😟' : '❓';
 
@@ -4253,19 +4256,18 @@ function renderHealthTable() {
       <td style="color:#9ca3af;">${start + i + 1}</td>
       <td><span class="risk-badge ${riskClass}">${d.risk}</span></td>
       <td>
-        <span class="score-bar"><span class="score-fill" style="width:${d.health_score}%; background:${scoreColor};"></span></span>
-        <span style="font-weight:600; font-size:12px; color:${scoreColor};">${d.health_score}</span>
+        <span class="score-bar"><span class="score-fill" style="width:${d.health_score * 10}%; background:${scoreColor};"></span></span>
+        <span style="font-weight:600; font-size:12px; color:${scoreColor};">${d.health_score}/10</span>
       </td>
       <td><a href="${d.link}" target="_blank" style="color:#0ea5e9; text-decoration:none; font-weight:500;">${d.company.length > 35 ? d.company.substring(0, 35) + '...' : d.company}</a></td>
       <td>${d.cc}</td>
       <td style="text-align:center; font-weight:600;">${d.grade}</td>
       <td style="text-align:right;">${formatCurrency(d.price)}</td>
-      <td style="text-align:center;">${d.job_quota}</td>
+      <td style="text-align:center;">${isUnlimited ? '∞' : d.job_quota}</td>
       <td style="text-align:center;">${d.job_usage}</td>
-      <td style="text-align:center; font-weight:700; color:${usageColor};">${d.usage_pct}%</td>
+      <td style="text-align:center; font-weight:700; color:${usageColor};">${isUnlimited ? '<span style="font-size:11px; color:#6b7280;">Unlimited</span>' : d.usage_pct + '%'}</td>
       <td style="text-align:center; ${d.db1m === 0 ? 'color:#ef4444;' : ''}">${d.db1m}</td>
       <td style="text-align:center; ${d.db3m === 0 ? 'color:#ef4444;' : ''}">${d.db3m}</td>
-      <td style="text-align:center;">${d.active_user}</td>
       <td style="text-align:center; color:${d.search_pct === 0 ? '#ef4444' : '#22c55e'};">${d.search_pct}%</td>
       <td style="text-align:center; font-size:16px;" title="${d.happy_flag}">${happyIcon}</td>
       <td style="text-align:center;"><span style="padding:2px 8px; border-radius:10px; font-size:10px; font-weight:700; color:${
@@ -4324,7 +4326,7 @@ function exportHealthCSV() {
   var data = healthFilteredData;
   if (data.length === 0) { alert('ไม่มีข้อมูลให้ Export'); return; }
   var BOM = '\uFEFF';
-  var headers = ['#','Risk','Health Score','บริษัท','Link','CC','AE','Grade','มูลค่า','Job Quota','Job Used','Usage%','Post 1M','Post 3M','Active Users','Search%','Happy Flag','Branding','Pain Point'];
+  var headers = ['#','Risk','Health Score','บริษัท','Link','CC','AE','Grade','มูลค่า','Job Quota','Job Used','Usage%','Post 1M','Post 3M','Search%','Happy Flag','Branding','Pain Point'];
   var csvRows = [headers.join(',')];
   data.forEach(function(d, i) {
     var row = [
@@ -4337,12 +4339,11 @@ function exportHealthCSV() {
       d.ae || '',
       d.grade || '',
       d.price || 0,
-      d.job_quota || 0,
+      d.job_quota === 99999 ? 'Unlimited' : (d.job_quota || 0),
       d.job_usage || 0,
-      (d.usage_pct || 0).toFixed(0),
+      d.job_quota === 99999 ? 'Unlimited' : (d.usage_pct || 0).toFixed(0),
       d.db1m || 0,
       d.db3m || 0,
-      d.active_user || 0,
       (d.search_pct || 0).toFixed(0),
       d.happy_flag || '',
       d.branding_status || '',
