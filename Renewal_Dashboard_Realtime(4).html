@@ -1587,7 +1587,8 @@
         </div>
         <button class="reset-btn" onclick="resetFilters()">Reset</button>
       </div>
-      <table>
+      <div style="overflow-x: auto; -webkit-overflow-scrolling: touch;">
+      <table style="min-width: 1600px;">
         <thead>
           <tr>
             <th class="sortable" data-col="priority"  onclick="sortColumn('priority')">Priority  <span class="sort-icon">⇅</span></th>
@@ -1607,7 +1608,6 @@
             <th>HRSay</th>
             <th>YouSay</th>
             <th>Action</th>
-            <th>Log</th>
             <th>Note</th>
           </tr>
         </thead>
@@ -1615,6 +1615,7 @@
           <!-- Dynamically populated -->
         </tbody>
       </table>
+      </div>
       <div class="pagination" id="pagination">
         <!-- Dynamically populated -->
       </div>
@@ -2665,17 +2666,11 @@
                     <td style="text-align:center"><button class="fb-btn" data-src="cc" data-idx="${start + idx}">อัพเดต</button></td>
                     ${(function(){
                         var saved = (typeof fbGetSaved === 'function') ? fbGetSaved(row.link) : {};
-                        var logBy = saved._by || '';
-                        var logAt = saved._at || '';
-                        var logCell = (logBy || logAt)
-                            ? '<div style="font-size:11px;color:#1d4ed8;font-weight:600;white-space:nowrap;">' + (logBy || '') + '</div>' +
-                              '<div style="font-size:10px;color:#6b7280;white-space:nowrap;">' + (logAt || '') + '</div>'
-                            : '<span style="color:#d1d5db;font-size:11px;">-</span>';
                         var note = saved.note || '';
                         var noteCell = note
                             ? '<span title="' + note.replace(/"/g, '&quot;') + '" style="font-size:11px;color:#374151;cursor:default;">' + (note.length > 45 ? note.substring(0,45) + '…' : note) + '</span>'
                             : '<span style="color:#d1d5db;font-size:11px;">-</span>';
-                        return '<td style="text-align:left;padding:6px 8px;">' + logCell + '</td><td style="max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + noteCell + '</td>';
+                        return '<td style="max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + noteCell + '</td>';
                     })()}
                 `;
                 tbody.appendChild(tr);
