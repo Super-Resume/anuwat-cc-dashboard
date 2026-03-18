@@ -2643,6 +2643,7 @@
 
                 const tr = document.createElement('tr');
                 tr.setAttribute('data-link', row.link);
+                tr.setAttribute('data-company', row.company);
                 tr.innerHTML = `
                     <td><span class="priority-badge priority-${priority.toLowerCase()}">${priority}</span></td>
                     <td><a href="${row.link}" class="company-link" target="_blank">${row.company}</a></td>
@@ -2668,8 +2669,8 @@
                     <td style="text-align:center; font-size:12px;">${row.yousay_score > 0 ? '⭐' + row.yousay_score : '-'}</td>
                     <td style="text-align:center"><button class="fb-btn" data-src="cc" data-idx="${start + idx}">อัพเดต</button></td>
                     ${(function(){
-                        var saved = (typeof fbGetSaved === 'function') ? fbGetSaved(row.link) : {};
-                        var note = saved.note || '';
+                        var latest = (typeof fbGetLatestLog === 'function') ? fbGetLatestLog(row.company) : null;
+                        var note = (latest && latest.note) || '';
                         var noteCell = note
                             ? '<span style="font-size:11px;color:#374151;">' + note + '</span>'
                             : '<span style="color:#d1d5db;font-size:11px;">-</span>';
@@ -6341,6 +6342,21 @@ function fbGetSaved(link) {
   return fbStore[link] || fbStore[fbSafeKey(link)] || {};
 }
 
+// Returns the most recent non-deleted fbLogStore entry for a given company name
+function fbGetLatestLog(company) {
+  if (!company || typeof fbLogStore === 'undefined' || !fbLogStore.length) return null;
+  var matches = fbLogStore.filter(function(e) { return e.company === company; });
+  if (!matches.length) return null;
+  // Sort: prefer entries with a numeric timestamp, fall back to string 'at'
+  matches.sort(function(a, b) {
+    var ta = a.timestamp > 0 ? a.timestamp : 0;
+    var tb = b.timestamp > 0 ? b.timestamp : 0;
+    if (ta !== tb) return tb - ta;
+    return (b.at || '').localeCompare(a.at || '');
+  });
+  return matches[0];
+}
+
 function fbMarkRow(link, by, at) {
   // link may be an original URL (local save) or a safeKey (after Firebase sync)
   var safeKey = fbSafeKey(link);
@@ -6363,12 +6379,28 @@ function fbMarkRow(link, by, at) {
 }
 
 function fbRemarkAllRows() {
-  if (typeof fbStore === 'undefined') return;
-  for (var link in fbStore) {
-    if (fbStore[link] && fbStore[link]._by) {
-      fbMarkRow(link, fbStore[link]._by, fbStore[link]._at);
+  // Drive badges from fbLogStore (latest non-deleted entry per company)
+  // Falls back to fbStore if no log entries exist for a company
+  document.querySelectorAll('tr[data-company]').forEach(function(row) {
+    var company = row.getAttribute('data-company');
+    var link = row.getAttribute('data-link') || '';
+    var latest = fbGetLatestLog(company);
+    var existing = row.querySelector('.fb-saved-badge');
+    if (latest) {
+      if (!existing) {
+        var btn = row.querySelector('.fb-btn');
+        if (btn) {
+          existing = document.createElement('span');
+          existing.className = 'fb-saved-badge';
+          btn.parentNode.insertBefore(existing, btn.nextSibling);
+        }
+      }
+      if (existing) existing.textContent = '✓ ' + (latest.by || '') + ' ' + (latest.at || '');
+    } else {
+      // No log entry — remove badge if present
+      if (existing) existing.remove();
     }
-  }
+  });
 }
 
 function fbToggleLog() {
