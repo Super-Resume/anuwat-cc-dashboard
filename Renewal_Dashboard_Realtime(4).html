@@ -1588,6 +1588,7 @@
           <input type="text" class="filter-search" id="filter-search" placeholder="Search company..." onkeyup="applyFilters()">
         </div>
         <button class="reset-btn" onclick="resetFilters()">Reset</button>
+        <button onclick="exportCriticalCSV()" style="padding:6px 16px;background:linear-gradient(135deg,#059669,#047857);color:white;border:none;border-radius:6px;cursor:pointer;font-family:'Sarabun',sans-serif;font-size:13px;font-weight:600;white-space:nowrap;">📥 Export CSV <span id="critical-export-count" style="font-size:11px;opacity:0.9;"></span></button>
       </div>
       <div style="overflow-x: auto; -webkit-overflow-scrolling: touch;">
       <table style="min-width: 1600px;">
@@ -2734,6 +2735,45 @@
                 if (icon) icon.textContent = '⇅';
             });
             applyFilters();
+        }
+
+        function exportCriticalCSV() {
+            var data = filteredData || [];
+            var cntEl = document.getElementById('critical-export-count');
+            if (data.length === 0) { alert('ไม่มีข้อมูลให้ Export'); return; }
+            var BOM = '\uFEFF';
+            var headers = ['Priority','Company','CC','AE','Grade','Price','Expire','Days','CC Feedback','AE Feedback','Potential','Potential Updated','Segment','Job Range','HRSay','YouSay','Note'];
+            var csvRows = [headers.join(',')];
+            data.forEach(function(row) {
+                var saved = (typeof fbGetSaved === 'function') ? fbGetSaved(row.link) : {};
+                var note = (saved.note || '').replace(/"/g, '""');
+                var r = [
+                    '"' + calculatePriority(row.expire_month) + '"',
+                    '"' + (row.company || '').replace(/"/g, '""') + '"',
+                    '"' + (row.cc || '') + '"',
+                    '"' + (row.ae || '') + '"',
+                    '"' + (row.grade || '') + '"',
+                    row.price || 0,
+                    '"' + getExpireDateStr(row) + '"',
+                    getDaysToExpireFull(row),
+                    '"' + (row.last_feedback_cc || '') + '"',
+                    '"' + (row.last_feedback_ae || '') + '"',
+                    '"' + (row.potential_status || '') + '"',
+                    '"' + (row.potential_date || '') + '"',
+                    '"' + calculateSegment(row).label + '"',
+                    '"' + calculateJobRange(row) + '"',
+                    '"' + (row.hrsay_pkg || '') + '"',
+                    row.yousay_score || 0,
+                    '"' + note + '"'
+                ];
+                csvRows.push(r.join(','));
+            });
+            var blob = new Blob([BOM + csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+            var a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'Critical_Action_Items_' + new Date().toISOString().slice(0, 10) + '.csv';
+            a.click();
+            if (cntEl) cntEl.textContent = '(' + data.length + ' rows)';
         }
 
         // ===== HAPPY FLAG DONUT CHART (Tab 1) =====
