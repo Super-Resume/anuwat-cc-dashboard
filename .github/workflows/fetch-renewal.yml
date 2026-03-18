@@ -1,0 +1,31 @@
+name: Daily Renewal Data Fetch
+
+on:
+  schedule:
+    - cron: '0 1 * * *'
+  workflow_dispatch:
+
+jobs:
+  fetch-and-save:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Fetch renewal HTML
+        run: |
+          DATE=$(TZ="Asia/Bangkok" date +"%d/%m/%Y")
+          curl -s \
+            -H "Cookie: ${{ secrets.SITE_COOKIES }}" \
+            -H "User-Agent: Mozilla/5.0" \
+            "https://aecall.superresume.com/ae/saleForecastReceivedByTrainer.jsp?date=${DATE}&type=current" \
+            -o "Renewal_$(TZ='Asia/Bangkok' date +'%b%Y').html"
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add "Renewal_*.html"
+          git diff --cached --quiet || git commit -m "Auto-update: Renewal data $(TZ='Asia/Bangkok' date +'%d %b %Y')"
+          git push
