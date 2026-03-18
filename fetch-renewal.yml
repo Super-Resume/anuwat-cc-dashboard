@@ -2,8 +2,8 @@ name: Daily Renewal Data Fetch
 
 on:
   schedule:
-    - cron: '0 1 * * *'  # Runs daily at 1:00 AM UTC (8:00 AM Bangkok)
-  workflow_dispatch:       # Allows manual trigger from GitHub UI
+    - cron: '0 1 * * *'
+  workflow_dispatch:
 
 jobs:
   fetch-and-save:
