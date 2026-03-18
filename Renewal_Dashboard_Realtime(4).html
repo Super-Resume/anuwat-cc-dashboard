@@ -4018,7 +4018,11 @@ function initializeHealth() {
   renderBrandingStatusDonut();
   renderHRSayPipelineChart();
   renderBrandingKPIs();
-  healthFilteredData = healthData.slice();
+  const riskOrder = { 'Critical': 0, 'High': 1, 'Medium': 2, 'Low': 3 };
+  healthFilteredData = healthData.slice().sort((a, b) => {
+    const rd = (riskOrder[a.risk] ?? 4) - (riskOrder[b.risk] ?? 4);
+    return rd !== 0 ? rd : a.health_score - b.health_score;
+  });
   healthCurrentPage = 1;
   renderHealthTable();
   renderHealthPagination();
@@ -4045,7 +4049,7 @@ function renderHealthKPIs() {
   const critical = healthData.filter(d => d.risk === 'Critical').length;
   const high = healthData.filter(d => d.risk === 'High').length;
   const zeroUsage = healthData.filter(d => d.job_quota > 0 && d.job_quota !== 99999 && d.usage_pct === 0).length;
-  const noPost3m = healthData.filter(d => d.db3m === 0).length;
+  const noPost3m = healthData.filter(d => d.job_quota > 0 && d.db3m === 0).length;
 
   container.innerHTML = `
     <div class="health-kpi-card">
@@ -4054,7 +4058,7 @@ function renderHealthKPIs() {
     </div>
     <div class="health-kpi-card">
       <div class="health-kpi-label">Health Score เฉลี่ย</div>
-      <div class="health-kpi-value" style="color: ${avgScore >= 60 ? '#22c55e' : avgScore >= 40 ? '#f59e0b' : '#ef4444'};">${avgScore}/100</div>
+      <div class="health-kpi-value" style="color: ${avgScore >= 8 ? '#22c55e' : avgScore >= 6 ? '#f59e0b' : '#ef4444'};">${avgScore}/10</div>
     </div>
     <div class="health-kpi-card">
       <div class="health-kpi-label">Critical + High Risk</div>
@@ -4210,6 +4214,7 @@ function applyHealthFilters() {
   const happyFilter = document.getElementById('health-filter-happy').value;
   const searchFilter = document.getElementById('health-search').value.toLowerCase();
 
+  const _riskOrder = { 'Critical': 0, 'High': 1, 'Medium': 2, 'Low': 3 };
   healthFilteredData = healthData.filter(d => {
     if (riskFilter && d.risk !== riskFilter) return false;
     if (ccFilter && d.cc !== ccFilter) return false;
@@ -4227,6 +4232,10 @@ function applyHealthFilters() {
     return true;
   });
 
+  healthFilteredData.sort((a, b) => {
+    const rd = (_riskOrder[a.risk] ?? 4) - (_riskOrder[b.risk] ?? 4);
+    return rd !== 0 ? rd : a.health_score - b.health_score;
+  });
   healthCurrentPage = 1;
   renderHealthTable();
   renderHealthPagination();
@@ -4266,9 +4275,9 @@ function renderHealthTable() {
       <td style="text-align:center;">${isUnlimited ? '∞' : d.job_quota}</td>
       <td style="text-align:center;">${d.job_usage}</td>
       <td style="text-align:center; font-weight:700; color:${usageColor};">${isUnlimited ? '<span style="font-size:11px; color:#6b7280;">Unlimited</span>' : d.usage_pct + '%'}</td>
-      <td style="text-align:center; ${d.db1m === 0 ? 'color:#ef4444;' : ''}">${d.db1m}</td>
-      <td style="text-align:center; ${d.db3m === 0 ? 'color:#ef4444;' : ''}">${d.db3m}</td>
-      <td style="text-align:center; color:${d.search_pct === 0 ? '#ef4444' : '#22c55e'};">${d.search_pct}%</td>
+      <td style="text-align:center; ${d.job_quota > 0 && d.db1m === 0 ? 'color:#ef4444;' : ''}">${d.db1m}</td>
+      <td style="text-align:center; ${d.job_quota > 0 && d.db3m === 0 ? 'color:#ef4444;' : ''}">${d.db3m}</td>
+      <td style="text-align:center; color:${d.search_quota > 0 && d.search_pct === 0 ? '#ef4444' : d.search_quota === 0 ? '#9ca3af' : '#22c55e'};">${d.search_quota === 0 ? '-' : d.search_pct + '%'}</td>
       <td style="text-align:center; font-size:16px;" title="${d.happy_flag}">${happyIcon}</td>
       <td style="text-align:center;"><span style="padding:2px 8px; border-radius:10px; font-size:10px; font-weight:700; color:${
         d.branding_status === 'Premium' ? '#7c3aed' : d.branding_status === 'Active' ? '#2563eb' : d.branding_status === 'Free Only' ? '#6b7280' : '#d1d5db'
@@ -4404,8 +4413,8 @@ function renderHRSayPipelineChart() {
     }
   });
 
-  const order = ['received', 'high potential this month', 'potential this month', 'high potential next month', 'potential next month', 'interesting', 'failed'];
-  const colors = ['#22c55e', '#16a34a', '#84cc16', '#059669', '#34d399', '#f59e0b', '#ef4444'];
+  const order = ['received', 'high potential this month', 'potential this month', 'high potential next month', 'potential next month', 'waiting today', 'waiting tomorrow', 'waiting this week', 'interesting', 'failed'];
+  const colors = ['#22c55e', '#16a34a', '#84cc16', '#059669', '#34d399', '#06b6d4', '#0891b2', '#0e7490', '#f59e0b', '#ef4444'];
   const labels = order.filter(k => statuses[k]);
   const data = labels.map(k => statuses[k]);
   const bgColors = labels.map(k => colors[order.indexOf(k)]);
@@ -4436,9 +4445,12 @@ function renderBrandingKPIs() {
   const freeOnly = healthData.filter(d => d.branding_status === 'Free Only').length;
   const noBrand = healthData.filter(d => d.branding_status === 'None').length;
   const received = healthData.filter(d => d.hrsay_potential === 'received').length;
-  const interesting = healthData.filter(d => d.hrsay_potential === 'interesting').length;
-  const potentialThisMonth = healthData.filter(d => d.hrsay_potential && d.hrsay_potential.includes('potential') && d.hrsay_potential.includes('this month')).length;
-  const totalPipelineVal = healthData.reduce((s,d) => s + (d.hrsay_potential_val || 0), 0);
+  // Active pipeline: everything except received, failed, N/A, and empty
+  const activePipelineStatuses = ['high potential this month', 'potential this month', 'high potential next month', 'potential next month', 'waiting today', 'waiting tomorrow', 'waiting this week', 'interesting'];
+  const activePipeline = healthData.filter(d => activePipelineStatuses.includes(d.hrsay_potential)).length;
+  const totalPipelineVal = healthData
+    .filter(d => activePipelineStatuses.includes(d.hrsay_potential))
+    .reduce((s,d) => s + (d.hrsay_potential_val || 0), 0);
 
   container.innerHTML = `
     <div class="health-kpi-card" style="border-left: 4px solid #7c3aed;">
@@ -4454,11 +4466,12 @@ function renderBrandingKPIs() {
     <div class="health-kpi-card" style="border-left: 4px solid #22c55e;">
       <div class="health-kpi-label">HRSay Received</div>
       <div class="health-kpi-value" style="color:#22c55e;">${received}</div>
+      <div style="font-size:11px;color:#6b7280;">ซื้อแล้ว</div>
     </div>
     <div class="health-kpi-card" style="border-left: 4px solid #3b82f6;">
-      <div class="health-kpi-label">Interesting + Potential</div>
-      <div class="health-kpi-value" style="color:#3b82f6;">${interesting + potentialThisMonth}</div>
-      <div style="font-size:11px;color:#6b7280;">Pipeline: ${formatCurrency(totalPipelineVal)}</div>
+      <div class="health-kpi-label">Active Pipeline</div>
+      <div class="health-kpi-value" style="color:#3b82f6;">${activePipeline}</div>
+      <div style="font-size:11px;color:#6b7280;">มูลค่า: ${formatCurrency(totalPipelineVal)}</div>
     </div>
   `;
 }
@@ -5042,7 +5055,7 @@ function renderAlignAttentionTable() {
     html += '<tr>';
     html += '<td style="padding:8px; color:#9ca3af;">' + (start + i + 1) + '</td>';
     html += '<td><span style="background:' + riskBg + '; color:white; padding:2px 8px; border-radius:10px; font-size:11px;">' + d.risk + '</span></td>';
-    html += '<td style="text-align:center; font-weight:600;">' + d.health_score + '</td>';
+    html += '<td style="text-align:center; font-weight:600;">' + d.health_score + '/10</td>';
     html += '<td style="padding:8px;">';
     if (d.link) html += '<a href="' + d.link + '" target="_blank" style="color:#3b82f6; text-decoration:none;">' + d.company + '</a>';
     else html += d.company;
@@ -5050,7 +5063,7 @@ function renderAlignAttentionTable() {
     html += '<td>' + d.cc + '</td>';
     html += '<td>' + d.ae + '</td>';
     html += '<td style="text-align:right;">' + formatCurrency(d.price) + '</td>';
-    html += '<td style="text-align:center;">' + d.usage_pct.toFixed(0) + '%</td>';
+    html += '<td style="text-align:center;">' + (d.job_quota === 99999 ? 'Unlimited' : d.usage_pct.toFixed(0) + '%') + '</td>';
     html += '<td style="text-align:center;">' + d.happy_flag + '</td>';
     html += '<td style="font-size:12px;">';
     d.issues.forEach(function(issue) {
