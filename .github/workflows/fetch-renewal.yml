@@ -14,11 +14,6 @@ jobs:
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
-      ...
-
-    steps:
-      - name: Checkout repo
-        uses: actions/checkout@v4
 
       - name: Fetch renewal HTML
         run: |
