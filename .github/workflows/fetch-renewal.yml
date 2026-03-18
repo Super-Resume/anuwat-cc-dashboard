@@ -2,7 +2,7 @@ name: Daily Renewal Data Fetch
 
 on:
   schedule:
-    - cron: '0 1 * * *'
+    - cron: '0 18 * * *'   # ✅ 6pm UTC = 1am Bangkok
   workflow_dispatch:
 
 jobs:
