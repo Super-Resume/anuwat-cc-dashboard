@@ -796,109 +796,6 @@
             </div>
         </div>
 
-        <!-- SECTION 5: Critical Action Table -->
-        <div class="section">
-            <div class="section-title">Critical Action Items</div>
-            <div class="table-wrapper">
-                <div class="table-controls">
-                    <div class="filter-group">
-                        <label class="filter-label">CC:</label>
-                        <select class="filter-select" id="filter-cc" onchange="applyFilters()">
-                            <option value="">All</option>
-                            <option value="Hatairat">Hatairat</option>
-                            <option value="Nattadit">Nattadit</option>
-                            <option value="Onin">Onin</option>
-                            <option value="Pattaraporn">Pattaraporn</option>
-                        </select>
-                    </div>
-                    <div class="filter-group">
-                        <label class="filter-label">AE:</label>
-                        <select class="filter-select" id="filter-ae" onchange="applyFilters()">
-                            <option value="">All</option>
-                        </select>
-                    </div>
-                    <div class="filter-group">
-                        <label class="filter-label">Priority:</label>
-                        <select class="filter-select" id="filter-priority" onchange="applyFilters()">
-                            <option value="">All</option>
-                            <option value="P1">P1 (Overdue)</option>
-                            <option value="P2">P2 (This Month)</option>
-                            <option value="P3">P3 (60 Days)</option>
-                            <option value="P4">P4 (60-90 Days)</option>
-                            <option value="P5">P5 (Later)</option>
-                        </select>
-                    </div>
-                    <div class="filter-group">
-                        <label class="filter-label">Grade:</label>
-                        <select class="filter-select" id="filter-grade" onchange="applyFilters()">
-                            <option value="">All</option>
-                            <option value="A">A</option>
-                            <option value="B">B</option>
-                            <option value="C">C</option>
-                            <option value="D">D</option>
-                        </select>
-                    </div>
-                    <div class="filter-group">
-                        <label class="filter-label">Segment:</label>
-                        <select class="filter-select" id="filter-segment" onchange="applyFilters()">
-                            <option value="">All</option>
-                            <option value="7 Expired/Job=100%">7 Expired/Job=100%</option>
-                            <option value="6 SSD/70%≤Job<99%">6 SSD/70%≤Job&lt;99%</option>
-                            <option value="5 BeforeSSD1m/60%≤Job<70%">5 BeforeSSD1m/60%≤Job&lt;70%</option>
-                            <option value="4 BeforeSSD2-3m">4 BeforeSSD2-3m</option>
-                            <option value="3 Halfway/40%≤Job<59%">3 Halfway/40%≤Job&lt;59%</option>
-                            <option value="2 BeforeHalfway">2 BeforeHalfway</option>
-                            <option value="1 Greeting">1 Greeting</option>
-                            <option value="9 PkgNotYetStart">9 PkgNotYetStart</option>
-                            <option value="8 Uncategorized">8 Uncategorized</option>
-                        </select>
-                    </div>
-                    <div class="filter-group">
-                        <label class="filter-label">Job Range:</label>
-                        <select class="filter-select" id="filter-jobrange" onchange="applyFilters()">
-                            <option value="">All</option>
-                            <option value="6. Unlimited">6. Unlimited</option>
-                            <option value="5. 50up">5. 50up</option>
-                            <option value="4. 20-49">4. 20-49</option>
-                            <option value="3. 10-19">3. 10-19</option>
-                            <option value="2. 5-9">2. 5-9</option>
-                            <option value="1. 1-4">1. 1-4</option>
-                            <option value="0">0</option>
-                        </select>
-                    </div>
-                    <div class="filter-group">
-                        <input type="text" class="filter-search" id="filter-search" placeholder="Search company..." onkeyup="applyFilters()">
-                    </div>
-                    <button class="reset-btn" onclick="resetFilters()">Reset</button>
-                </div>
-                <table>
-                    <thead>
-                        <tr>
-                            <th class="sortable" data-col="priority"   onclick="sortColumn('priority')">Priority   <span class="sort-icon">⇅</span></th>
-                            <th class="sortable" data-col="company"    onclick="sortColumn('company')">Company    <span class="sort-icon">⇅</span></th>
-                            <th>CC</th>
-                            <th>AE</th>
-                            <th class="sortable" data-col="grade"      onclick="sortColumn('grade')">Grade      <span class="sort-icon">⇅</span></th>
-                            <th class="sortable" data-col="price"      onclick="sortColumn('price')">Price      <span class="sort-icon">⇅</span></th>
-                            <th class="sortable" data-col="expire"     onclick="sortColumn('expire')">Expire     <span class="sort-icon">⇅</span></th>
-                            <th class="sortable" data-col="days"       onclick="sortColumn('days')">Days       <span class="sort-icon">⇅</span></th>
-                            <th>CC Feedback</th>
-                            <th>AE Feedback</th>
-                            <th>Potential</th>
-                            <th class="sortable" data-col="segment"    onclick="sortColumn('segment')">Segment    <span class="sort-icon">⇅</span></th>
-                            <th class="sortable" data-col="jobrange"   onclick="sortColumn('jobrange')">Job Range  <span class="sort-icon">⇅</span></th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
-                    <tbody id="table-body">
-                        <!-- Dynamically populated -->
-                    </tbody>
-                </table>
-                <div class="pagination" id="pagination">
-                    <!-- Dynamically populated -->
-                </div>
-            </div>
-        </div>
     </div>
 
     <!-- TAB 2: AE View (Placeholder) -->
@@ -1615,103 +1512,110 @@
     </div>
   </div>
 
-  <!-- Priority Customer List -->
-  <div style="margin-bottom: 32px;">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-      <h3 style="font-size: 16px; font-weight: 700; margin: 0; color: #1f2937;">รายการลูกค้าลำดับความสำคัญ</h3>
-      <button onclick="exportActionPriorityCSV()" style="padding: 8px 20px; border-radius: 8px; border: none; background: linear-gradient(135deg, #059669, #047857); color: white; font-weight: 700; cursor: pointer; font-family: 'Sarabun', sans-serif; font-size: 14px; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 6px rgba(5,150,105,0.3);">
-        📥 Export CSV <span id="action-export-count" style="font-size: 12px; opacity: 0.9;"></span>
-      </button>
-    </div>
-
-    <!-- Filters -->
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 16px;">
-      <div>
-        <label style="font-size: 12px; font-weight: 600; color: #666; display: block; margin-bottom: 4px;">CC</label>
-        <select id="action-filter-cc" onchange="applyActionFilters()" style="width: 100%; padding: 8px; border: 1px solid #d1d5db; border-radius: 4px; font-size: 13px;">
-          <option value="">ทั้งหมด</option>
-        </select>
+  <!-- Critical Action Items -->
+  <div class="section" style="margin-bottom: 32px;">
+    <div class="section-title">Critical Action Items</div>
+    <div class="table-wrapper">
+      <div class="table-controls">
+        <div class="filter-group">
+          <label class="filter-label">CC:</label>
+          <select class="filter-select" id="filter-cc" onchange="applyFilters()">
+            <option value="">All</option>
+            <option value="Hatairat">Hatairat</option>
+            <option value="Nattadit">Nattadit</option>
+            <option value="Onin">Onin</option>
+            <option value="Pattaraporn">Pattaraporn</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label class="filter-label">AE:</label>
+          <select class="filter-select" id="filter-ae" onchange="applyFilters()">
+            <option value="">All</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label class="filter-label">Priority:</label>
+          <select class="filter-select" id="filter-priority" onchange="applyFilters()">
+            <option value="">All</option>
+            <option value="P1">P1 (Overdue)</option>
+            <option value="P2">P2 (This Month)</option>
+            <option value="P3">P3 (60 Days)</option>
+            <option value="P4">P4 (60-90 Days)</option>
+            <option value="P5">P5 (Later)</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label class="filter-label">Grade:</label>
+          <select class="filter-select" id="filter-grade" onchange="applyFilters()">
+            <option value="">All</option>
+            <option value="A">A</option>
+            <option value="B">B</option>
+            <option value="C">C</option>
+            <option value="D">D</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label class="filter-label">Segment:</label>
+          <select class="filter-select" id="filter-segment" onchange="applyFilters()">
+            <option value="">All</option>
+            <option value="7 Expired/Job=100%">7 Expired/Job=100%</option>
+            <option value="6 SSD/70%≤Job<99%">6 SSD/70%≤Job&lt;99%</option>
+            <option value="5 BeforeSSD1m/60%≤Job<70%">5 BeforeSSD1m/60%≤Job&lt;70%</option>
+            <option value="4 BeforeSSD2-3m">4 BeforeSSD2-3m</option>
+            <option value="3 Halfway/40%≤Job<59%">3 Halfway/40%≤Job&lt;59%</option>
+            <option value="2 BeforeHalfway">2 BeforeHalfway</option>
+            <option value="1 Greeting">1 Greeting</option>
+            <option value="9 PkgNotYetStart">9 PkgNotYetStart</option>
+            <option value="8 Uncategorized">8 Uncategorized</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label class="filter-label">Job Range:</label>
+          <select class="filter-select" id="filter-jobrange" onchange="applyFilters()">
+            <option value="">All</option>
+            <option value="6. Unlimited">6. Unlimited</option>
+            <option value="5. 50up">5. 50up</option>
+            <option value="4. 20-49">4. 20-49</option>
+            <option value="3. 10-19">3. 10-19</option>
+            <option value="2. 5-9">2. 5-9</option>
+            <option value="1. 1-4">1. 1-4</option>
+            <option value="0">0</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <input type="text" class="filter-search" id="filter-search" placeholder="Search company..." onkeyup="applyFilters()">
+        </div>
+        <button class="reset-btn" onclick="resetFilters()">Reset</button>
       </div>
-      <div>
-        <label style="font-size: 12px; font-weight: 600; color: #666; display: block; margin-bottom: 4px;">AE</label>
-        <select id="action-filter-ae" onchange="applyActionFilters()" style="width: 100%; padding: 8px; border: 1px solid #d1d5db; border-radius: 4px; font-size: 13px;">
-          <option value="">ทั้งหมด</option>
-        </select>
-      </div>
-      <div>
-        <label style="font-size: 12px; font-weight: 600; color: #666; display: block; margin-bottom: 4px;">ลำดับความสำคัญ</label>
-        <select id="action-filter-priority" onchange="applyActionFilters()" style="width: 100%; padding: 8px; border: 1px solid #d1d5db; border-radius: 4px; font-size: 13px;">
-          <option value="">ทั้งหมด</option>
-          <option value="P1">P1 - ลูกค้าเสียหาย</option>
-          <option value="P2">P2 - เดือนนี้</option>
-          <option value="P3">P3 - เดือนหน้า</option>
-          <option value="P4">P4 - 2-3 เดือนข้างหน้า</option>
-        </select>
-      </div>
-      <div>
-        <label style="font-size: 12px; font-weight: 600; color: #666; display: block; margin-bottom: 4px;">เกรด</label>
-        <select id="action-filter-grade" onchange="applyActionFilters()" style="width: 100%; padding: 8px; border: 1px solid #d1d5db; border-radius: 4px; font-size: 13px;">
-          <option value="">ทั้งหมด</option>
-          <option value="A">A</option>
-          <option value="B">B</option>
-          <option value="C">C</option>
-          <option value="D">D</option>
-        </select>
-      </div>
-      <div>
-        <label style="font-size: 12px; font-weight: 600; color: #666; display: block; margin-bottom: 4px;">Happy Flag</label>
-        <select id="action-filter-happy" onchange="applyActionFilters()" style="width: 100%; padding: 8px; border: 1px solid #d1d5db; border-radius: 4px; font-size: 13px;">
-          <option value="">ทั้งหมด</option>
-          <option value="Happy ต่อแน่">😊 Happy ต่อแน่</option>
-          <option value="50/50">😐 50/50</option>
-          <option value="ไม่ Happy">😟 ไม่ Happy</option>
-          <option value="ยังไม่รู้">❓ ยังไม่รู้</option>
-        </select>
-      </div>
-      <div>
-        <label style="font-size: 12px; font-weight: 600; color: #666; display: block; margin-bottom: 4px;">ค้นหา</label>
-        <input type="text" id="action-search-company" placeholder="ชื่อบริษัท..." onkeyup="applyActionFilters()" style="width: 100%; padding: 8px; border: 1px solid #d1d5db; border-radius: 4px; font-size: 13px;">
-      </div>
-    </div>
-
-    <!-- Table -->
-    <div style="overflow-x: auto; background: white; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
-      <table id="action-priority-table" style="width: 100%; border-collapse: collapse; font-size: 13px;">
+      <table>
         <thead>
-          <tr style="background-color: #1f2937; border-bottom: 2px solid #059669;">
-            <th style="padding: 12px; text-align: left; font-weight: 600; color: #ffffff;">Priority</th>
-            <th style="padding: 12px; text-align: left; font-weight: 600; color: #ffffff;">บริษัท</th>
-            <th style="padding: 12px; text-align: left; font-weight: 600; color: #ffffff;">CC</th>
-            <th style="padding: 12px; text-align: left; font-weight: 600; color: #ffffff;">AE</th>
-            <th style="padding: 12px; text-align: left; font-weight: 600; color: #ffffff;">เกรด</th>
-            <th style="padding: 12px; text-align: right; font-weight: 600; color: #ffffff;">มูลค่า</th>
-            <th style="padding: 12px; text-align: center; font-weight: 600; color: #ffffff;">หมดอายุ</th>
-            <th style="padding: 12px; text-align: center; font-weight: 600; color: #ffffff;">วันเหลือ</th>
-            <th style="padding: 12px; text-align: center; font-weight: 600; color: #ffffff;">Feedback CC</th>
-            <th style="padding: 12px; text-align: center; font-weight: 600; color: #ffffff;">Feedback AE</th>
-            <th style="padding: 12px; text-align: center; font-weight: 600; color: #ffffff;">Potential</th>
-            <th style="padding: 12px; text-align: center; font-weight: 600; color: #ffffff;">Branding</th>
+          <tr>
+            <th class="sortable" data-col="priority"  onclick="sortColumn('priority')">Priority  <span class="sort-icon">⇅</span></th>
+            <th class="sortable" data-col="company"   onclick="sortColumn('company')">Company   <span class="sort-icon">⇅</span></th>
+            <th>CC</th>
+            <th>AE</th>
+            <th class="sortable" data-col="grade"     onclick="sortColumn('grade')">Grade     <span class="sort-icon">⇅</span></th>
+            <th class="sortable" data-col="price"     onclick="sortColumn('price')">Price     <span class="sort-icon">⇅</span></th>
+            <th class="sortable" data-col="expire"    onclick="sortColumn('expire')">Expire    <span class="sort-icon">⇅</span></th>
+            <th class="sortable" data-col="days"      onclick="sortColumn('days')">Days      <span class="sort-icon">⇅</span></th>
+            <th>CC Feedback</th>
+            <th>AE Feedback</th>
+            <th>Potential</th>
+            <th class="sortable" data-col="segment"   onclick="sortColumn('segment')">Segment   <span class="sort-icon">⇅</span></th>
+            <th class="sortable" data-col="jobrange"  onclick="sortColumn('jobrange')">Job Range <span class="sort-icon">⇅</span></th>
+            <th>Action</th>
           </tr>
         </thead>
-        <tbody id="action-priority-tbody">
-          <!-- Populated by JavaScript -->
+        <tbody id="table-body">
+          <!-- Dynamically populated -->
         </tbody>
       </table>
-    </div>
-
-    <!-- Pagination -->
-    <div id="action-pagination" style="display: flex; justify-content: center; gap: 8px; margin-top: 16px; align-items: center;">
-      <!-- Populated by JavaScript -->
+      <div class="pagination" id="pagination">
+        <!-- Dynamically populated -->
+      </div>
     </div>
   </div>
 
-  <!-- Action Summary Chart -->
-  <div style="margin-bottom: 32px;">
-    <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 16px; color: #1f2937;">สรุปการบริหารตามลำดับความสำคัญ (จำแนกตาม CC)</h3>
-    <div style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
-      <canvas id="action-chart" style="max-height: 300px;"></canvas>
-    </div>
-  </div>
 
   <!-- Happy Flag per CC -->
   <div style="margin-bottom: 32px;">
@@ -2250,20 +2154,19 @@
                 currentSort.dir = 'asc';
             }
             // Update header indicators
-            document.querySelectorAll('#tab-1 th.sortable').forEach(th => {
+            document.querySelectorAll('#tab-4 th.sortable').forEach(th => {
                 th.classList.remove('sort-asc', 'sort-desc');
                 const icon = th.querySelector('.sort-icon');
                 if (icon) icon.textContent = '⇅';
             });
-            const activeCol = document.querySelector('#tab-1 th[data-col="' + col + '"]');
+            const activeCol = document.querySelector('#tab-4 th[data-col="' + col + '"]');
             if (activeCol) {
                 activeCol.classList.add(currentSort.dir === 'asc' ? 'sort-asc' : 'sort-desc');
                 const icon = activeCol.querySelector('.sort-icon');
                 if (icon) icon.textContent = currentSort.dir === 'asc' ? '↑' : '↓';
             }
             currentPage = 1;
-            renderTable();
-            renderPagination();
+            applyFilters();
         }
 
         // ===== UTILITY FUNCTIONS =====
@@ -2274,6 +2177,25 @@
 
         function getDaysToExpire(monthStr) {
             const end = getMonthEnd(monthStr);
+            return Math.ceil((end - TODAY) / (1000 * 60 * 60 * 24));
+        }
+
+        // Returns exact expiry Date: uses pkg_end (full date) when available,
+        // otherwise falls back to last day of expire_month.
+        function getExpireDateObj(row) {
+            if (row.pkg_end) return new Date(row.pkg_end);
+            return getMonthEnd(row.expire_month);
+        }
+
+        // Returns display string: YYYY-MM-DD from pkg_end, or YYYY-MM fallback.
+        function getExpireDateStr(row) {
+            if (row.pkg_end) return row.pkg_end.substring(0, 10);
+            return row.expire_month;
+        }
+
+        // Returns days remaining using the exact expiry date.
+        function getDaysToExpireFull(row) {
+            const end = getExpireDateObj(row);
             return Math.ceil((end - TODAY) / (1000 * 60 * 60 * 24));
         }
 
@@ -2649,10 +2571,12 @@
                         case 'company':  va = a.company;      vb = b.company;      break;
                         case 'grade':    va = a.grade;        vb = b.grade;        break;
                         case 'price':    va = a.price;        vb = b.price;        break;
-                        case 'expire':   va = a.expire_month; vb = b.expire_month; break;
+                        case 'expire':
+                            va = getExpireDateObj(a).getTime();
+                            vb = getExpireDateObj(b).getTime(); break;
                         case 'days':
-                            va = getDaysToExpire(a.expire_month);
-                            vb = getDaysToExpire(b.expire_month); break;
+                            va = getDaysToExpireFull(a);
+                            vb = getDaysToExpireFull(b); break;
                         case 'segment':
                             va = calculateSegment(a).label;
                             vb = calculateSegment(b).label; break;
@@ -2689,7 +2613,7 @@
 
             pageData.forEach((row, idx) => {
                 const priority = calculatePriority(row.expire_month);
-                const days = getDaysToExpire(row.expire_month);
+                const days = getDaysToExpireFull(row);
                 const daysColor = getDaysColor(days);
                 const ccFeedbackClass = getFeedbackColor(row.last_feedback_cc);
                 const aeFeedbackClass = getFeedbackColor(row.last_feedback_ae);
@@ -2708,7 +2632,7 @@
                     <td>${row.ae || '-'}</td>
                     <td>${row.grade}</td>
                     <td>${formatCurrency(row.price)}</td>
-                    <td>${row.expire_month}</td>
+                    <td>${getExpireDateStr(row)}</td>
                     <td><span class="${daysColor}">${days}d</span></td>
                     <td><span class="feedback-date ${ccFeedbackClass}">${formatDate(row.last_feedback_cc)}</span></td>
                     <td><span class="feedback-date ${aeFeedbackClass}">${formatDate(row.last_feedback_ae)}</span></td>
@@ -2768,7 +2692,7 @@
             document.getElementById('filter-search').value = '';
             // Clear column sort
             currentSort = { col: null, dir: 'asc' };
-            document.querySelectorAll('#tab-1 th.sortable').forEach(th => {
+            document.querySelectorAll('#tab-4 th.sortable').forEach(th => {
                 th.classList.remove('sort-asc', 'sort-desc');
                 const icon = th.querySelector('.sort-icon');
                 if (icon) icon.textContent = '⇅';
@@ -3469,8 +3393,6 @@ function selectActionMonth(month, btn) {
   // Render all sections
   renderActionKPI(month);
   renderCCPortfolioCards(month);
-  actionCurrentPage = 1;
-  renderActionPriorityList(month);
   renderActionChart(month);
   renderHappyFlagCCChart();
   renderMonthlyRoadmap();
@@ -3627,11 +3549,12 @@ function renderActionPriorityList(month) {
 }
 
 function populateActionFilters() {
-  const ccSet = new Set(portfolioData.map(item => item.cc));
-  const aeSet = new Set(portfolioData.map(item => item.ae));
-
   const ccSelect = document.getElementById('action-filter-cc');
   const aeSelect = document.getElementById('action-filter-ae');
+  if (!ccSelect || !aeSelect) return;
+
+  const ccSet = new Set(portfolioData.map(item => item.cc));
+  const aeSet = new Set(portfolioData.map(item => item.ae));
 
   Array.from(ccSet).sort().forEach(cc => {
     const opt = document.createElement('option');
@@ -3649,12 +3572,20 @@ function populateActionFilters() {
 }
 
 function applyActionFilters() {
-  const ccFilter = document.getElementById('action-filter-cc').value;
-  const aeFilter = document.getElementById('action-filter-ae').value;
-  const priorityFilter = document.getElementById('action-filter-priority').value;
-  const gradeFilter = document.getElementById('action-filter-grade').value;
-  const happyFilter = document.getElementById('action-filter-happy').value;
-  const searchFilter = document.getElementById('action-search-company').value.toLowerCase();
+  const ccEl = document.getElementById('action-filter-cc');
+  const aeEl = document.getElementById('action-filter-ae');
+  const priorityEl = document.getElementById('action-filter-priority');
+  const gradeEl = document.getElementById('action-filter-grade');
+  const happyEl = document.getElementById('action-filter-happy');
+  const searchEl = document.getElementById('action-search-company');
+  if (!ccEl || !aeEl || !priorityEl || !gradeEl || !happyEl || !searchEl) return;
+
+  const ccFilter = ccEl.value;
+  const aeFilter = aeEl.value;
+  const priorityFilter = priorityEl.value;
+  const gradeFilter = gradeEl.value;
+  const happyFilter = happyEl.value;
+  const searchFilter = searchEl.value.toLowerCase();
 
   actionFilteredData = actionPriorityData.filter(item => {
     const itemHappy = item.cc_happy_flag || 'ยังไม่รู้';
@@ -3946,6 +3877,22 @@ function renderHappyFlagCCChart() {
   const ctx = canvas.getContext('2d');
   if (happyFlagCCChartInstance) happyFlagCCChartInstance.destroy();
 
+  // Filter to SSD, BeforeSSD1m, BeforeSSD2-3m segments only (date-based, using expire_month)
+  const today = TODAY;
+  function _fd(n) { return new Date(today.getFullYear(), today.getMonth() + n, 1); }
+  function _ld(n) { return new Date(today.getFullYear(), today.getMonth() + n + 1, 0); }
+  function _expEnd(item) {
+    const [y, m] = item.expire_month.split('-').map(Number);
+    return new Date(y, m, 0); // last day of expire_month
+  }
+  const happySource = portfolioData.filter(function(item) {
+    const end = _expEnd(item);
+    const isSSD        = end >= today  && end <= _ld(2);   // Seg 6
+    const isB1m        = end >= _fd(3) && end <= _ld(3);   // Seg 5
+    const isB2_3m      = end >= _fd(4) && end <= _ld(5);   // Seg 4
+    return isSSD || isB1m || isB2_3m;
+  });
+
   const ccNames = ['Hatairat', 'Nattadit', 'Onin', 'Pattaraporn'];
   const flagOrder = ['Happy ต่อแน่', '50/50', 'ไม่ Happy', 'ยังไม่รู้'];
   const flagColors = ['#22c55e', '#f59e0b', '#ef4444', '#d1d5db'];
@@ -3954,7 +3901,7 @@ function renderHappyFlagCCChart() {
     return {
       label: flag,
       data: ccNames.map(cc => {
-        return portfolioData.filter(d => d.cc === cc && (d.cc_happy_flag || 'ยังไม่รู้') === flag).length;
+        return happySource.filter(d => d.cc === cc && (d.cc_happy_flag || 'ยังไม่รู้') === flag).length;
       }),
       backgroundColor: flagColors[i],
       borderWidth: 1,
