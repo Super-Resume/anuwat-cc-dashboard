@@ -463,6 +463,8 @@
             border-radius: 4px;
             font-size: 11px;
             font-weight: 500;
+            white-space: nowrap;
+            display: inline-block;
         }
 
         .feedback-green { background: #dcfce7; color: #166534; }
@@ -2647,7 +2649,7 @@
                     <td>${row.ae || '-'}</td>
                     <td>${row.grade}</td>
                     <td>${formatCurrency(row.price)}</td>
-                    <td>${getExpireDateStr(row)}</td>
+                    <td style="white-space:nowrap;">${getExpireDateStr(row)}</td>
                     <td><span class="${daysColor}">${days}d</span></td>
                     <td><span class="feedback-date ${ccFeedbackClass}">${formatDate(row.last_feedback_cc)}</span></td>
                     <td><span class="feedback-date ${aeFeedbackClass}">${formatDate(row.last_feedback_ae)}</span></td>
