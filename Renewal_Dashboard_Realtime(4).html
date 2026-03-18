@@ -679,7 +679,74 @@
     .toast-realtime.error { border-left-color: #ef4444; }
     .firebase-setup-banner { position: fixed; top: 0; left: 0; right: 0; background: linear-gradient(135deg, #4338ca, #6366f1); color: white; padding: 12px 24px; z-index: 10001; display: flex; align-items: center; justify-content: space-between; font-size: 13px; box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
     body { padding-bottom: 40px; }
-    </style>
+    
+        /* ===== MULTI-SELECT FILTER ===== */
+        .ms-wrapper {
+            position: relative;
+            min-width: 110px;
+        }
+        .ms-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            padding: 5px 10px;
+            background: white;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            color: #374151;
+            white-space: nowrap;
+            user-select: none;
+            min-height: 32px;
+        }
+        .ms-toggle:hover { border-color: #6366f1; }
+        .ms-toggle.active-filter { border-color: #6366f1; background: #eef2ff; color: #4338ca; font-weight: 600; }
+        .ms-label { max-width: 140px; overflow: hidden; text-overflow: ellipsis; }
+        .ms-arrow { font-size: 10px; color: #9ca3af; flex-shrink: 0; }
+        .ms-dropdown {
+            display: none;
+            position: absolute;
+            top: calc(100% + 4px);
+            left: 0;
+            min-width: 160px;
+            max-height: 260px;
+            overflow-y: auto;
+            background: white;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+            z-index: 9999;
+            padding: 6px 0;
+        }
+        .ms-dropdown.open { display: block; }
+        .ms-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 14px;
+            font-size: 13px;
+            color: #374151;
+            cursor: pointer;
+            transition: background 0.1s;
+        }
+        .ms-item:hover { background: #f3f4f6; }
+        .ms-item input[type=checkbox] { accent-color: #6366f1; width: 14px; height: 14px; cursor: pointer; }
+        .ms-divider { border: none; border-top: 1px solid #e5e7eb; margin: 4px 0; }
+        .ms-select-all {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            font-size: 12px;
+            color: #6366f1;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .ms-select-all:hover { background: #f3f4f6; }
+
+        </style>
 </head>
 <body>
     <div class="header">
@@ -1521,71 +1588,114 @@
     <div class="section-title">Critical Action Items</div>
     <div class="table-wrapper">
       <div class="table-controls">
+        <!-- CC multi-select -->
         <div class="filter-group">
           <label class="filter-label">CC:</label>
-          <select class="filter-select" id="filter-cc" onchange="applyFilters()">
-            <option value="">All</option>
-            <option value="Hatairat">Hatairat</option>
-            <option value="Nattadit">Nattadit</option>
-            <option value="Onin">Onin</option>
-            <option value="Pattaraporn">Pattaraporn</option>
-          </select>
+          <div class="ms-wrapper" id="ms-cc">
+            <div class="ms-toggle" onclick="toggleMS('ms-cc')" id="ms-cc-toggle">
+              <span class="ms-label" id="ms-cc-label">All</span><span class="ms-arrow">▾</span>
+            </div>
+            <div class="ms-dropdown" id="ms-cc-dropdown">
+              <div class="ms-select-all" onclick="selectAllMS('ms-cc')">☑ Select All / Clear</div>
+              <hr class="ms-divider">
+              <label class="ms-item"><input type="checkbox" value="Hatairat" onchange="updateMSLabel('ms-cc');applyFilters()"> Hatairat</label>
+              <label class="ms-item"><input type="checkbox" value="Nattadit" onchange="updateMSLabel('ms-cc');applyFilters()"> Nattadit</label>
+              <label class="ms-item"><input type="checkbox" value="Onin" onchange="updateMSLabel('ms-cc');applyFilters()"> Onin</label>
+              <label class="ms-item"><input type="checkbox" value="Pattaraporn" onchange="updateMSLabel('ms-cc');applyFilters()"> Pattaraporn</label>
+            </div>
+          </div>
         </div>
+        <!-- AE multi-select (built dynamically) -->
         <div class="filter-group">
           <label class="filter-label">AE:</label>
-          <select class="filter-select" id="filter-ae" onchange="applyFilters()">
-            <option value="">All</option>
-          </select>
+          <div class="ms-wrapper" id="ms-ae">
+            <div class="ms-toggle" onclick="toggleMS('ms-ae')" id="ms-ae-toggle">
+              <span class="ms-label" id="ms-ae-label">All</span><span class="ms-arrow">▾</span>
+            </div>
+            <div class="ms-dropdown" id="ms-ae-dropdown">
+              <div class="ms-select-all" onclick="selectAllMS('ms-ae')">☑ Select All / Clear</div>
+              <hr class="ms-divider">
+            </div>
+          </div>
         </div>
+        <!-- Priority multi-select -->
         <div class="filter-group">
-          <label class="filter-label">Priority:</label>
-          <select class="filter-select" id="filter-priority" onchange="applyFilters()">
-            <option value="">All</option>
-            <option value="P1">P1 (Overdue)</option>
-            <option value="P2">P2 (This Month)</option>
-            <option value="P3">P3 (60 Days)</option>
-            <option value="P4">P4 (60-90 Days)</option>
-            <option value="P5">P5 (Later)</option>
-          </select>
+          <label class="filter-label">PRIORITY:</label>
+          <div class="ms-wrapper" id="ms-priority">
+            <div class="ms-toggle" onclick="toggleMS('ms-priority')" id="ms-priority-toggle">
+              <span class="ms-label" id="ms-priority-label">All</span><span class="ms-arrow">▾</span>
+            </div>
+            <div class="ms-dropdown" id="ms-priority-dropdown">
+              <div class="ms-select-all" onclick="selectAllMS('ms-priority')">☑ Select All / Clear</div>
+              <hr class="ms-divider">
+              <label class="ms-item"><input type="checkbox" value="P1" onchange="updateMSLabel('ms-priority');applyFilters()"> P1 (Overdue)</label>
+              <label class="ms-item"><input type="checkbox" value="P2" onchange="updateMSLabel('ms-priority');applyFilters()"> P2 (This Month)</label>
+              <label class="ms-item"><input type="checkbox" value="P3" onchange="updateMSLabel('ms-priority');applyFilters()"> P3 (60 Days)</label>
+              <label class="ms-item"><input type="checkbox" value="P4" onchange="updateMSLabel('ms-priority');applyFilters()"> P4 (60-90 Days)</label>
+              <label class="ms-item"><input type="checkbox" value="P5" onchange="updateMSLabel('ms-priority');applyFilters()"> P5 (Later)</label>
+            </div>
+          </div>
         </div>
+        <!-- Grade multi-select -->
         <div class="filter-group">
-          <label class="filter-label">Grade:</label>
-          <select class="filter-select" id="filter-grade" onchange="applyFilters()">
-            <option value="">All</option>
-            <option value="A">A</option>
-            <option value="B">B</option>
-            <option value="C">C</option>
-            <option value="D">D</option>
-          </select>
+          <label class="filter-label">GRADE:</label>
+          <div class="ms-wrapper" id="ms-grade">
+            <div class="ms-toggle" onclick="toggleMS('ms-grade')" id="ms-grade-toggle">
+              <span class="ms-label" id="ms-grade-label">All</span><span class="ms-arrow">▾</span>
+            </div>
+            <div class="ms-dropdown" id="ms-grade-dropdown">
+              <div class="ms-select-all" onclick="selectAllMS('ms-grade')">☑ Select All / Clear</div>
+              <hr class="ms-divider">
+              <label class="ms-item"><input type="checkbox" value="A" onchange="updateMSLabel('ms-grade');applyFilters()"> A</label>
+              <label class="ms-item"><input type="checkbox" value="B" onchange="updateMSLabel('ms-grade');applyFilters()"> B</label>
+              <label class="ms-item"><input type="checkbox" value="C" onchange="updateMSLabel('ms-grade');applyFilters()"> C</label>
+              <label class="ms-item"><input type="checkbox" value="D" onchange="updateMSLabel('ms-grade');applyFilters()"> D</label>
+            </div>
+          </div>
         </div>
+        <!-- Segment multi-select -->
         <div class="filter-group">
-          <label class="filter-label">Segment:</label>
-          <select class="filter-select" id="filter-segment" onchange="applyFilters()">
-            <option value="">All</option>
-            <option value="7 Expired/Job=100%">7 Expired/Job=100%</option>
-            <option value="6 SSD/70%≤Job<99%">6 SSD/70%≤Job&lt;99%</option>
-            <option value="5 BeforeSSD1m/60%≤Job<70%">5 BeforeSSD1m/60%≤Job&lt;70%</option>
-            <option value="4 BeforeSSD2-3m">4 BeforeSSD2-3m</option>
-            <option value="3 Halfway/40%≤Job<59%">3 Halfway/40%≤Job&lt;59%</option>
-            <option value="2 BeforeHalfway">2 BeforeHalfway</option>
-            <option value="1 Greeting">1 Greeting</option>
-            <option value="9 PkgNotYetStart">9 PkgNotYetStart</option>
-            <option value="8 Uncategorized">8 Uncategorized</option>
-          </select>
+          <label class="filter-label">SEGMENT:</label>
+          <div class="ms-wrapper" id="ms-segment">
+            <div class="ms-toggle" onclick="toggleMS('ms-segment')" id="ms-segment-toggle">
+              <span class="ms-label" id="ms-segment-label">All</span><span class="ms-arrow">▾</span>
+            </div>
+            <div class="ms-dropdown" id="ms-segment-dropdown">
+              <div class="ms-select-all" onclick="selectAllMS('ms-segment')">☑ Select All / Clear</div>
+              <hr class="ms-divider">
+              <label class="ms-item"><input type="checkbox" value="7 Expired/Job=100%" onchange="updateMSLabel('ms-segment');applyFilters()"> 7 Expired/Job=100%</label>
+              <label class="ms-item"><input type="checkbox" value="6 SSD/70%≤Job<99%" onchange="updateMSLabel('ms-segment');applyFilters()"> 6 SSD/70%≤Job&lt;99%</label>
+              <label class="ms-item"><input type="checkbox" value="5 BeforeSSD1m/60%≤Job<70%" onchange="updateMSLabel('ms-segment');applyFilters()"> 5 BeforeSSD1m/60%≤Job&lt;70%</label>
+              <label class="ms-item"><input type="checkbox" value="4 BeforeSSD2-3m" onchange="updateMSLabel('ms-segment');applyFilters()"> 4 BeforeSSD2-3m</label>
+              <label class="ms-item"><input type="checkbox" value="3 Halfway/40%≤Job<59%" onchange="updateMSLabel('ms-segment');applyFilters()"> 3 Halfway/40%≤Job&lt;59%</label>
+              <label class="ms-item"><input type="checkbox" value="2 BeforeHalfway" onchange="updateMSLabel('ms-segment');applyFilters()"> 2 BeforeHalfway</label>
+              <label class="ms-item"><input type="checkbox" value="1 Greeting" onchange="updateMSLabel('ms-segment');applyFilters()"> 1 Greeting</label>
+              <label class="ms-item"><input type="checkbox" value="9 PkgNotYetStart" onchange="updateMSLabel('ms-segment');applyFilters()"> 9 PkgNotYetStart</label>
+              <label class="ms-item"><input type="checkbox" value="8 Uncategorized" onchange="updateMSLabel('ms-segment');applyFilters()"> 8 Uncategorized</label>
+            </div>
+          </div>
         </div>
+        <!-- Job Range multi-select -->
         <div class="filter-group">
-          <label class="filter-label">Job Range:</label>
-          <select class="filter-select" id="filter-jobrange" onchange="applyFilters()">
-            <option value="">All</option>
-            <option value="6. Unlimited">6. Unlimited</option>
-            <option value="5. 50up">5. 50up</option>
-            <option value="4. 20-49">4. 20-49</option>
-            <option value="3. 10-19">3. 10-19</option>
-            <option value="2. 5-9">2. 5-9</option>
-            <option value="1. 1-4">1. 1-4</option>
-            <option value="0">0</option>
-          </select>
+          <label class="filter-label">JOB RANGE:</label>
+          <div class="ms-wrapper" id="ms-jobrange">
+            <div class="ms-toggle" onclick="toggleMS('ms-jobrange')" id="ms-jobrange-toggle">
+              <span class="ms-label" id="ms-jobrange-label">All</span><span class="ms-arrow">▾</span>
+            </div>
+            <div class="ms-dropdown" id="ms-jobrange-dropdown">
+              <div class="ms-select-all" onclick="selectAllMS('ms-jobrange')">☑ Select All / Clear</div>
+              <hr class="ms-divider">
+              <label class="ms-item"><input type="checkbox" value="6. Unlimited" onchange="updateMSLabel('ms-jobrange');applyFilters()"> 6. Unlimited</label>
+              <label class="ms-item"><input type="checkbox" value="5. 50up" onchange="updateMSLabel('ms-jobrange');applyFilters()"> 5. 50up</label>
+              <label class="ms-item"><input type="checkbox" value="4. 20-49" onchange="updateMSLabel('ms-jobrange');applyFilters()"> 4. 20-49</label>
+              <label class="ms-item"><input type="checkbox" value="3. 10-19" onchange="updateMSLabel('ms-jobrange');applyFilters()"> 3. 10-19</label>
+              <label class="ms-item"><input type="checkbox" value="2. 5-9" onchange="updateMSLabel('ms-jobrange');applyFilters()"> 2. 5-9</label>
+              <label class="ms-item"><input type="checkbox" value="1. 1-4" onchange="updateMSLabel('ms-jobrange');applyFilters()"> 1. 1-4</label>
+              <label class="ms-item"><input type="checkbox" value="0" onchange="updateMSLabel('ms-jobrange');applyFilters()"> 0</label>
+            </div>
+          </div>
         </div>
+        <!-- Search -->
         <div class="filter-group">
           <input type="text" class="filter-search" id="filter-search" placeholder="Search company..." onkeyup="applyFilters()">
         </div>
@@ -2551,41 +2661,38 @@
 
         // ===== TABLE FILTERS & PAGINATION =====
         function buildAEOptions() {
-            const aes = new Set(ccData.map(r => r.ae).filter(Boolean));
-            const select = document.getElementById('filter-ae');
-            Array.from(aes).sort().forEach(ae => {
-                const option = document.createElement('option');
-                option.value = ae;
-                option.textContent = ae;
-                select.appendChild(option);
+            const aes = Array.from(new Set(ccData.map(r => r.ae).filter(Boolean))).sort();
+            const dropdown = document.getElementById('ms-ae-dropdown');
+            // Remove any existing AE checkboxes (keep header + divider)
+            dropdown.querySelectorAll('.ms-item').forEach(el => el.remove());
+            aes.forEach(ae => {
+                const label = document.createElement('label');
+                label.className = 'ms-item';
+                label.innerHTML = '<input type="checkbox" value="' + ae + '" onchange="updateMSLabel('ms-ae');applyFilters()"> ' + ae;
+                dropdown.appendChild(label);
             });
+        });
         }
 
         function applyFilters() {
             currentPage = 1;
-            const ccFilter       = document.getElementById('filter-cc').value;
-            const aeFilter       = document.getElementById('filter-ae').value;
-            const priorityFilter = document.getElementById('filter-priority').value;
-            const gradeFilter    = document.getElementById('filter-grade').value;
-            const segmentFilter  = document.getElementById('filter-segment').value;
-            const jobRangeFilter = document.getElementById('filter-jobrange').value;
-            const searchFilter   = document.getElementById('filter-search').value.toLowerCase();
+            const ccVals       = getMSValues('ms-cc');
+            const aeVals       = getMSValues('ms-ae');
+            const priorityVals = getMSValues('ms-priority');
+            const gradeVals    = getMSValues('ms-grade');
+            const segmentVals  = getMSValues('ms-segment');
+            const jobRangeVals = getMSValues('ms-jobrange');
+            const searchFilter = document.getElementById('filter-search').value.toLowerCase();
 
             filteredData = ccData.filter(row => {
                 if (row.renewal_status !== 'NONE') return false;
-                if (ccFilter && row.cc !== ccFilter) return false;
-                if (aeFilter && row.ae !== aeFilter) return false;
-                if (gradeFilter && row.grade !== gradeFilter) return false;
-                if (searchFilter && !row.company.toLowerCase().includes(searchFilter)) return false;
-                if (priorityFilter) {
-                    if (calculatePriority(row.expire_month) !== priorityFilter) return false;
-                }
-                if (segmentFilter) {
-                    if (calculateSegment(row).label !== segmentFilter) return false;
-                }
-                if (jobRangeFilter) {
-                    if (calculateJobRange(row) !== jobRangeFilter) return false;
-                }
+                if (ccVals.length       && !ccVals.includes(row.cc))                              return false;
+                if (aeVals.length       && !aeVals.includes(row.ae))                              return false;
+                if (gradeVals.length    && !gradeVals.includes(row.grade))                        return false;
+                if (searchFilter        && !row.company.toLowerCase().includes(searchFilter))     return false;
+                if (priorityVals.length && !priorityVals.includes(calculatePriority(row.expire_month))) return false;
+                if (segmentVals.length  && !segmentVals.includes(calculateSegment(row).label))   return false;
+                if (jobRangeVals.length && !jobRangeVals.includes(calculateJobRange(row)))       return false;
                 return true;
             });
 
@@ -2622,7 +2729,6 @@
                     return currentSort.dir === 'asc' ? cmp : -cmp;
                 });
             } else {
-                // Default: priority ascending, then price descending
                 const priMap = { 'P1': 1, 'P2': 2, 'P3': 3, 'P4': 4, 'P5': 5 };
                 filteredData.sort((a, b) => {
                     const pa = priMap[calculatePriority(a.expire_month)];
@@ -2736,14 +2842,11 @@
         }
 
         function resetFilters() {
-            document.getElementById('filter-cc').value = '';
-            document.getElementById('filter-ae').value = '';
-            document.getElementById('filter-priority').value = '';
-            document.getElementById('filter-grade').value = '';
-            document.getElementById('filter-segment').value = '';
-            document.getElementById('filter-jobrange').value = '';
+            ['ms-cc','ms-ae','ms-priority','ms-grade','ms-segment','ms-jobrange'].forEach(id => {
+                document.querySelectorAll('#' + id + ' input[type=checkbox]').forEach(cb => cb.checked = false);
+                updateMSLabel(id);
+            });
             document.getElementById('filter-search').value = '';
-            // Clear column sort
             currentSort = { col: null, dir: 'asc' };
             document.querySelectorAll('#tab-4 th.sortable').forEach(th => {
                 th.classList.remove('sort-asc', 'sort-desc');
@@ -2867,6 +2970,52 @@
         }
 
         // Initialize on page load
+        
+        // ===== MULTI-SELECT UTILITIES =====
+        function getMSValues(id) {
+            return Array.from(document.querySelectorAll('#' + id + ' input[type=checkbox]:checked')).map(cb => cb.value);
+        }
+
+        function updateMSLabel(id) {
+            const vals = getMSValues(id);
+            const label = document.getElementById(id + '-label');
+            const toggle = document.getElementById(id + '-toggle');
+            if (!label) return;
+            if (vals.length === 0) {
+                label.textContent = 'All';
+                toggle.classList.remove('active-filter');
+            } else if (vals.length === 1) {
+                label.textContent = vals[0];
+                toggle.classList.add('active-filter');
+            } else {
+                label.textContent = vals.length + ' selected';
+                toggle.classList.add('active-filter');
+            }
+        }
+
+        function toggleMS(id) {
+            const dropdown = document.getElementById(id + '-dropdown');
+            const isOpen = dropdown.classList.contains('open');
+            // Close all dropdowns
+            document.querySelectorAll('.ms-dropdown').forEach(d => d.classList.remove('open'));
+            if (!isOpen) dropdown.classList.add('open');
+        }
+
+        function selectAllMS(id) {
+            const checkboxes = document.querySelectorAll('#' + id + ' input[type=checkbox]');
+            const anyChecked = Array.from(checkboxes).some(cb => cb.checked);
+            checkboxes.forEach(cb => cb.checked = !anyChecked);
+            updateMSLabel(id);
+            applyFilters();
+        }
+
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.ms-wrapper')) {
+                document.querySelectorAll('.ms-dropdown').forEach(d => d.classList.remove('open'));
+            }
+        });
+
         document.addEventListener('DOMContentLoaded', initializeTab1);
 
         // ===== TAB 2: AE VIEW FUNCTIONS =====
