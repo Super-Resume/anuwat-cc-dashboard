@@ -381,6 +381,19 @@
             border-bottom: 2px solid #2c7da0;
         }
 
+        th.sortable {
+            cursor: pointer;
+            user-select: none;
+            white-space: nowrap;
+        }
+        th.sortable:hover { background: #234f7e; }
+        th.sortable .sort-icon {
+            display: inline-block; margin-left: 5px;
+            font-size: 10px; opacity: 0.35; vertical-align: middle;
+        }
+        th.sort-asc  .sort-icon,
+        th.sort-desc .sort-icon { opacity: 1; color: #7dd3fc; }
+
         td {
             padding: 12px;
             border-bottom: 1px solid #f0f0f0;
@@ -422,6 +435,28 @@
         .days-orange { color: #f97316; font-weight: 700; }
         .days-yellow { color: #ca8a04; font-weight: 600; }
         .days-green { color: #16a34a; font-weight: 600; }
+
+        /* Segment badges */
+        .seg-badge {
+            display: inline-block; padding: 3px 8px; border-radius: 4px;
+            font-size: 11px; font-weight: 600; white-space: nowrap;
+        }
+        .seg-7  { background: #fecaca; color: #991b1b; }   /* Expired/100% */
+        .seg-6  { background: #fed7aa; color: #92400e; }   /* SSD <=2m */
+        .seg-5  { background: #fef08a; color: #854d0e; }   /* BeforeSSD 1m */
+        .seg-4  { background: #dbeafe; color: #1e40af; }   /* BeforeSSD 2-3m */
+        .seg-3  { background: #dcfce7; color: #166534; }   /* Halfway */
+        .seg-2  { background: #ede9fe; color: #5b21b6; }   /* BeforeHalfway */
+        .seg-1  { background: #cffafe; color: #155e75; }   /* Greeting */
+        .seg-9  { background: #f3f4f6; color: #374151; }   /* PkgNotYetStart */
+        .seg-8  { background: #f9fafb; color: #9ca3af; }   /* Uncategorized */
+
+        /* Job Range badges */
+        .jr-badge {
+            display: inline-block; padding: 3px 8px; border-radius: 4px;
+            font-size: 11px; font-weight: 600; white-space: nowrap;
+            background: #f1f5f9; color: #334155;
+        }
 
         .feedback-date {
             padding: 3px 8px;
@@ -804,6 +839,34 @@
                         </select>
                     </div>
                     <div class="filter-group">
+                        <label class="filter-label">Segment:</label>
+                        <select class="filter-select" id="filter-segment" onchange="applyFilters()">
+                            <option value="">All</option>
+                            <option value="7 Expired/Job=100%">7 Expired/Job=100%</option>
+                            <option value="6 SSD/70%≤Job<99%">6 SSD/70%≤Job&lt;99%</option>
+                            <option value="5 BeforeSSD1m/60%≤Job<70%">5 BeforeSSD1m/60%≤Job&lt;70%</option>
+                            <option value="4 BeforeSSD2-3m">4 BeforeSSD2-3m</option>
+                            <option value="3 Halfway/40%≤Job<59%">3 Halfway/40%≤Job&lt;59%</option>
+                            <option value="2 BeforeHalfway">2 BeforeHalfway</option>
+                            <option value="1 Greeting">1 Greeting</option>
+                            <option value="9 PkgNotYetStart">9 PkgNotYetStart</option>
+                            <option value="8 Uncategorized">8 Uncategorized</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label">Job Range:</label>
+                        <select class="filter-select" id="filter-jobrange" onchange="applyFilters()">
+                            <option value="">All</option>
+                            <option value="6. Unlimited">6. Unlimited</option>
+                            <option value="5. 50up">5. 50up</option>
+                            <option value="4. 20-49">4. 20-49</option>
+                            <option value="3. 10-19">3. 10-19</option>
+                            <option value="2. 5-9">2. 5-9</option>
+                            <option value="1. 1-4">1. 1-4</option>
+                            <option value="0">0</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
                         <input type="text" class="filter-search" id="filter-search" placeholder="Search company..." onkeyup="applyFilters()">
                     </div>
                     <button class="reset-btn" onclick="resetFilters()">Reset</button>
@@ -811,17 +874,19 @@
                 <table>
                     <thead>
                         <tr>
-                            <th>Priority</th>
-                            <th>Company</th>
+                            <th class="sortable" data-col="priority"   onclick="sortColumn('priority')">Priority   <span class="sort-icon">⇅</span></th>
+                            <th class="sortable" data-col="company"    onclick="sortColumn('company')">Company    <span class="sort-icon">⇅</span></th>
                             <th>CC</th>
                             <th>AE</th>
-                            <th>Grade</th>
-                            <th>Price</th>
-                            <th>Expire</th>
-                            <th>Days</th>
+                            <th class="sortable" data-col="grade"      onclick="sortColumn('grade')">Grade      <span class="sort-icon">⇅</span></th>
+                            <th class="sortable" data-col="price"      onclick="sortColumn('price')">Price      <span class="sort-icon">⇅</span></th>
+                            <th class="sortable" data-col="expire"     onclick="sortColumn('expire')">Expire     <span class="sort-icon">⇅</span></th>
+                            <th class="sortable" data-col="days"       onclick="sortColumn('days')">Days       <span class="sort-icon">⇅</span></th>
                             <th>CC Feedback</th>
                             <th>AE Feedback</th>
                             <th>Potential</th>
+                            <th class="sortable" data-col="segment"    onclick="sortColumn('segment')">Segment    <span class="sort-icon">⇅</span></th>
+                            <th class="sortable" data-col="jobrange"   onclick="sortColumn('jobrange')">Job Range  <span class="sort-icon">⇅</span></th>
                             <th>Action</th>
                         </tr>
                     </thead>
@@ -2175,6 +2240,31 @@
         const ITEMS_PER_PAGE = 25;
         let currentPage = 1;
         let filteredData = [];
+        let currentSort = { col: null, dir: 'asc' };
+
+        function sortColumn(col) {
+            if (currentSort.col === col) {
+                currentSort.dir = currentSort.dir === 'asc' ? 'desc' : 'asc';
+            } else {
+                currentSort.col = col;
+                currentSort.dir = 'asc';
+            }
+            // Update header indicators
+            document.querySelectorAll('#tab-1 th.sortable').forEach(th => {
+                th.classList.remove('sort-asc', 'sort-desc');
+                const icon = th.querySelector('.sort-icon');
+                if (icon) icon.textContent = '⇅';
+            });
+            const activeCol = document.querySelector('#tab-1 th[data-col="' + col + '"]');
+            if (activeCol) {
+                activeCol.classList.add(currentSort.dir === 'asc' ? 'sort-asc' : 'sort-desc');
+                const icon = activeCol.querySelector('.sort-icon');
+                if (icon) icon.textContent = currentSort.dir === 'asc' ? '↑' : '↓';
+            }
+            currentPage = 1;
+            renderTable();
+            renderPagination();
+        }
 
         // ===== UTILITY FUNCTIONS =====
         function getMonthEnd(monthStr) {
@@ -2193,6 +2283,79 @@
             if (expireMonth === '2026-04') return 'P3';
             if (expireMonth === '2026-05' || expireMonth === '2026-06') return 'P4';
             return 'P5';
+        }
+
+        // ===== SEGMENT & JOB RANGE =====
+        function calculateSegment(row) {
+            var today = TODAY;
+
+            // Use pkg_end (full date from healthData) or fall back to last day of expire_month
+            var pkgEnd = null;
+            if (row.pkg_end) {
+                pkgEnd = new Date(row.pkg_end);
+            } else if (row.expire_month) {
+                pkgEnd = getMonthEnd(row.expire_month);
+            }
+
+            var jobQuota = (row.job_quota != null) ? row.job_quota : 0;
+            var jobUsage = (row.job_usage != null) ? row.job_usage : 0;
+            var jobPct   = (jobQuota > 0) ? (jobUsage / jobQuota) * 100 : 0;
+
+            // Approximate pkg_start as pkg_end minus 12 months (standard 1-year contract)
+            var pkgStart = null;
+            if (pkgEnd) {
+                pkgStart = new Date(pkgEnd.getFullYear() - 1, pkgEnd.getMonth(), 1);
+            }
+
+            // Helpers: first day of month N months from today, last day of that month
+            function fd(n) { return new Date(today.getFullYear(), today.getMonth() + n, 1); }
+            function ld(n) { return new Date(today.getFullYear(), today.getMonth() + n + 1, 0); }
+
+            // Segment 7: Expired OR Job >= 100%
+            if ((pkgEnd && pkgEnd <= today) || jobPct >= 100)
+                return { label: '7 Expired/Job=100%', cls: 'seg-7' };
+
+            // Segment 6: pkg_end within today–+2m OR Job 70–99%
+            if ((pkgEnd && pkgEnd >= today && pkgEnd <= ld(2)) || (jobPct >= 70 && jobPct < 100))
+                return { label: '6 SSD/70%≤Job<99%', cls: 'seg-6' };
+
+            // Segment 5: pkg_end in month +3 OR Job 60–69%
+            if ((pkgEnd && pkgEnd >= fd(3) && pkgEnd <= ld(3)) || (jobPct >= 60 && jobPct < 70))
+                return { label: '5 BeforeSSD1m/60%≤Job<70%', cls: 'seg-5' };
+
+            // Segment 3: pkg_end in month +6 OR Job 40–59%
+            if ((pkgEnd && pkgEnd >= fd(6) && pkgEnd <= ld(6)) || (jobPct >= 40 && jobPct < 60))
+                return { label: '3 Halfway/40%≤Job<59%', cls: 'seg-3' };
+
+            // Segment 1: pkg_start in last month up to today (Greeting)
+            if (pkgStart && pkgStart >= fd(-1) && pkgStart <= today)
+                return { label: '1 Greeting', cls: 'seg-1' };
+
+            // Segment 9: pkg_start in the future
+            if (pkgStart && pkgStart > today)
+                return { label: '9 PkgNotYetStart', cls: 'seg-9' };
+
+            // Segment 4: pkg_end in month +4 to +5
+            if (pkgEnd && pkgEnd >= fd(4) && pkgEnd <= ld(5))
+                return { label: '4 BeforeSSD2-3m', cls: 'seg-4' };
+
+            // Segment 2: pkg_end in month +7 to +10
+            if (pkgEnd && pkgEnd >= fd(7) && pkgEnd <= ld(10))
+                return { label: '2 BeforeHalfway', cls: 'seg-2' };
+
+            return { label: '8 Uncategorized', cls: 'seg-8' };
+        }
+
+        function calculateJobRange(row) {
+            var quota = row.job_quota;
+            if (quota == null || quota === 0) return '0';
+            if (quota === 99999)             return '6. Unlimited';
+            if (quota >= 50)                 return '5. 50up';
+            if (quota >= 20)                 return '4. 20-49';
+            if (quota >= 10)                 return '3. 10-19';
+            if (quota >= 5)                  return '2. 5-9';
+            if (quota >= 1)                  return '1. 1-4';
+            return '0';
         }
 
         function getDaysColor(days) {
@@ -2448,11 +2611,13 @@
 
         function applyFilters() {
             currentPage = 1;
-            const ccFilter = document.getElementById('filter-cc').value;
-            const aeFilter = document.getElementById('filter-ae').value;
+            const ccFilter       = document.getElementById('filter-cc').value;
+            const aeFilter       = document.getElementById('filter-ae').value;
             const priorityFilter = document.getElementById('filter-priority').value;
-            const gradeFilter = document.getElementById('filter-grade').value;
-            const searchFilter = document.getElementById('filter-search').value.toLowerCase();
+            const gradeFilter    = document.getElementById('filter-grade').value;
+            const segmentFilter  = document.getElementById('filter-segment').value;
+            const jobRangeFilter = document.getElementById('filter-jobrange').value;
+            const searchFilter   = document.getElementById('filter-search').value.toLowerCase();
 
             filteredData = ccData.filter(row => {
                 if (row.renewal_status !== 'NONE') return false;
@@ -2460,25 +2625,55 @@
                 if (aeFilter && row.ae !== aeFilter) return false;
                 if (gradeFilter && row.grade !== gradeFilter) return false;
                 if (searchFilter && !row.company.toLowerCase().includes(searchFilter)) return false;
-
                 if (priorityFilter) {
-                    const priority = calculatePriority(row.expire_month);
-                    if (priority !== priorityFilter) return false;
+                    if (calculatePriority(row.expire_month) !== priorityFilter) return false;
                 }
-
+                if (segmentFilter) {
+                    if (calculateSegment(row).label !== segmentFilter) return false;
+                }
+                if (jobRangeFilter) {
+                    if (calculateJobRange(row) !== jobRangeFilter) return false;
+                }
                 return true;
             });
 
-            // Sort by priority then price
-            filteredData.sort((a, b) => {
-                const prioA = calculatePriority(a.expire_month);
-                const prioB = calculatePriority(b.expire_month);
-                const prioPriorityMap = { 'P1': 1, 'P2': 2, 'P3': 3, 'P4': 4, 'P5': 5 };
-                if (prioPriorityMap[prioA] !== prioPriorityMap[prioB]) {
-                    return prioPriorityMap[prioA] - prioPriorityMap[prioB];
-                }
-                return b.price - a.price;
-            });
+            // Sort: use column sort if active, otherwise default priority → price
+            if (currentSort.col) {
+                const priMap = { 'P1': 1, 'P2': 2, 'P3': 3, 'P4': 4, 'P5': 5 };
+                filteredData.sort((a, b) => {
+                    let va, vb;
+                    switch (currentSort.col) {
+                        case 'priority':
+                            va = priMap[calculatePriority(a.expire_month)] || 99;
+                            vb = priMap[calculatePriority(b.expire_month)] || 99; break;
+                        case 'company':  va = a.company;      vb = b.company;      break;
+                        case 'grade':    va = a.grade;        vb = b.grade;        break;
+                        case 'price':    va = a.price;        vb = b.price;        break;
+                        case 'expire':   va = a.expire_month; vb = b.expire_month; break;
+                        case 'days':
+                            va = getDaysToExpire(a.expire_month);
+                            vb = getDaysToExpire(b.expire_month); break;
+                        case 'segment':
+                            va = calculateSegment(a).label;
+                            vb = calculateSegment(b).label; break;
+                        case 'jobrange':
+                            va = calculateJobRange(a);
+                            vb = calculateJobRange(b); break;
+                        default: va = 0; vb = 0;
+                    }
+                    const cmp = typeof va === 'string' ? va.localeCompare(vb) : (va - vb);
+                    return currentSort.dir === 'asc' ? cmp : -cmp;
+                });
+            } else {
+                // Default: priority ascending, then price descending
+                const priMap = { 'P1': 1, 'P2': 2, 'P3': 3, 'P4': 4, 'P5': 5 };
+                filteredData.sort((a, b) => {
+                    const pa = priMap[calculatePriority(a.expire_month)];
+                    const pb = priMap[calculatePriority(b.expire_month)];
+                    if (pa !== pb) return pa - pb;
+                    return b.price - a.price;
+                });
+            }
 
             renderTable();
             renderPagination();
@@ -2501,6 +2696,9 @@
                 const potentialClass = getPotentialBadgeClass(row.potential_status);
                 const potentialText = getPotentialBadgeText(row.potential_status);
 
+                const seg      = calculateSegment(row);
+                const jobRange = calculateJobRange(row);
+
                 const tr = document.createElement('tr');
                 tr.setAttribute('data-link', row.link);
                 tr.innerHTML = `
@@ -2515,6 +2713,8 @@
                     <td><span class="feedback-date ${ccFeedbackClass}">${formatDate(row.last_feedback_cc)}</span></td>
                     <td><span class="feedback-date ${aeFeedbackClass}">${formatDate(row.last_feedback_ae)}</span></td>
                     <td><span class="potential-badge ${potentialClass}">${potentialText}</span></td>
+                    <td><span class="seg-badge ${seg.cls}">${seg.label}</span></td>
+                    <td><span class="jr-badge">${jobRange}</span></td>
                     <td style="text-align:center"><button class="fb-btn" data-src="cc" data-idx="${start + idx}">อัพเดต</button></td>
                 `;
                 tbody.appendChild(tr);
@@ -2563,7 +2763,16 @@
             document.getElementById('filter-ae').value = '';
             document.getElementById('filter-priority').value = '';
             document.getElementById('filter-grade').value = '';
+            document.getElementById('filter-segment').value = '';
+            document.getElementById('filter-jobrange').value = '';
             document.getElementById('filter-search').value = '';
+            // Clear column sort
+            currentSort = { col: null, dir: 'asc' };
+            document.querySelectorAll('#tab-1 th.sortable').forEach(th => {
+                th.classList.remove('sort-asc', 'sort-desc');
+                const icon = th.querySelector('.sort-icon');
+                if (icon) icon.textContent = '⇅';
+            });
             applyFilters();
         }
 
@@ -2619,6 +2828,19 @@
         // ===== INITIALIZATION =====
         function initializeTab1() {
             console.log('Initializing Tab 1 with', ccData.length, 'records');
+
+            // Enrich ccData with job_quota, job_usage, pkg_end from healthData (joined by link)
+            var healthMap = {};
+            healthData.forEach(function(h) { healthMap[h.link] = h; });
+            ccData.forEach(function(r) {
+                var h = healthMap[r.link];
+                if (h) {
+                    r.job_quota = h.job_quota;
+                    r.job_usage = h.job_usage;
+                    r.pkg_end   = h.pkg_end;
+                }
+            });
+
             calculateActionSummary();
             generatePerformanceCards();
             generateMonthlyChart();
@@ -5290,6 +5512,8 @@ function fbSetupListeners() {
 }
 
 // ===== PRESENCE (online users) =====
+var fbPresenceHeartbeatTimer = null;
+
 function fbSetupPresence() {
   if (!fbDB) return;
   var userName = localStorage.getItem('fb_username') || '';
@@ -5298,6 +5522,14 @@ function fbSetupPresence() {
   var presRef = fbDB.ref('renewalDashboard/presence/' + userName.replace(/[.#$/\[\]]/g, '_'));
   presRef.set({ name: userName, online: true, lastSeen: firebase.database.ServerValue.TIMESTAMP });
   presRef.onDisconnect().remove();
+
+  // Heartbeat: refresh lastSeen every 2 minutes so the stale filter keeps active users visible
+  if (fbPresenceHeartbeatTimer) clearInterval(fbPresenceHeartbeatTimer);
+  fbPresenceHeartbeatTimer = setInterval(function() {
+    if (fbIsConnected()) {
+      presRef.update({ lastSeen: firebase.database.ServerValue.TIMESTAMP });
+    }
+  }, 2 * 60 * 1000);
 
   // Update connection status
   fbDB.ref('.info/connected').on('value', function(snap) {
@@ -5371,7 +5603,24 @@ function fbUpdateSyncUI(status) {
 function fbRenderOnlineUsers() {
   var el = document.getElementById('fbOnlineUsers');
   if (!el) return;
-  var users = Object.values(fbOnlineUsers).filter(function(u) { return u.online; });
+  var now = Date.now();
+  var STALE_MS = 5 * 60 * 1000; // 5 minutes
+
+  // Filter to online, non-stale entries
+  var users = Object.values(fbOnlineUsers).filter(function(u) {
+    return u.online && (now - (u.lastSeen || 0)) < STALE_MS;
+  });
+
+  // Deduplicate by name — keep the entry with the most recent lastSeen
+  var seen = {};
+  users.forEach(function(u) {
+    var nameKey = (u.name || '').toLowerCase().trim();
+    if (!seen[nameKey] || (u.lastSeen || 0) > (seen[nameKey].lastSeen || 0)) {
+      seen[nameKey] = u;
+    }
+  });
+  users = Object.values(seen);
+
   if (users.length === 0) {
     el.innerHTML = '';
     return;
