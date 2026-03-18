@@ -2663,15 +2663,13 @@
         function buildAEOptions() {
             const aes = Array.from(new Set(ccData.map(r => r.ae).filter(Boolean))).sort();
             const dropdown = document.getElementById('ms-ae-dropdown');
-            // Remove any existing AE checkboxes (keep header + divider)
             dropdown.querySelectorAll('.ms-item').forEach(el => el.remove());
             aes.forEach(ae => {
                 const label = document.createElement('label');
                 label.className = 'ms-item';
-                label.innerHTML = '<input type="checkbox" value="' + ae + '" onchange="updateMSLabel('ms-ae');applyFilters()"> ' + ae;
+                label.innerHTML = `<input type="checkbox" value="${ae}" onchange="updateMSLabel('ms-ae');applyFilters()"> ${ae}`;
                 dropdown.appendChild(label);
             });
-        });
         }
 
         function applyFilters() {
