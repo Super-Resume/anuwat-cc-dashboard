@@ -5806,6 +5806,8 @@ function renderActivityLog() {
       at: item.at || '',
       timestamp: item.timestamp || 0,
       note: item.note || '',
+      happyFlag: item.happyFlag || '',
+      painPoint: item.painPoint || '',
       sourceTab: item.sourceTab || '',
       _logIdx: logIdx
     });
@@ -5834,6 +5836,24 @@ function renderActivityLog() {
     });
   }
 
+  // KPIs — computed from UNFILTERED data so they always reflect the global picture
+  var todayStr = new Date().toLocaleDateString('th-TH');
+  var todayCount = enrichedEntries.filter(function(e) { return e.at && e.at.indexOf(todayStr) >= 0; }).length;
+  var companySet = new Set(); var userSet = new Set();
+  enrichedEntries.forEach(function(e) { if (e.company) companySet.add(alResolveCompanyName(e.company)); if (e.by) userSet.add(e.by); });
+
+  var el;
+  el = document.getElementById('al-kpi-total'); if (el) el.textContent = enrichedEntries.length;
+  el = document.getElementById('al-kpi-today'); if (el) el.textContent = todayCount;
+  el = document.getElementById('al-kpi-companies'); if (el) el.textContent = companySet.size;
+  el = document.getElementById('al-kpi-users'); if (el) el.textContent = userSet.size;
+
+  // Populate user filter from full unfiltered set
+  var userFilter = document.getElementById('al-filter-user');
+  if (userFilter && userFilter.options.length <= 1 && userSet.size > 0) {
+    userSet.forEach(function(u) { var opt = document.createElement('option'); opt.value = u; opt.textContent = u; userFilter.appendChild(opt); });
+  }
+
   // Apply filters
   var filterType = (document.getElementById('al-filter-type') || {}).value || '';
   var filterUser = (document.getElementById('al-filter-user') || {}).value || '';
@@ -5848,26 +5868,7 @@ function renderActivityLog() {
   if (filterSort === 'oldest') enrichedEntries.reverse();
   // Tag each entry with its original index in fbLogStore for Edit/Delete
   enrichedEntries.forEach(function(e, idx) { e._displayIdx = idx; });
-
-  // KPIs
-  var todayStr = new Date().toLocaleDateString('th-TH');
-  var allEntries = enrichedEntries;
-  var todayCount = allEntries.filter(function(e) { return e.at && e.at.indexOf(todayStr) >= 0; }).length;
-  var companySet = new Set(); var userSet = new Set();
-  allEntries.forEach(function(e) { if (e.company) companySet.add(alResolveCompanyName(e.company)); if (e.by) userSet.add(e.by); });
   
-  var el;
-  el = document.getElementById('al-kpi-total'); if (el) el.textContent = allEntries.length;
-  el = document.getElementById('al-kpi-today'); if (el) el.textContent = todayCount;
-  el = document.getElementById('al-kpi-companies'); if (el) el.textContent = companySet.size;
-  el = document.getElementById('al-kpi-users'); if (el) el.textContent = userSet.size;
-
-  // Populate user filter
-  var userFilter = document.getElementById('al-filter-user');
-  if (userFilter && userFilter.options.length <= 1 && userSet.size > 0) {
-    userSet.forEach(function(u) { var opt = document.createElement('option'); opt.value = u; opt.textContent = u; userFilter.appendChild(opt); });
-  }
-
   // Render
   var container = document.getElementById('al-entries');
   if (!container) return;
