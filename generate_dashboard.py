@@ -202,6 +202,7 @@ def generate_cc_data(renewals, all_current):
             'hrsay_potential_val': safe_float(ac.get('LATEST_HRSAY_POTENTIAL_VALUE', 0)),
             'branding_status': determine_branding_status(ac) if ac else 'None',
             'yousay_score': safe_float(ac.get('YOUSAY_REVIEW_SCORE', 0)),
+            'potential_date': safe_str(ac.get('LATEST_POTENTIAL_UPDATE_DATE', '')),
         }
         result.append(record)
 
