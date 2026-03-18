@@ -5922,11 +5922,22 @@ function renderActivityLog() {
         f = f.trim();
         if (f === 'cc_happy_flag') html += '<span class="al-badge al-badge-happy">😊 Happy Flag</span>';
         else if (f === 'pain_point') html += '<span class="al-badge al-badge-pain">⚠️ Pain Point</span>';
-        else if (f === 'note') html += '<span class="al-badge al-badge-note">📝 Note</span>';
-        else if (f === 'last_contact_date') html += '<span class="al-badge al-badge-contact">📞 วันที่คุย</span>';
+        else if (f === 'note' || f === 'last_contact_date') { /* hidden — shown inline below */ }
         else if (f) html += '<span class="al-badge" style="background:#f3f4f6;color:#374151;">' + f + '</span>';
       });
       html += '</div>';
+
+      // Show Happy Flag value if updated
+      var happyFlagVal = e.happyFlag || (e.savedData && e.savedData.cc_happy_flag) || '';
+      if (happyFlagVal) {
+        html += '<div style="font-size:12px; margin-top:6px; color:#374151;">😊 Happy Flag <span style="color:#9ca3af;">-></span> <span style="font-weight:600;">' + happyFlagVal + '</span></div>';
+      }
+
+      // Show Pain Point value if updated
+      var painPointVal = e.painPoint || (e.savedData && e.savedData.pain_point) || '';
+      if (painPointVal) {
+        html += '<div style="font-size:12px; margin-top:4px; color:#374151;">⚠️ Pain Point <span style="color:#9ca3af;">-></span> <span style="font-weight:600;">' + painPointVal + '</span></div>';
+      }
 
       // Show note content
       var noteText = e.note || (e.savedData && e.savedData.note) || '';
@@ -6147,6 +6158,8 @@ function fbSave() {
 
   // Log
   var noteContent = updates.note || '';
+  var happyFlagContent = updates.cc_happy_flag || '';
+  var painPointContent = updates.pain_point || '';
   var sourceTabName = window._fbSourceTabName || '';
   var logId = 'log_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
   fbLogStore.unshift({
@@ -6156,6 +6169,8 @@ function fbSave() {
     by: userName,
     at: now,
     note: noteContent,
+    happyFlag: happyFlagContent,
+    painPoint: painPointContent,
     sourceTab: sourceTabName
   });
   if (fbLogStore.length > 100) fbLogStore = fbLogStore.slice(0, 100);
@@ -6172,7 +6187,7 @@ function fbSave() {
   if (typeof fbSaveToFirebase === 'function' && typeof fbIsConnected === 'function' && fbIsConnected()) {
     var safeKey = fbCurrentLink.replace(/[.#$\/\[\]]/g, '_');
     fbSaveToFirebase(safeKey, fbStore[fbCurrentLink]);
-    fbSaveLogToFirebase({ id: logId, company: fbCurrentCompany, fields: Object.keys(updates).join(', '), by: userName, at: now, note: noteContent, sourceTab: sourceTabName });
+    fbSaveLogToFirebase({ id: logId, company: fbCurrentCompany, fields: Object.keys(updates).join(', '), by: userName, at: now, note: noteContent, happyFlag: happyFlagContent, painPoint: painPointContent, sourceTab: sourceTabName });
     fbShowRealtimeToast(userName + ' อัพเดต ' + fbCurrentCompany, 'success');
   }
   fbRenderLog();
