@@ -5886,19 +5886,8 @@ function fbSave() {
   if (fbLogStore.length > 100) fbLogStore = fbLogStore.slice(0, 100);
   localStorage.setItem('fb_log', JSON.stringify(fbLogStore));
 
-  // Try server API (if running via server)
-  if (window.location.protocol !== 'file:') {
-    fetch('/api/feedback', {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({
-        company_link: fbCurrentLink,
-        company_name: fbCurrentCompany,
-        updates: updates,
-        updated_by: userName
-      })
-    }).catch(function(){});
-  }
+  // Note: Server API call removed for Vercel deployment.
+  // All feedback data is saved directly to Firebase Realtime Database above.
 
   fbCloseModal();
   fbShowToast('บันทึกสำเร็จ: ' + fbCurrentCompany);
