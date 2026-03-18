@@ -691,17 +691,17 @@
                 </div>
                 <div class="kpi-card">
                     <div class="kpi-label">YTD Actual</div>
-                    <div class="kpi-value">฿20,093,412</div>
+                    <div class="kpi-value" id="ytd-actual">฿20,093,412</div>
                 </div>
                 <div class="kpi-card">
                     <div class="kpi-label">Gap</div>
-                    <div class="kpi-value">฿99,906,588</div>
+                    <div class="kpi-value" id="ytd-gap">฿79,410,388</div>
                 </div>
                 <div class="kpi-card">
                     <div class="kpi-label">Progress</div>
-                    <div class="kpi-value">16.7%</div>
+                    <div class="kpi-value" id="ytd-pct">20.6%</div>
                     <div class="progress-bar">
-                        <div class="progress-fill" style="width: 16.7%"></div>
+                        <div class="progress-fill" id="ytd-progress" style="width: 20.6%"></div>
                     </div>
                 </div>
             </div>
@@ -2103,10 +2103,74 @@
         // ===== CONSTANTS =====
         var TODAY = new Date('2026-03-17');
         var aeActualSales = {
-            '2026-01': 12471296,
-            '2026-02': 12327637,
-            '2026-03': 5051756
+            '2026-01': 8274481,
+            '2026-02': 7335193,
+            '2026-03': 4979938
         };
+
+        // ===== DYNAMIC RENEWAL TOTALS (fetched from monthly source files) =====
+        async function parseRenewalTotal(filename) {
+            try {
+                const response = await fetch(filename);
+                if (!response.ok) return null;
+                const html = await response.text();
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(html, 'text/html');
+                // Find the yellow Total row (background-color: #FFFF01)
+                const totalRows = doc.querySelectorAll('tr[style*="FFFF01"]');
+                if (!totalRows.length) return null;
+                const totalRow = totalRows[totalRows.length - 1];
+                const cells = totalRow.querySelectorAll('td');
+                // Structure: cells[0] = colspan="10" "Total" label, cells[1] = price total
+                if (cells.length >= 2) {
+                    const raw = cells[1].textContent.replace(/,/g, '').trim();
+                    const num = parseFloat(raw);
+                    return isNaN(num) ? null : num;
+                }
+                return null;
+            } catch (e) {
+                console.warn('Could not load renewal file:', filename, e);
+                return null;
+            }
+        }
+
+        async function loadRenewalTotals() {
+            const [jan, feb, mar] = await Promise.all([
+                parseRenewalTotal('Renewal_Jan2026.html'),
+                parseRenewalTotal('Renewal_Feb2026.html'),
+                parseRenewalTotal('Renewal_Mar2026.html')
+            ]);
+
+            if (jan !== null) aeActualSales['2026-01'] = jan;
+            if (feb !== null) aeActualSales['2026-02'] = feb;
+            if (mar !== null) aeActualSales['2026-03'] = mar;
+
+            // Recalculate & update YTD KPI cards
+            const ytdTarget = 100000000;
+            const ytdActual = (aeActualSales['2026-01'] || 0)
+                            + (aeActualSales['2026-02'] || 0)
+                            + (aeActualSales['2026-03'] || 0);
+            const ytdGap = ytdTarget - ytdActual;
+            const ytdPct = (ytdActual / ytdTarget * 100).toFixed(1);
+
+            const elActual = document.getElementById('ytd-actual');
+            const elGap    = document.getElementById('ytd-gap');
+            const elPct    = document.getElementById('ytd-pct');
+            const elBar    = document.getElementById('ytd-progress');
+
+            if (elActual) elActual.textContent = formatCurrency(ytdActual);
+            if (elGap)    elGap.textContent    = formatCurrency(ytdGap);
+            if (elPct)    elPct.textContent    = ytdPct + '%';
+            if (elBar)    elBar.style.width    = ytdPct + '%';
+
+            // Refresh the currently shown Monthly Performance card
+            const activeMonthBtn = document.querySelector('.month-selector .month-btn.active');
+            if (activeMonthBtn) {
+                const match = activeMonthBtn.getAttribute('onclick').match(/'(2026-\d{2})'/);
+                if (match) switchMonth(match[1], activeMonthBtn);
+            }
+        }
+
         const ALL_CCS = ["Hatairat", "Nattadit", "Onin", "Pattaraporn"];
         const ITEMS_PER_PAGE = 25;
         let currentPage = 1;
@@ -2561,6 +2625,7 @@
             generateHappyFlagDonut();
             buildAEOptions();
             applyFilters();
+            loadRenewalTotals(); // Fetch actuals from monthly renewal files
         }
 
         // Initialize on page load
