@@ -1,0 +1,2739 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!-- saved from url=(0096)https://aecall.superresume.com/ae/saleForecastReceivedByTrainer.jsp?date=24/02/2026&type=current -->
+<html xmlns="http://www.w3.org/1999/xhtml"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<title>Sales Type</title>
+<link href="./Renewal_Feb2026_files/main.css" rel="stylesheet">
+<link rel="stylesheet" type="text/css" href="./Renewal_Feb2026_files/jquery.dataTables.min.css">
+<link href="./Renewal_Feb2026_files/main.css" rel="stylesheet">
+<script src="./Renewal_Feb2026_files/jquery-1.10.2.min.js"></script>
+<script src="./Renewal_Feb2026_files/jquery.dataTables.min.js"></script>
+<script src="./Renewal_Feb2026_files/date-uk.js"></script>
+<style type="text/css">
+<!--
+.TopLeft
+{
+border-top-style: solid;
+border-top-width: 3px;
+border-top-color: #FFFFFF;
+border-left-style: solid;
+border-left-width: 3px;
+border-left-color: #FFFFFF;
+}
+
+.TopRight
+{
+border-top-style: solid;
+border-top-width: 3px;
+border-top-color: #FFFFFF;
+border-right-style:solid;
+border-right-width:3px;
+border-right-color: #FFFFFF;
+}
+
+.Left
+{
+border-left-style: solid;
+border-left-width: 3px;
+border-left-color: #FFFFFF;
+}
+
+.Top
+{
+border-top-style:solid;
+border-top-width:3px;
+border-top-color: #FFFFFF;
+}
+
+.Right
+{
+border-right-style:solid;
+border-right-width:3px;
+border-right-color: #FFFFFF;
+}
+
+
+.LeftRight
+{
+border-left-style: solid;
+border-left-width: 3px;
+border-left-color: #FFFFFF;
+border-right-style:solid;
+border-right-width:3px;
+border-right-color: #FFFFFF;
+}
+
+th{
+text-align: center
+}
+
+tr.odd{
+background-color: #e7eee7 !important;
+}
+
+.dataTables_wrapper{
+margin-top: 0px;
+}
+-->
+
+</style>
+</head>
+
+<body style="">
+<script type="text/javascript">
+  $(document).ready(function() { 
+	  var table1 = $('#dataTable1').DataTable(
+				{
+					 paging: false,
+					 searching: false,
+					 "bInfo": false, 
+					 "columnDefs": [ 
+            			{"orderable": false}
+		            ],
+		            "order": [[ 1, 'asc' ]],
+				});
+	  table1.on( 'order.dt search.dt', function () {
+		  table1.column(0, {search:'applied', order:'applied'}).nodes().each( function (cell, i) {   
+				        cell.innerHTML = i+1; 
+				    } );
+				}).draw(); 
+  	} );
+  
+  function getUrlVars()
+  {
+      var vars = [], hash;
+      var hashes = window.location.href.slice(window.location.href.indexOf('?') + 1).split('&');
+      for(var i = 0; i < hashes.length; i++)
+      {
+          hash = hashes[i].split('=');
+          vars.push(hash[0]);
+          vars[hash[0]] = hash[1];
+      }
+      return vars;
+  }
+  </script> 
+<div id="dtresult"></div>
+<div id="local"></div> 
+<tfooter>
+	</tfooter><div id="dataTable1_wrapper" class="dataTables_wrapper no-footer"><table id="dataTable1" width="80%" cellspacing="2" cellpadding="2" align="center" border="1" style="border-color: white; width: 80%;" class="dataTable no-footer" role="grid">
+  <thead>
+  <tr bgcolor="#369243" class="white" role="row"><th width="5%" class="sorting" tabindex="0" aria-controls="dataTable1" rowspan="1" colspan="1" aria-label="ลำดับ: activate to sort column ascending" style="width: 37px;">ลำดับ</th><th width="12%" class="sorting_asc" tabindex="0" aria-controls="dataTable1" rowspan="1" colspan="1" aria-label="Trainer: activate to sort column descending" aria-sort="ascending" style="width: 142px;">Trainer</th><th class="sorting" tabindex="0" aria-controls="dataTable1" rowspan="1" colspan="1" aria-label="Company: activate to sort column ascending" style="width: 440px;">Company</th><th width="4%" class="sorting" tabindex="0" aria-controls="dataTable1" rowspan="1" colspan="1" aria-label="Major Player: activate to sort column ascending" style="width: 33px;">Major Player</th><th width="4%" bgcolor="3379B7" class="sorting" tabindex="0" aria-controls="dataTable1" rowspan="1" colspan="1" aria-label="Fact DB 2023: activate to sort column ascending" style="width: 24px;">Fact DB 2023</th><th width="4%" bgcolor="3379B7" class="sorting" tabindex="0" aria-controls="dataTable1" rowspan="1" colspan="1" aria-label="DB 1 ปี: activate to sort column ascending" style="width: 22px;">DB 1 ปี</th><th width="4%" bgcolor="3379B7" class="sorting" tabindex="0" aria-controls="dataTable1" rowspan="1" colspan="1" aria-label="Fact DB / DB System: activate to sort column ascending" style="width: 39px;">Fact DB / DB System</th><th width="3%" bgcolor="3379B7" class="sorting" tabindex="0" aria-controls="dataTable1" rowspan="1" colspan="1" aria-label="Fact DB Value / System: activate to sort column ascending" style="width: 39px;">Fact DB Value / System</th><th width="3%" class="sorting" tabindex="0" aria-controls="dataTable1" rowspan="1" colspan="1" aria-label="No. of job: activate to sort column ascending" style="width: 18px;">No. of job</th><th width="4%" class="sorting" tabindex="0" aria-controls="dataTable1" rowspan="1" colspan="1" aria-label="Free job / Unli (month): activate to sort column ascending" style="width: 41px;">Free job / Unli (month)</th><th width="4%" class="sorting" tabindex="0" aria-controls="dataTable1" rowspan="1" colspan="1" aria-label="Price: activate to sort column ascending" style="width: 35px;">Price</th><th width="4%" bgcolor="AA752A" class="sorting" tabindex="0" aria-controls="dataTable1" rowspan="1" colspan="1" aria-label="Value แพคก่อนหน้า: activate to sort column ascending" style="width: 29px;">Value แพคก่อนหน้า</th><th width="4%" bgcolor="AA752A" class="sorting" tabindex="0" aria-controls="dataTable1" rowspan="1" colspan="1" aria-label="เพิ่มจากแพ็มเดิม (%): activate to sort column ascending" style="width: 22px;">เพิ่มจากแพ็มเดิม (%)</th><th width="5%" class="sorting" tabindex="0" aria-controls="dataTable1" rowspan="1" colspan="1" aria-label="Potential Date: activate to sort column ascending" style="width: 46px;">Potential Date</th></tr> 
+  </thead>
+  <tbody>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <tr role="row" class="odd">
+    <td align="center">1</td>
+    <td class="sorting_1">Chatchanok</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=109579" target="_blank">AFS (Thailand) / AFS Intercultural Programs Thailand</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">6</td>
+     <td align="center">6</td>
+      <td align="center">
+      38400</td>
+    <td align="center">5</td>
+    <td align="center"></td>
+    <td align="center">31,500</td>
+    <td align="center">
+     63,840</td> 
+    <td align="center">
+    -50.66 %
+    </td> 
+    <td align="center">09/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">2</td>
+    <td class="sorting_1">Chatchanok</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=19712" target="_blank">C.B. Tact (Thailand) Co., Ltd.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">5</td>
+    <td align="center">2 Months </td>
+    <td align="center">32,000</td>
+    <td align="center">
+     21,000</td> 
+    <td align="center">
+    52.38 %
+    </td> 
+    <td align="center">19/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">3</td>
+    <td class="sorting_1">Chatchanok</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=16430" target="_blank">Innova Telecommunication Co.,Ltd.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">4</td>
+     <td align="center">4</td>
+      <td align="center">
+      24000</td>
+    <td align="center">2</td>
+    <td align="center"></td>
+    <td align="center">13,300</td>
+    <td align="center">
+     13,300</td> 
+    <td align="center">
+    0 %
+    </td> 
+    <td align="center">17/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">4</td>
+    <td class="sorting_1">Chatchanok</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=2928" target="_blank">Liebherr (Thailand) Co., Ltd.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">5</td>
+    <td align="center"></td>
+    <td align="center">35,000</td>
+    <td align="center">
+     24,000</td> 
+    <td align="center">
+    45.83 %
+    </td> 
+    <td align="center">04/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">5</td>
+    <td class="sorting_1">Chatchanok</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=3046" target="_blank">Mahajak Development Co.,Ltd.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">56</td>
+     <td align="center">56</td>
+      <td align="center">
+      162000</td>
+    <td align="center">20 + 2</td>
+    <td align="center">2 jobs </td>
+    <td align="center">75,000</td>
+    <td align="center">
+     75,000</td> 
+    <td align="center">
+    0 %
+    </td> 
+    <td align="center">09/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">6</td>
+    <td class="sorting_1">Chatchanok</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=1675" target="_blank">Planet Communications Asia PLC.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">6</td>
+    <td align="center"></td>
+    <td align="center">29,000</td>
+    <td align="center">
+     50,000</td> 
+    <td align="center">
+    -42 %
+    </td> 
+    <td align="center">19/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">7</td>
+    <td class="sorting_1">Chatchanok</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=34716" target="_blank">Siam Petrotrade Co.,Ltd.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">1</td>
+    <td align="center"></td>
+    <td align="center">6,000</td>
+    <td align="center">
+     6,000</td> 
+    <td align="center">
+    0 %
+    </td> 
+    <td align="center">03/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">8</td>
+    <td class="sorting_1">Chatchanok</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=4703" target="_blank">Thai Stanley Electric Public Company Limited</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">3</td>
+    <td align="center"></td>
+    <td align="center">22,000</td>
+    <td align="center">
+     21,600</td> 
+    <td align="center">
+    1.85 %
+    </td> 
+    <td align="center">03/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">9</td>
+    <td class="sorting_1">Chatchanok</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=837" target="_blank">Thantawan Industry Public Company Limited</a></td> 
+     <td align="center">
+    Major Player A</td>
+    <td align="center">0</td>
+    <td align="center">29</td>
+     <td align="center">29</td>
+      <td align="center">
+      96000</td>
+    <td align="center">60</td>
+    <td align="center"></td>
+    <td align="center">201,025</td>
+    <td align="center">
+     229,565</td> 
+    <td align="center">
+    -12.43 %
+    </td> 
+    <td align="center">19/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">10</td>
+    <td class="sorting_1">Chatchanok</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=254177" target="_blank">The Great Wealth 10 </a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">1</td>
+    <td align="center"></td>
+    <td align="center">7,500</td>
+    <td align="center">
+     14,000</td> 
+    <td align="center">
+    -46.43 %
+    </td> 
+    <td align="center">02/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">11</td>
+    <td class="sorting_1">Chatchanok</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=4748" target="_blank">The Siam Gypsum Industry (Saraburi) Co., Ltd.</a></td> 
+     <td align="center">
+    Major Player C</td>
+    <td align="center">0</td>
+    <td align="center">31</td>
+     <td align="center">31</td>
+      <td align="center">
+      120000</td>
+    <td align="center">20</td>
+    <td align="center">2 Months </td>
+    <td align="center">90,000</td>
+    <td align="center">
+     112,538</td> 
+    <td align="center">
+    -20.03 %
+    </td> 
+    <td align="center">10/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">12</td>
+    <td class="sorting_1">Chatchanok</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=256182" target="_blank">UNISOURCE LAND FILL COMPANY LIMITED</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">999</td>
+    <td align="center"></td>
+    <td align="center">63,000</td>
+    <td align="center">
+     53,600</td> 
+    <td align="center">
+    17.54 %
+    </td> 
+    <td align="center">06/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">13</td>
+    <td class="sorting_1">Chatchanok</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=17213" target="_blank">Vichitbhan Palmoil Public Company Limited</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">1</td>
+    <td align="center"></td>
+    <td align="center">8,000</td>
+    <td align="center">
+     12,000</td> 
+    <td align="center">
+    -33.33 %
+    </td> 
+    <td align="center">10/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">14</td>
+    <td class="sorting_1">Chatchanok</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=4941" target="_blank">Western Decor Corporation PCL.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">6</td>
+     <td align="center">6</td>
+      <td align="center">
+      38400</td>
+    <td align="center">9999</td>
+    <td align="center"></td>
+    <td align="center">75,000</td>
+    <td align="center">
+     60,700</td> 
+    <td align="center">
+    23.56 %
+    </td> 
+    <td align="center">17/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">15</td>
+    <td class="sorting_1">Chatchanok</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=26980" target="_blank">ORIENTAL COPPER CO.,LTD</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">4</td>
+     <td align="center">4</td>
+      <td align="center">
+      24000</td>
+    <td align="center">8</td>
+    <td align="center"></td>
+    <td align="center">36,800</td>
+    <td align="center">
+     42,000</td> 
+    <td align="center">
+    -12.38 %
+    </td> 
+    <td align="center">20/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">16</td>
+    <td class="sorting_1">Chatsuda</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=18062" target="_blank">BANK OF THAILAND EMPLOYEE'S THRIFT AND CREDIT CO - OPERATIVE LIMITED</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">1</td>
+    <td align="center"></td>
+    <td align="center">9,500</td>
+    <td align="center">
+     9,500</td> 
+    <td align="center">
+    0 %
+    </td> 
+    <td align="center">30/01/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">17</td>
+    <td class="sorting_1">Chatsuda</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=279" target="_blank">Bangkok Bank Public Company Limited</a></td> 
+     <td align="center">
+    Major Player A</td>
+    <td align="center">0</td>
+    <td align="center">517</td>
+     <td align="center">517</td>
+      <td align="center">
+      500000</td>
+    <td align="center">999</td>
+    <td align="center"></td>
+    <td align="center">800,000</td>
+    <td align="center">
+     782,920</td> 
+    <td align="center">
+    2.18 %
+    </td> 
+    <td align="center">04/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">18</td>
+    <td class="sorting_1">Chatsuda</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=35884" target="_blank">HUA SENG HONG GREAT FOODS PLUS CO., LTD.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">999</td>
+    <td align="center"></td>
+    <td align="center">154,000</td>
+    <td align="center">
+     154,000</td> 
+    <td align="center">
+    0 %
+    </td> 
+    <td align="center">03/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">19</td>
+    <td class="sorting_1">Chatsuda</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=18421" target="_blank">LENSOWHEEL Co., Ltd.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">19</td>
+     <td align="center">19</td>
+      <td align="center">
+      74000</td>
+    <td align="center">50</td>
+    <td align="center"></td>
+    <td align="center">145,000</td>
+    <td align="center">
+     145,000</td> 
+    <td align="center">
+    0 %
+    </td> 
+    <td align="center">11/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">20</td>
+    <td class="sorting_1">Chatsuda</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=4262" target="_blank">Thai Samsung Electronics Co., Ltd. (Chonburi)</a></td> 
+     <td align="center">
+    Major Player C</td>
+    <td align="center">0</td>
+    <td align="center">1</td>
+     <td align="center">1</td>
+      <td align="center">
+      6000</td>
+    <td align="center">5 + 5</td>
+    <td align="center">5 jobs </td>
+    <td align="center">35,000</td>
+    <td align="center">
+     90,000</td> 
+    <td align="center">
+    -61.11 %
+    </td> 
+    <td align="center">30/01/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">21</td>
+    <td class="sorting_1">Chatsuda</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=132005" target="_blank">บริษัท อีซูซุอันดามันเซลส์ จำกัด</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">3</td>
+    <td align="center"></td>
+    <td align="center">20,000</td>
+    <td align="center">
+     17,000</td> 
+    <td align="center">
+    17.65 %
+    </td> 
+    <td align="center">04/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">22</td>
+    <td class="sorting_1">Chatsuda</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=249545" target="_blank">Greater Good Education Co., Ltd.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">4</td>
+     <td align="center">4</td>
+      <td align="center">
+      24000</td>
+    <td align="center">999</td>
+    <td align="center"></td>
+    <td align="center">80,000</td>
+    <td align="center">
+     42,000</td> 
+    <td align="center">
+    90.48 %
+    </td> 
+    <td align="center">18/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">23</td>
+    <td class="sorting_1">Dollaporn</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=18415" target="_blank">Charn Issara Development PCL</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">6</td>
+    <td align="center"></td>
+    <td align="center">32,000</td>
+    <td align="center">
+     115,200</td> 
+    <td align="center">
+    -72.22 %
+    </td> 
+    <td align="center">10/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">24</td>
+    <td class="sorting_1">Dollaporn</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=302" target="_blank">Charoen Pokphand Foods Public Company Limited</a></td> 
+     <td align="center">
+    Major Player A</td>
+    <td align="center">0</td>
+    <td align="center">809</td>
+     <td align="center">809</td>
+      <td align="center">
+      1445000</td>
+    <td align="center">999</td>
+    <td align="center"></td>
+    <td align="center">300,000</td>
+    <td align="center">
+     267,900</td> 
+    <td align="center">
+    11.98 %
+    </td> 
+    <td align="center">24/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">25</td>
+    <td class="sorting_1">Dollaporn</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=109800" target="_blank">CyberSurf Co.,Ltd.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">10</td>
+    <td align="center"></td>
+    <td align="center">50,000</td>
+    <td align="center">
+     35,000</td> 
+    <td align="center">
+    42.86 %
+    </td> 
+    <td align="center">24/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">26</td>
+    <td class="sorting_1">Dollaporn</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=6291" target="_blank">Dhanarak Asset Development Co., Ltd.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">53</td>
+     <td align="center">53</td>
+      <td align="center">
+      162000</td>
+    <td align="center">999</td>
+    <td align="center"></td>
+    <td align="center">100,000</td>
+    <td align="center">
+     75,900</td> 
+    <td align="center">
+    31.75 %
+    </td> 
+    <td align="center">06/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">27</td>
+    <td class="sorting_1">Dollaporn</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=22276" target="_blank">Floyd Company Limited</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">10</td>
+    <td align="center"></td>
+    <td align="center">50,000</td>
+    <td align="center">
+     50,000</td> 
+    <td align="center">
+    0 %
+    </td> 
+    <td align="center">02/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">28</td>
+    <td class="sorting_1">Dollaporn</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=23938" target="_blank">IA Signature Company Limited</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">3</td>
+    <td align="center"></td>
+    <td align="center">25,000</td>
+    <td align="center">
+     25,000</td> 
+    <td align="center">
+    0 %
+    </td> 
+    <td align="center">17/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">29</td>
+    <td class="sorting_1">Dollaporn</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=16285" target="_blank">IMPACT Exhibition Management Co.,Ltd.</a></td> 
+     <td align="center">
+    Major Player B</td>
+    <td align="center">0</td>
+    <td align="center">60</td>
+     <td align="center">60</td>
+      <td align="center">
+      162000</td>
+    <td align="center">999</td>
+    <td align="center"></td>
+    <td align="center">165,000</td>
+    <td align="center">
+     17,700</td> 
+    <td align="center">
+    832.2 %
+    </td> 
+    <td align="center">11/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">30</td>
+    <td class="sorting_1">Dollaporn</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=2655" target="_blank">Sodick (Thailand) Co., Ltd.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">10</td>
+    <td align="center"></td>
+    <td align="center">50,000</td>
+    <td align="center">
+     50,000</td> 
+    <td align="center">
+    0 %
+    </td> 
+    <td align="center">12/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">31</td>
+    <td class="sorting_1">Dollaporn</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=6105" target="_blank">Soft De'but Co., Ltd.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">5</td>
+     <td align="center">5</td>
+      <td align="center">
+      24000</td>
+    <td align="center">25</td>
+    <td align="center"></td>
+    <td align="center">97,500</td>
+    <td align="center">
+     97,500</td> 
+    <td align="center">
+    0 %
+    </td> 
+    <td align="center">12/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">32</td>
+    <td class="sorting_1">Dollaporn</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=17277" target="_blank">Thai Agri Foods Public Company Limited</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">13</td>
+     <td align="center">13</td>
+      <td align="center">
+      63000</td>
+    <td align="center">15</td>
+    <td align="center"></td>
+    <td align="center">86,200</td>
+    <td align="center">
+     86,200</td> 
+    <td align="center">
+    0 %
+    </td> 
+    <td align="center">18/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">33</td>
+    <td class="sorting_1">Kanlayanee</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=9571" target="_blank">Ally Global Management (Thailand) Co.,Ltd.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">54</td>
+     <td align="center">54</td>
+      <td align="center">
+      162000</td>
+    <td align="center">999</td>
+    <td align="center"></td>
+    <td align="center">120,000</td>
+    <td align="center">
+     120,000</td> 
+    <td align="center">
+    0 %
+    </td> 
+    <td align="center">13/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">34</td>
+    <td class="sorting_1">Kanlayanee</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=6239" target="_blank">Bangkok Commercial Asset Management Company Limited</a></td> 
+     <td align="center">
+    Major Player C</td>
+    <td align="center">0</td>
+    <td align="center">34</td>
+     <td align="center">34</td>
+      <td align="center">
+      120000</td>
+    <td align="center">50</td>
+    <td align="center">3 Months </td>
+    <td align="center">160,000</td>
+    <td align="center">
+     110,000</td> 
+    <td align="center">
+    45.45 %
+    </td> 
+    <td align="center">13/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">35</td>
+    <td class="sorting_1">Kanlayanee</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=21700" target="_blank">LG Electronics (Thailand) Co.,Ltd</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">10</td>
+    <td align="center"></td>
+    <td align="center">50,000</td>
+    <td align="center">
+     79,000</td> 
+    <td align="center">
+    -36.71 %
+    </td> 
+    <td align="center">18/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">36</td>
+    <td class="sorting_1">Kanlayanee</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=20868" target="_blank">Laemthong Corporation Group</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">999</td>
+    <td align="center"></td>
+    <td align="center">200,000</td>
+    <td align="center">
+     170,000</td> 
+    <td align="center">
+    17.65 %
+    </td> 
+    <td align="center">24/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">37</td>
+    <td class="sorting_1">Kanlayanee</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=1398" target="_blank">Siam Pharmaceutical Co., Ltd.</a></td> 
+     <td align="center">
+    Major Player A</td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      270000</td>
+    <td align="center">100</td>
+    <td align="center"></td>
+    <td align="center">270,000</td>
+    <td align="center">
+     250,000</td> 
+    <td align="center">
+    8 %
+    </td> 
+    <td align="center">09/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">38</td>
+    <td class="sorting_1">Kanlayanee</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=19528" target="_blank">Toyota Boshoku Asia Co.,Ltd</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">999</td>
+    <td align="center"></td>
+    <td align="center">145,000</td>
+    <td align="center">
+     145,000</td> 
+    <td align="center">
+    0 %
+    </td> 
+    <td align="center">13/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">39</td>
+    <td class="sorting_1">Kanlayanee</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=19147" target="_blank">Vnet Capital Co., Ltd.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">23</td>
+     <td align="center">23</td>
+      <td align="center">
+      90000</td>
+    <td align="center">20</td>
+    <td align="center"></td>
+    <td align="center">71,000</td>
+    <td align="center">
+     71,000</td> 
+    <td align="center">
+    0 %
+    </td> 
+    <td align="center">18/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">40</td>
+    <td class="sorting_1">Kanok</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=20437" target="_blank">Asian Stanley International Co., Ltd.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">1</td>
+     <td align="center">1</td>
+      <td align="center">
+      6000</td>
+    <td align="center">999</td>
+    <td align="center"></td>
+    <td align="center">90,000</td>
+    <td align="center">
+     89,300</td> 
+    <td align="center">
+    0.78 %
+    </td> 
+    <td align="center">13/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">41</td>
+    <td class="sorting_1">Kanok</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=18733" target="_blank">Bara Scientific Co.,Ltd.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">1</td>
+     <td align="center">1</td>
+      <td align="center">
+      6000</td>
+    <td align="center">10</td>
+    <td align="center"></td>
+    <td align="center">60,000</td>
+    <td align="center">
+     53,600</td> 
+    <td align="center">
+    11.94 %
+    </td> 
+    <td align="center">02/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">42</td>
+    <td class="sorting_1">Kanok</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=15343" target="_blank">Beger Co.,Ltd.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">14</td>
+     <td align="center">14</td>
+      <td align="center">
+      75000</td>
+    <td align="center">999</td>
+    <td align="center"></td>
+    <td align="center">120,000</td>
+    <td align="center">
+     120,000</td> 
+    <td align="center">
+    0 %
+    </td> 
+    <td align="center">30/01/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">43</td>
+    <td class="sorting_1">Kanok</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=19478" target="_blank">Frigel Asia Pacific Co., Ltd</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">999</td>
+    <td align="center"></td>
+    <td align="center">72,000</td>
+    <td align="center">
+     55,000</td> 
+    <td align="center">
+    30.91 %
+    </td> 
+    <td align="center">06/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">44</td>
+    <td class="sorting_1">Kanok</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=19886" target="_blank">Magnecomp Precision Technology Public Company Limited</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">100</td>
+     <td align="center">100</td>
+      <td align="center">
+      40000</td>
+    <td align="center">999</td>
+    <td align="center"></td>
+    <td align="center">105,000</td>
+    <td align="center">
+     84,800</td> 
+    <td align="center">
+    23.82 %
+    </td> 
+    <td align="center">03/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">45</td>
+    <td class="sorting_1">Kanok</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=23170" target="_blank">Processing Technology (Thailand) Co., Ltd.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">6</td>
+     <td align="center">6</td>
+      <td align="center">
+      38400</td>
+    <td align="center">30</td>
+    <td align="center"></td>
+    <td align="center">51,000</td>
+    <td align="center">
+     34,000</td> 
+    <td align="center">
+    50 %
+    </td> 
+    <td align="center">05/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">46</td>
+    <td class="sorting_1">Kanok</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=4023" target="_blank">Relationship Republic Co., Ltd</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">10</td>
+    <td align="center"></td>
+    <td align="center">40,000</td>
+    <td align="center">
+     37,000</td> 
+    <td align="center">
+    8.11 %
+    </td> 
+    <td align="center">02/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">47</td>
+    <td class="sorting_1">Kanok</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=3601" target="_blank">Siam Furukawa Co., Ltd. (FB BATTERY)</a></td> 
+     <td align="center">
+    Major Player C</td>
+    <td align="center">0</td>
+    <td align="center">2</td>
+     <td align="center">2</td>
+      <td align="center">
+      12000</td>
+    <td align="center">10</td>
+    <td align="center">1 Months </td>
+    <td align="center">38,000</td>
+    <td align="center">
+     38,000</td> 
+    <td align="center">
+    0 %
+    </td> 
+    <td align="center">13/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">48</td>
+    <td class="sorting_1">Kanok</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=26657" target="_blank">Sun Vending Technologies Public Company Limited</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">12</td>
+    <td align="center"></td>
+    <td align="center">55,000</td>
+    <td align="center">
+     55,000</td> 
+    <td align="center">
+    0 %
+    </td> 
+    <td align="center">24/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">49</td>
+    <td class="sorting_1">Kanok</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=4970" target="_blank">Vector InfoTech (Thailand) Co.,Ltd.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">10</td>
+    <td align="center">2 Months </td>
+    <td align="center">40,000</td>
+    <td align="center">
+     40,000</td> 
+    <td align="center">
+    0 %
+    </td> 
+    <td align="center">24/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">50</td>
+    <td class="sorting_1">Kanok</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=4966" target="_blank">Arun Chaiseri Consulting Engineers Co., Ltd.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">999</td>
+    <td align="center"></td>
+    <td align="center">70,000</td>
+    <td align="center">
+     55,000</td> 
+    <td align="center">
+    27.27 %
+    </td> 
+    <td align="center">17/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">51</td>
+    <td class="sorting_1">Kanok</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=229471" target="_blank">Chacha Thai Limited</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">7</td>
+     <td align="center">7</td>
+      <td align="center">
+      38400</td>
+    <td align="center">5</td>
+    <td align="center"></td>
+    <td align="center">30,000</td>
+    <td align="center">
+     30,000</td> 
+    <td align="center">
+    0 %
+    </td> 
+    <td align="center">30/01/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">52</td>
+    <td class="sorting_1">Kanok</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=796" target="_blank">TRIS Corporation Limited</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">6</td>
+     <td align="center">6</td>
+      <td align="center">
+      38400</td>
+    <td align="center">5</td>
+    <td align="center"></td>
+    <td align="center">30,000</td>
+    <td align="center">
+     50,000</td> 
+    <td align="center">
+    -40 %
+    </td> 
+    <td align="center">18/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">53</td>
+    <td class="sorting_1">Kawinthip</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=242224" target="_blank">A2 TECHNOLOGIES CO.,LTD.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">10</td>
+    <td align="center"></td>
+    <td align="center">43,000</td>
+    <td align="center">
+     43,000</td> 
+    <td align="center">
+    0 %
+    </td> 
+    <td align="center">16/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">54</td>
+    <td class="sorting_1">Kawinthip</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=3241" target="_blank">Access Consulting Services Co., Ltd.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">3</td>
+    <td align="center"></td>
+    <td align="center">20,000</td>
+    <td align="center">
+     20,000</td> 
+    <td align="center">
+    0 %
+    </td> 
+    <td align="center">02/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">55</td>
+    <td class="sorting_1">Kawinthip</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=16410" target="_blank">CHAZ Insurance Brokers Limited</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">16</td>
+     <td align="center">16</td>
+      <td align="center">
+      50000</td>
+    <td align="center">999</td>
+    <td align="center"></td>
+    <td align="center">40,000</td>
+    <td align="center">
+     40,000</td> 
+    <td align="center">
+    0 %
+    </td> 
+    <td align="center">10/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">56</td>
+    <td class="sorting_1">Kawinthip</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=17068" target="_blank">Carpets International Thailand Public Company Limited</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">13</td>
+     <td align="center">13</td>
+      <td align="center">
+      90000</td>
+    <td align="center">999</td>
+    <td align="center"></td>
+    <td align="center">85,500</td>
+    <td align="center">
+     80,400</td> 
+    <td align="center">
+    6.34 %
+    </td> 
+    <td align="center">02/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">57</td>
+    <td class="sorting_1">Kawinthip</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=29062" target="_blank">Independent Wine &amp; Spirit (Thailand) Co., Ltd.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">999</td>
+    <td align="center"></td>
+    <td align="center">39,000</td>
+    <td align="center">
+     35,000</td> 
+    <td align="center">
+    11.43 %
+    </td> 
+    <td align="center">12/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">58</td>
+    <td class="sorting_1">Kawinthip</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=3731" target="_blank">JD Food Public Company Limited</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">16</td>
+     <td align="center">16</td>
+      <td align="center">
+      74000</td>
+    <td align="center">5</td>
+    <td align="center"></td>
+    <td align="center">35,000</td>
+    <td align="center">
+     35,000</td> 
+    <td align="center">
+    0 %
+    </td> 
+    <td align="center">17/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">59</td>
+    <td class="sorting_1">Kawinthip</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=2092" target="_blank">Pylon Public Co., Ltd.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">10</td>
+    <td align="center">2 Months </td>
+    <td align="center">45,000</td>
+    <td align="center">
+     45,000</td> 
+    <td align="center">
+    0 %
+    </td> 
+    <td align="center">13/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">60</td>
+    <td class="sorting_1">Kawinthip</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=34604" target="_blank">REVOMED GROUP CO., LTD.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">25</td>
+     <td align="center">25</td>
+      <td align="center">
+      90000</td>
+    <td align="center">999</td>
+    <td align="center"></td>
+    <td align="center">68,000</td>
+    <td align="center">
+     60,700</td> 
+    <td align="center">
+    12.03 %
+    </td> 
+    <td align="center">20/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">61</td>
+    <td class="sorting_1">Kawinthip</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=275" target="_blank">Solomon Technology Thailand Co.,Ltd.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">5</td>
+     <td align="center">5</td>
+      <td align="center">
+      10000</td>
+    <td align="center">5</td>
+    <td align="center"></td>
+    <td align="center">28,000</td>
+    <td align="center">
+     28,000</td> 
+    <td align="center">
+    0 %
+    </td> 
+    <td align="center">06/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">62</td>
+    <td class="sorting_1">Kawinthip</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=1610" target="_blank">Thai Meidensha Co., Ltd.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">999</td>
+    <td align="center"></td>
+    <td align="center">88,785</td>
+    <td align="center">
+     88,785</td> 
+    <td align="center">
+    0 %
+    </td> 
+    <td align="center">30/01/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">63</td>
+    <td class="sorting_1">Kawinthip</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=19469" target="_blank">B.F.M. Co., Ltd.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">999</td>
+    <td align="center"></td>
+    <td align="center">70,000</td>
+    <td align="center">
+     50,000</td> 
+    <td align="center">
+    40 %
+    </td> 
+    <td align="center">24/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">64</td>
+    <td class="sorting_1">Kawinthip</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=24681" target="_blank">Connex Business Online Co.,Ltd.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">999</td>
+    <td align="center"></td>
+    <td align="center">40,000</td>
+    <td align="center">
+     33,300</td> 
+    <td align="center">
+    20.12 %
+    </td> 
+    <td align="center">05/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">65</td>
+    <td class="sorting_1">Kawinthip</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=1350" target="_blank">Yokohama Rubber (Thailand) Co.,Ltd.</a></td> 
+     <td align="center">
+    Major Player C</td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">1</td>
+    <td align="center"></td>
+    <td align="center">9,500</td>
+    <td align="center">
+     9,500</td> 
+    <td align="center">
+    0 %
+    </td> 
+    <td align="center">11/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">66</td>
+    <td class="sorting_1">Paemika</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=22769" target="_blank">InterGold Gold Trade Co.,Ltd</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">16</td>
+     <td align="center">16</td>
+      <td align="center">
+      74000</td>
+    <td align="center">10</td>
+    <td align="center"></td>
+    <td align="center">50,000</td>
+    <td align="center">
+     46,728</td> 
+    <td align="center">
+    7 %
+    </td> 
+    <td align="center">18/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">67</td>
+    <td class="sorting_1">Paemika</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=19447" target="_blank">Sino-Pacific Trading (Thailand) Co., Ltd.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">74</td>
+     <td align="center">74</td>
+      <td align="center">
+      100000</td>
+    <td align="center">999</td>
+    <td align="center"></td>
+    <td align="center">70,000</td>
+    <td align="center">
+     70,000</td> 
+    <td align="center">
+    0 %
+    </td> 
+    <td align="center">17/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">68</td>
+    <td class="sorting_1">Paemika</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=1340" target="_blank">West Coast Engineering Co., Ltd.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">1</td>
+     <td align="center">1</td>
+      <td align="center">
+      6000</td>
+    <td align="center">999</td>
+    <td align="center"></td>
+    <td align="center">40,000</td>
+    <td align="center">
+     27,000</td> 
+    <td align="center">
+    48.15 %
+    </td> 
+    <td align="center">30/01/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">69</td>
+    <td class="sorting_1">Paemika</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=221930" target="_blank">Restaurants Development Co.,Ltd.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">24</td>
+     <td align="center">24</td>
+      <td align="center">
+      90000</td>
+    <td align="center">999</td>
+    <td align="center"></td>
+    <td align="center">72,000</td>
+    <td align="center">
+     72,000</td> 
+    <td align="center">
+    0 %
+    </td> 
+    <td align="center">23/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">70</td>
+    <td class="sorting_1">Paemika</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=8980" target="_blank">Thanasiri Group Public Company Limited</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">10</td>
+     <td align="center">10</td>
+      <td align="center">
+      42000</td>
+    <td align="center">999</td>
+    <td align="center"></td>
+    <td align="center">32,000</td>
+    <td align="center">
+     28,000</td> 
+    <td align="center">
+    14.29 %
+    </td> 
+    <td align="center">04/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">71</td>
+    <td class="sorting_1">Paemika</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=278385" target="_blank">Yaoyao Info Tech (Thailand) Co., Ltd.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">9</td>
+     <td align="center">9</td>
+      <td align="center">
+      42000</td>
+    <td align="center">999</td>
+    <td align="center"></td>
+    <td align="center">80,000</td>
+    <td align="center">
+     ไม่มีแพ็คก่อนหน้า</td> 
+    <td align="center">
+    </td> 
+    <td align="center">03/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">72</td>
+    <td class="sorting_1">Paemika</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=257873" target="_blank">บริษัท เอเวอร์กรีน เคมีคอล (ประเทศไทย) จำกัด</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">999</td>
+    <td align="center"></td>
+    <td align="center">60,000</td>
+    <td align="center">
+     45,900</td> 
+    <td align="center">
+    30.72 %
+    </td> 
+    <td align="center">20/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">73</td>
+    <td class="sorting_1">Paemika</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=292385" target="_blank">บริษัท ไชยมงคล จำกัด</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">999</td>
+    <td align="center"></td>
+    <td align="center">18,000</td>
+    <td align="center">
+     18,000</td> 
+    <td align="center">
+    0 %
+    </td> 
+    <td align="center">03/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">74</td>
+    <td class="sorting_1">Pak</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=248330" target="_blank">Kampoo Engineering Co., Ltd.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">2 + 1</td>
+    <td align="center">1 jobs </td>
+    <td align="center">18,000</td>
+    <td align="center">
+     9,500</td> 
+    <td align="center">
+    89.47 %
+    </td> 
+    <td align="center">17/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">75</td>
+    <td class="sorting_1">Pak</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=238124" target="_blank">บริษัท เค เวฟ จำกัด</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">10</td>
+     <td align="center">10</td>
+      <td align="center">
+      42000</td>
+    <td align="center">1</td>
+    <td align="center"></td>
+    <td align="center">8,000</td>
+    <td align="center">
+     25,000</td> 
+    <td align="center">
+    -68 %
+    </td> 
+    <td align="center">17/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">76</td>
+    <td class="sorting_1">Pak</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=36807" target="_blank">ABLE MEDICAL CO., LTD. (มหาสารคาม)</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">10</td>
+     <td align="center">10</td>
+      <td align="center">
+      42000</td>
+    <td align="center">3</td>
+    <td align="center"></td>
+    <td align="center">20,000</td>
+    <td align="center">
+     20,000</td> 
+    <td align="center">
+    0 %
+    </td> 
+    <td align="center">20/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">77</td>
+    <td class="sorting_1">Pak</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=25733" target="_blank">B.S.Y. CONSTRUCTION CO.,LTD.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">5</td>
+     <td align="center">5</td>
+      <td align="center">
+      24000</td>
+    <td align="center">3</td>
+    <td align="center"></td>
+    <td align="center">18,000</td>
+    <td align="center">
+     11,100</td> 
+    <td align="center">
+    62.16 %
+    </td> 
+    <td align="center">18/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">78</td>
+    <td class="sorting_1">Pak</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=35910" target="_blank">GENSIGN RESEARCH COMPANY LIMITED</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">1</td>
+    <td align="center"></td>
+    <td align="center">6,000</td>
+    <td align="center">
+     9,500</td> 
+    <td align="center">
+    -36.84 %
+    </td> 
+    <td align="center">24/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">79</td>
+    <td class="sorting_1">Pak</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=25684" target="_blank">Starprint Public Co.,Ltd.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">5</td>
+     <td align="center">5</td>
+      <td align="center">
+      24000</td>
+    <td align="center">999</td>
+    <td align="center"></td>
+    <td align="center">55,000</td>
+    <td align="center">
+     35,000</td> 
+    <td align="center">
+    57.14 %
+    </td> 
+    <td align="center">19/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">80</td>
+    <td class="sorting_1">Panadda</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=19033" target="_blank">Autocorp Holding Public Co.,Ltd.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">3</td>
+     <td align="center">3</td>
+      <td align="center">
+      30000</td>
+    <td align="center">10</td>
+    <td align="center"></td>
+    <td align="center">55,000</td>
+    <td align="center">
+     70,200</td> 
+    <td align="center">
+    -21.65 %
+    </td> 
+    <td align="center">24/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">81</td>
+    <td class="sorting_1">Panadda</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=18427" target="_blank">MAHLE Services (Thailand) Ltd.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">3</td>
+     <td align="center">3</td>
+      <td align="center">
+      17000</td>
+    <td align="center">3</td>
+    <td align="center"></td>
+    <td align="center">33,500</td>
+    <td align="center">
+     60,000</td> 
+    <td align="center">
+    -44.17 %
+    </td> 
+    <td align="center">13/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">82</td>
+    <td class="sorting_1">Panadda</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=5981" target="_blank">Chokephana (2512) Co.,Ltd.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">1</td>
+    <td align="center"></td>
+    <td align="center">7,000</td>
+    <td align="center">
+     13,000</td> 
+    <td align="center">
+    -46.15 %
+    </td> 
+    <td align="center">10/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">83</td>
+    <td class="sorting_1">Panadda</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=257419" target="_blank">L.P.N. Development PCL.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">15</td>
+     <td align="center">15</td>
+      <td align="center">
+      63000</td>
+    <td align="center">999</td>
+    <td align="center"></td>
+    <td align="center">65,000</td>
+    <td align="center">
+     58,000</td> 
+    <td align="center">
+    12.07 %
+    </td> 
+    <td align="center">04/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">84</td>
+    <td class="sorting_1">Pancheewa.c</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=278656" target="_blank">AL SOLUTIONS AND SERVICES (THAILAND) CO., LTD.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">5</td>
+    <td align="center"></td>
+    <td align="center">28,000</td>
+    <td align="center">
+     16,000</td> 
+    <td align="center">
+    75 %
+    </td> 
+    <td align="center">24/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">85</td>
+    <td class="sorting_1">Pancheewa.c</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=18612" target="_blank">Eclipse Computing (Thailand) Limited</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">5</td>
+     <td align="center">5</td>
+      <td align="center">
+      24000</td>
+    <td align="center">10</td>
+    <td align="center"></td>
+    <td align="center">50,000</td>
+    <td align="center">
+     50,000</td> 
+    <td align="center">
+    0 %
+    </td> 
+    <td align="center">30/01/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">86</td>
+    <td class="sorting_1">Pancheewa.c</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=21550" target="_blank">Isuzu Global CV Engineering Center Co.,Ltd</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">999</td>
+    <td align="center"></td>
+    <td align="center">100,800</td>
+    <td align="center">
+     75,200</td> 
+    <td align="center">
+    34.04 %
+    </td> 
+    <td align="center">13/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">87</td>
+    <td class="sorting_1">Pancheewa.c</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=27393" target="_blank">Kanit Engineering Corp.,Ltd.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">10</td>
+    <td align="center"></td>
+    <td align="center">38,000</td>
+    <td align="center">
+     38,000</td> 
+    <td align="center">
+    0 %
+    </td> 
+    <td align="center">11/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">88</td>
+    <td class="sorting_1">Pancheewa.c</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=22581" target="_blank">MOBILIZE CO.,LTD.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">5</td>
+    <td align="center">2 Months </td>
+    <td align="center">25,000</td>
+    <td align="center">
+     25,000</td> 
+    <td align="center">
+    0 %
+    </td> 
+    <td align="center">13/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">89</td>
+    <td class="sorting_1">Pancheewa.c</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=209677" target="_blank">QRAMO MATERIALS COMPANY LIMITED</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">1 + 1</td>
+    <td align="center">1 jobs </td>
+    <td align="center">12,000</td>
+    <td align="center">
+     12,000</td> 
+    <td align="center">
+    0 %
+    </td> 
+    <td align="center">18/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">90</td>
+    <td class="sorting_1">Pancheewa.c</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=33043" target="_blank">Green Hi Product Co., Ltd</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">1</td>
+     <td align="center">1</td>
+      <td align="center">
+      6000</td>
+    <td align="center">1 + 1</td>
+    <td align="center">1 jobs </td>
+    <td align="center">11,000</td>
+    <td align="center">
+     11,000</td> 
+    <td align="center">
+    0 %
+    </td> 
+    <td align="center">29/01/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">91</td>
+    <td class="sorting_1">Prapassarawe</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=1882" target="_blank">Casa Rocca Co.,Ltd</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">999</td>
+    <td align="center">1 Months </td>
+    <td align="center">37,383</td>
+    <td align="center">
+     64,300</td> 
+    <td align="center">
+    -41.86 %
+    </td> 
+    <td align="center">24/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">92</td>
+    <td class="sorting_1">Prapassarawe</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=1555" target="_blank">Narai Property Co., Ltd.</a></td> 
+     <td align="center">
+    Major Player C</td>
+    <td align="center">0</td>
+    <td align="center">1</td>
+     <td align="center">1</td>
+      <td align="center">
+      6000</td>
+    <td align="center">5</td>
+    <td align="center"></td>
+    <td align="center">30,000</td>
+    <td align="center">
+     48,000</td> 
+    <td align="center">
+    -37.5 %
+    </td> 
+    <td align="center">18/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">93</td>
+    <td class="sorting_1">Prapassarawe</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=8385" target="_blank">Qbic Engineers &amp; Architects Co.,Ltd</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">10</td>
+    <td align="center">2 Months </td>
+    <td align="center">38,000</td>
+    <td align="center">
+     38,000</td> 
+    <td align="center">
+    0 %
+    </td> 
+    <td align="center">02/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">94</td>
+    <td class="sorting_1">Prapassarawe</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=249169" target="_blank">SWEETBEAUTY COMPANY LIMITED</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">29</td>
+     <td align="center">29</td>
+      <td align="center">
+      96000</td>
+    <td align="center">1</td>
+    <td align="center"></td>
+    <td align="center">7,000</td>
+    <td align="center">
+     7,000</td> 
+    <td align="center">
+    0 %
+    </td> 
+    <td align="center">17/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">95</td>
+    <td class="sorting_1">Prapassarawe</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=30944" target="_blank">บริษัท บีส กรุงเทพฯ บริการ จำกัด</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">1 + 1</td>
+    <td align="center">1 jobs </td>
+    <td align="center">11,000</td>
+    <td align="center">
+     6,000</td> 
+    <td align="center">
+    83.33 %
+    </td> 
+    <td align="center">02/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">96</td>
+    <td class="sorting_1">Prapassarawe</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=35466" target="_blank">Tectitan Marketing (Thailand) Co.,Ltd.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">1</td>
+    <td align="center"></td>
+    <td align="center">7,000</td>
+    <td align="center">
+     7,000</td> 
+    <td align="center">
+    0 %
+    </td> 
+    <td align="center">17/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">97</td>
+    <td class="sorting_1">Prapassarawe</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=127882" target="_blank">Yearrakarn Co.,Ltd.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">999</td>
+    <td align="center"></td>
+    <td align="center">67,200</td>
+    <td align="center">
+     48,000</td> 
+    <td align="center">
+    40 %
+    </td> 
+    <td align="center">24/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">98</td>
+    <td class="sorting_1">Prapassarawe</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=122093" target="_blank">บริษัท เอ็นทีเอ็น เทรดดิ้ง-ประเทศไทย จำกัด (สำนักงานใหญ่)</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">9</td>
+     <td align="center">9</td>
+      <td align="center">
+      42000</td>
+    <td align="center">2 + 2</td>
+    <td align="center">2 jobs </td>
+    <td align="center">21,000</td>
+    <td align="center">
+     2,000</td> 
+    <td align="center">
+    950 %
+    </td> 
+    <td align="center">12/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">99</td>
+    <td class="sorting_1">Sanyapong</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=7588" target="_blank">Asia Pacific Petrochemical Co., Ltd.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">2</td>
+     <td align="center">2</td>
+      <td align="center">
+      12000</td>
+    <td align="center">5</td>
+    <td align="center"></td>
+    <td align="center">30,000</td>
+    <td align="center">
+     30,000</td> 
+    <td align="center">
+    0 %
+    </td> 
+    <td align="center">04/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">100</td>
+    <td class="sorting_1">Sanyapong</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=6607" target="_blank">Forth Corporation (Public) Co., Ltd.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">999</td>
+    <td align="center"></td>
+    <td align="center">160,000</td>
+    <td align="center">
+     116,000</td> 
+    <td align="center">
+    37.93 %
+    </td> 
+    <td align="center">18/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">101</td>
+    <td class="sorting_1">Sanyapong</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=19991" target="_blank">Forth Smart Service Public Company Limited</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">10</td>
+    <td align="center"></td>
+    <td align="center">55,000</td>
+    <td align="center">
+     52,000</td> 
+    <td align="center">
+    5.77 %
+    </td> 
+    <td align="center">20/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">102</td>
+    <td class="sorting_1">Sanyapong</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=20169" target="_blank">Honour Lane Logistics Co.,Ltd. (Thailand Branch)</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">15</td>
+    <td align="center">2 Months </td>
+    <td align="center">65,000</td>
+    <td align="center">
+     24,000</td> 
+    <td align="center">
+    170.83 %
+    </td> 
+    <td align="center">30/01/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">103</td>
+    <td class="sorting_1">Sanyapong</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=1990" target="_blank">Kumon (Thailand) Co.,Ltd.</a></td> 
+     <td align="center">
+    Major Player C</td>
+    <td align="center">0</td>
+    <td align="center">1</td>
+     <td align="center">1</td>
+      <td align="center">
+      6000</td>
+    <td align="center">2</td>
+    <td align="center"></td>
+    <td align="center">18,000</td>
+    <td align="center">
+     18,000</td> 
+    <td align="center">
+    0 %
+    </td> 
+    <td align="center">13/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">104</td>
+    <td class="sorting_1">Sanyapong</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=16323" target="_blank">Lanna Resources Public Company Limited</a></td> 
+     <td align="center">
+    Major Player C</td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">5</td>
+    <td align="center"></td>
+    <td align="center">35,000</td>
+    <td align="center">
+     57,600</td> 
+    <td align="center">
+    -39.24 %
+    </td> 
+    <td align="center">20/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">105</td>
+    <td class="sorting_1">Sanyapong</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=237656" target="_blank">META Corporation Public Company Limited</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">33</td>
+     <td align="center">33</td>
+      <td align="center">
+      120000</td>
+    <td align="center">999</td>
+    <td align="center"></td>
+    <td align="center">60,000</td>
+    <td align="center">
+     53,600</td> 
+    <td align="center">
+    11.94 %
+    </td> 
+    <td align="center">06/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">106</td>
+    <td class="sorting_1">Sanyapong</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=1441" target="_blank">Maxway Co.,Ltd.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">3</td>
+    <td align="center"></td>
+    <td align="center">21,000</td>
+    <td align="center">
+     21,000</td> 
+    <td align="center">
+    0 %
+    </td> 
+    <td align="center">30/01/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">107</td>
+    <td class="sorting_1">Sanyapong</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=1792" target="_blank">NSK Bearings (Thailand) Co., Ltd.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">10</td>
+    <td align="center"></td>
+    <td align="center">60,000</td>
+    <td align="center">
+     72,000</td> 
+    <td align="center">
+    -16.67 %
+    </td> 
+    <td align="center">17/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">108</td>
+    <td class="sorting_1">Sanyapong</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=20946" target="_blank">Synergysoft Solution Co.,Ltd.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">999</td>
+    <td align="center"></td>
+    <td align="center">24,000</td>
+    <td align="center">
+     25,000</td> 
+    <td align="center">
+    -4 %
+    </td> 
+    <td align="center">06/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">109</td>
+    <td class="sorting_1">Sanyapong</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=4658" target="_blank">TOKIN ELECTRONICS (THAILAND) CO.,LTD.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">999</td>
+    <td align="center"></td>
+    <td align="center">100,000</td>
+    <td align="center">
+     68,000</td> 
+    <td align="center">
+    47.06 %
+    </td> 
+    <td align="center">24/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">110</td>
+    <td class="sorting_1">Sanyapong</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=1502" target="_blank">Yumark Enterprise (Thailand) Co., Ltd.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">1</td>
+     <td align="center">1</td>
+      <td align="center">
+      6000</td>
+    <td align="center">999</td>
+    <td align="center"></td>
+    <td align="center">57,200</td>
+    <td align="center">
+     21,000</td> 
+    <td align="center">
+    172.38 %
+    </td> 
+    <td align="center">05/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">111</td>
+    <td class="sorting_1">Sanyapong</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=6288" target="_blank">Material World Co.,Ltd.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">26</td>
+     <td align="center">26</td>
+      <td align="center">
+      96000</td>
+    <td align="center">10</td>
+    <td align="center"></td>
+    <td align="center">50,000</td>
+    <td align="center">
+     68,000</td> 
+    <td align="center">
+    -26.47 %
+    </td> 
+    <td align="center">16/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="even">
+    <td align="center">112</td>
+    <td class="sorting_1">Saruta</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=19861" target="_blank">Seacon Development Public Co.,Ltd.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">3</td>
+     <td align="center">3</td>
+      <td align="center">
+      17000</td>
+    <td align="center">3</td>
+    <td align="center"></td>
+    <td align="center">27,000</td>
+    <td align="center">
+     27,100</td> 
+    <td align="center">
+    -0.37 %
+    </td> 
+    <td align="center">19/02/2026</td>
+   
+ 
+  </tr><tr role="row" class="odd">
+    <td align="center">113</td>
+    <td class="sorting_1">Saruta</td>  
+    <td><a href="https://aecall.superresume.com/ae/comse?id_emp=3772" target="_blank">Union Autoparts Manufacturing Co.,Ltd.</a></td> 
+     <td align="center">
+    </td>
+    <td align="center">0</td>
+    <td align="center">0</td>
+     <td align="center">0</td>
+      <td align="center">
+      </td>
+    <td align="center">5</td>
+    <td align="center">1 Months </td>
+    <td align="center">29,000</td>
+    <td align="center">
+     25,000</td> 
+    <td align="center">
+    16 %
+    </td> 
+    <td align="center">24/02/2026</td>
+   
+ 
+  </tr></tbody>
+  <tbody><tr style="background-color: #FFFF01;">
+	 <td colspan="10" align="right">Total</td>
+	 <td align="center">7,335,193</td>
+	  <td colspan="3"></td>
+  	</tr>
+  
+</tbody></table></div>  
+
+
+<div class="glasp-ui-wrapper" id="glasp-ui-wrapper" style="height: 0px; width: 0px; padding: 0px;"><iframe name="glasp-tooltip-iframe" id="glasp-tooltip-iframe" style="display: none;" src="./Renewal_Feb2026_files/saved_resource.html"></iframe><iframe name="glasp-sidebar-iframe" id="glasp-sidebar-iframe" style="display: none !important;width: 0px !important; min-width: 0px !important; max-width: 320px; height: 100%; background: transparent; margin: auto; position: fixed; top: 0px; right: 0px; left: auto; z-index: 9000000000000000000;border: none !important;" src="./Renewal_Feb2026_files/saved_resource(1).html"></iframe></div><div id="yt_article_summary_widget_wrapper" class="yt_article_summary_widget_wrapper" style="display: none; margin: auto; width: fit-content; padding: 0px; border-radius: 100%;">
+        <div id="yt_article_summary_widget" class="yt_article_summary_widget"><svg width="24" height="24" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M1.40123 27.3686C-0.44103 25.5284 -0.441033 22.5449 1.4012 20.7047L16.5971 5.52573L24.0098 12.9301L5.47818 31.4409L1.40123 27.3686Z" fill="#FF4E74"></path>
+        <path d="M35.1286 24.0367L16.5972 5.5258L20.6741 1.45341C22.5164 -0.386772 25.5033 -0.386775 27.3455 1.45341L42.5415 16.6323L35.1286 24.0367Z" fill="#FFF85E"></path>
+        <path d="M24.0099 35.143L42.5416 16.6323L46.6183 20.7046C48.4606 22.5448 48.4606 25.5284 46.6183 27.3686L31.4224 42.5476L24.0099 35.143Z" fill="#76FF54"></path>
+        <path d="M27.3454 46.6198C25.5032 48.4601 22.5163 48.4601 20.674 46.6198L5.47815 31.4409L12.8908 24.0366L31.4223 42.5476L27.3454 46.6198Z" fill="#5C94FF"></path>
+    </svg></div>
+        <div id="yt_article_summary_close_button" class="yt_article_summary_close_button">×</div>
+    </div><div id="glasp-extension-toast-container" style="position: fixed; top: 32px; right: 16px; z-index: 2147483647; display: none; flex-direction: column; align-items: flex-end; height: 0px; width: auto; margin: 0px; padding: 0px;"></div></body></html>

@@ -1,0 +1,460 @@
+    <!-- TAB 3: Tab 3 Bridge (Placeholder) -->
+<div id="tab-3" class="tab-content bridge-tab">
+    <div class="tab-header">
+        <h2>CC↔AE Bridge - วิเคราะห์ความสัมพันธ์</h2>
+        <p class="tab-subtitle">Analysis of CC-AE relationships across renewed deals</p>
+    </div>
+
+    <!-- KPI Cards Section -->
+    <div class="section">
+        <h3 class="section-title">Key Performance Indicators</h3>
+        <div id="bridge-kpi-container" class="kpi-grid">
+            <!-- Populated by renderBridgeKPIs() -->
+        </div>
+    </div>
+
+    <!-- Heatmap Section -->
+    <div class="section">
+        <h3 class="section-title">Heatmap: Received vs Expire Month (Price Sum)</h3>
+        <div class="heatmap-section">
+            <p class="section-description">Matrix showing total deal prices by received and expire month. Darker purple indicates higher values.</p>
+            <div id="bridge-heatmap" class="heatmap-wrapper">
+                <!-- Populated by renderBridgeHeatmap() -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Lead Time Analysis Section -->
+    <div class="section">
+        <h3 class="section-title">CC Preparation Timeline Analysis</h3>
+        <p class="section-description">Lead time breakdown by expiry month. Green: 3+ months before, Yellow: 1-2 months, Orange: same month, Red: after expiry.</p>
+        <div id="lead-time-analysis" class="lead-time-wrapper">
+            <!-- Populated by renderLeadTimeAnalysis() -->
+        </div>
+    </div>
+
+    <!-- Revenue Source Analysis Section -->
+    <div class="section">
+        <h3 class="section-title">AE Revenue Source Analysis</h3>
+        <p class="section-description">Revenue contribution by expiry month for each received month. Shows where revenue originated.</p>
+        <div id="revenue-source-analysis" class="revenue-wrapper">
+            <!-- Populated by renderRevenueSourceAnalysis() -->
+        </div>
+    </div>
+
+    <!-- Detail Table Section -->
+    <div class="section">
+        <h3 class="section-title">Bridge Deals Detail Table</h3>
+        <p class="section-description">All 303 renewed deals with company, CC, AE, grade, pricing, and lead time analysis. Click page numbers to navigate.</p>
+        <div id="bridge-table-container" class="table-container">
+            <!-- Populated by renderBridgeTable() -->
+        </div>
+    </div>
+
+    <!-- Styles -->
+    <style>
+        #tab-3 {
+            padding: 20px;
+            background: #f8f9fa;
+            color: #333;
+        }
+
+        .bridge-tab .tab-header {
+            margin-bottom: 30px;
+            border-bottom: 2px solid #7c3aed;
+            padding-bottom: 15px;
+        }
+
+        .bridge-tab .tab-header h2 {
+            color: #7c3aed;
+            font-size: 28px;
+            margin: 0 0 5px 0;
+            font-weight: 700;
+        }
+
+        .bridge-tab .tab-subtitle {
+            color: #666;
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .bridge-tab .section {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .bridge-tab .section-title {
+            color: #7c3aed;
+            font-size: 18px;
+            margin: 0 0 15px 0;
+            font-weight: 600;
+            border-left: 4px solid #7c3aed;
+            padding-left: 12px;
+        }
+
+        .bridge-tab .section-description {
+            color: #999;
+            font-size: 13px;
+            margin: 0 0 15px 0;
+            font-style: italic;
+        }
+
+        /* KPI Cards */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .kpi-card {
+            background: linear-gradient(135deg, #f3f0ff 0%, #ede9fe 100%);
+            border: 1px solid #e9d5ff;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.15);
+        }
+
+        .kpi-label {
+            color: #666;
+            font-size: 12px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .kpi-value {
+            color: #7c3aed;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .kpi-subtitle {
+            color: #999;
+            font-size: 12px;
+        }
+
+        /* Heatmap */
+        .heatmap-section {
+            overflow-x: auto;
+        }
+
+        .heatmap-wrapper {
+            overflow-x: auto;
+            background: #fafafa;
+            border-radius: 6px;
+            padding: 15px;
+        }
+
+        .heatmap-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            background: white;
+        }
+
+        .heatmap-table th,
+        .heatmap-table td {
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .heatmap-table th {
+            background: #f3f0ff;
+            color: #7c3aed;
+            font-weight: 600;
+        }
+
+        .heatmap-table .month-label {
+            background: #f9f5ff;
+            font-weight: 600;
+            color: #7c3aed;
+            text-align: left;
+        }
+
+        /* Lead Time Analysis */
+        .lead-time-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .lead-time-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .lead-time-item {
+            background: #f9f5ff;
+            border: 1px solid #e9d5ff;
+            border-radius: 6px;
+            padding: 15px;
+        }
+
+        .lead-time-month {
+            font-size: 13px;
+            font-weight: 600;
+            color: #7c3aed;
+            margin-bottom: 10px;
+        }
+
+        .lead-time-bar-container {
+            display: flex;
+            height: 20px;
+            background: #e5e7eb;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .bar-segment {
+            height: 100%;
+            display: inline-block;
+            transition: opacity 0.2s;
+        }
+
+        .bar-segment:hover {
+            opacity: 0.8;
+        }
+
+        .lead-time-stats {
+            font-size: 12px;
+            color: #666;
+            margin-top: 8px;
+        }
+
+        /* Revenue Source Analysis */
+        .revenue-wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .revenue-card {
+            background: linear-gradient(135deg, #f3f0ff 0%, #ede9fe 100%);
+            border: 1px solid #e9d5ff;
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .revenue-month {
+            font-size: 12px;
+            font-weight: 600;
+            color: #7c3aed;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .revenue-amount {
+            font-size: 24px;
+            font-weight: 700;
+            color: #7c3aed;
+            margin-bottom: 15px;
+        }
+
+        .revenue-breakdown {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .breakdown-item {
+            display: grid;
+            grid-template-columns: 40px 1fr 40px;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+        }
+
+        .expire-label {
+            color: #666;
+            font-weight: 500;
+        }
+
+        .breakdown-bar {
+            height: 16px;
+            border-radius: 3px;
+            min-width: 20px;
+        }
+
+        .breakdown-pct {
+            color: #7c3aed;
+            font-weight: 600;
+            text-align: right;
+        }
+
+        /* Table */
+        .table-container {
+            overflow-x: auto;
+        }
+
+        .table-wrapper {
+            margin-bottom: 20px;
+        }
+
+        .bridge-detail-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+            background: white;
+        }
+
+        .bridge-detail-table th {
+            background: #f3f0ff;
+            color: #7c3aed;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid #e9d5ff;
+            position: sticky;
+            top: 0;
+        }
+
+        .bridge-detail-table td {
+            padding: 12px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .bridge-detail-table tbody tr:hover {
+            background: #f9f5ff;
+        }
+
+        .company-cell a {
+            color: #7c3aed;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .company-cell a:hover {
+            text-decoration: underline;
+        }
+
+        .price-cell {
+            text-align: right;
+            font-family: 'Courier New', monospace;
+            color: #333;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .page-btn {
+            background: #f0f0f0;
+            color: #333;
+            border: 1px solid #ddd;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .page-btn:hover {
+            background: #e0e0e0;
+            border-color: #bbb;
+        }
+
+        .page-btn.active {
+            background: #7c3aed;
+            color: white;
+            border-color: #7c3aed;
+        }
+
+        .page-info {
+            color: #999;
+            font-size: 11px;
+            margin-left: 15px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            #tab-3 {
+                padding: 15px;
+            }
+
+            .bridge-tab .section {
+                padding: 15px;
+                margin-bottom: 15px;
+            }
+
+            .kpi-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+
+            .kpi-value {
+                font-size: 24px;
+            }
+
+            .heatmap-table th,
+            .heatmap-table td {
+                padding: 8px;
+                font-size: 11px;
+            }
+
+            .lead-time-container {
+                grid-template-columns: 1fr;
+            }
+
+            .revenue-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .bridge-detail-table {
+                font-size: 11px;
+            }
+
+            .bridge-detail-table th,
+            .bridge-detail-table td {
+                padding: 8px;
+            }
+
+            .pagination {
+                flex-wrap: wrap;
+            }
+        }
+
+        .ae-month-btn {
+            padding: 10px 16px;
+            border: 2px solid #e67e22;
+            background-color: transparent;
+            color: #e67e22;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            font-family: 'Sarabun', sans-serif;
+            transition: all 0.2s;
+        }
+        .ae-month-btn:hover {
+            background-color: #fef3c7;
+        }
+        .ae-month-btn.active {
+            background-color: #e67e22;
+            color: white;
+        }
+    </style>
+</div>

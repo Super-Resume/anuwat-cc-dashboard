@@ -1,0 +1,612 @@
+[
+  {
+    "month": "2026-01",
+    "ae": "Chatsuda",
+    "current_com": 10,
+    "current_value": 1393007.0,
+    "current_db_com": 7,
+    "current_db_value": 953700.0,
+    "total_com": 22,
+    "total_value": 1702844.0
+  },
+  {
+    "month": "2026-01",
+    "ae": "Kawinthip",
+    "current_com": 9,
+    "current_value": 556000.0,
+    "current_db_com": 4,
+    "current_db_value": 312000.0,
+    "total_com": 19,
+    "total_value": 749200.0
+  },
+  {
+    "month": "2026-01",
+    "ae": "Kanok",
+    "current_com": 14,
+    "current_value": 840912.0,
+    "current_db_com": 7,
+    "current_db_value": 611112.0,
+    "total_com": 20,
+    "total_value": 955412.0
+  },
+  {
+    "month": "2026-01",
+    "ae": "Prapassarawe",
+    "current_com": 4,
+    "current_value": 248000.0,
+    "current_db_com": 1,
+    "current_db_value": 48000.0,
+    "total_com": 10,
+    "total_value": 372500.0
+  },
+  {
+    "month": "2026-01",
+    "ae": "Pancheewa.c",
+    "current_com": 9,
+    "current_value": 262897.0,
+    "current_db_com": 4,
+    "current_db_value": 85000.0,
+    "total_com": 24,
+    "total_value": 592097.0
+  },
+  {
+    "month": "2026-01",
+    "ae": "Napat.A",
+    "current_com": 0,
+    "current_value": 0.0,
+    "current_db_com": 0,
+    "current_db_value": 0.0,
+    "total_com": 0,
+    "total_value": 0.0
+  },
+  {
+    "month": "2026-01",
+    "ae": "Pak",
+    "current_com": 7,
+    "current_value": 173000.0,
+    "current_db_com": 3,
+    "current_db_value": 115000.0,
+    "total_com": 13,
+    "total_value": 330500.0
+  },
+  {
+    "month": "2026-01",
+    "ae": "Aornpailin",
+    "current_com": 1,
+    "current_value": 2000.0,
+    "current_db_com": 0,
+    "current_db_value": 0.0,
+    "total_com": 16,
+    "total_value": 343000.0
+  },
+  {
+    "month": "2026-01",
+    "ae": "Kanlayanee",
+    "current_com": 8,
+    "current_value": 926566.0,
+    "current_db_com": 4,
+    "current_db_value": 611800.0,
+    "total_com": 22,
+    "total_value": 1218566.0
+  },
+  {
+    "month": "2026-01",
+    "ae": "Paemika",
+    "current_com": 5,
+    "current_value": 301000.0,
+    "current_db_com": 2,
+    "current_db_value": 128000.0,
+    "total_com": 13,
+    "total_value": 617000.0
+  },
+  {
+    "month": "2026-01",
+    "ae": "Panadda",
+    "current_com": 9,
+    "current_value": 707500.0,
+    "current_db_com": 7,
+    "current_db_value": 649000.0,
+    "total_com": 21,
+    "total_value": 1044400.0
+  },
+  {
+    "month": "2026-01",
+    "ae": "Prakaifa",
+    "current_com": 2,
+    "current_value": 59000.0,
+    "current_db_com": 2,
+    "current_db_value": 59000.0,
+    "total_com": 14,
+    "total_value": 368700.0
+  },
+  {
+    "month": "2026-01",
+    "ae": "Saruta",
+    "current_com": 6,
+    "current_value": 160500.0,
+    "current_db_com": 3,
+    "current_db_value": 58000.0,
+    "total_com": 21,
+    "total_value": 426200.0
+  },
+  {
+    "month": "2026-01",
+    "ae": "Dollaporn",
+    "current_com": 11,
+    "current_value": 1306649.0,
+    "current_db_com": 7,
+    "current_db_value": 741500.0,
+    "total_com": 22,
+    "total_value": 1782349.0
+  },
+  {
+    "month": "2026-01",
+    "ae": "Chatchanok",
+    "current_com": 16,
+    "current_value": 931950.0,
+    "current_db_com": 6,
+    "current_db_value": 330550.0,
+    "total_com": 21,
+    "total_value": 1041650.0
+  },
+  {
+    "month": "2026-01",
+    "ae": "Sanyapong",
+    "current_com": 11,
+    "current_value": 405500.0,
+    "current_db_com": 6,
+    "current_db_value": 311500.0,
+    "total_com": 19,
+    "total_value": 647750.0
+  },
+  {
+    "month": "2026-01",
+    "ae": "Thananya",
+    "current_com": 0,
+    "current_value": 0.0,
+    "current_db_com": 0,
+    "current_db_value": 0.0,
+    "total_com": 8,
+    "total_value": 82850.0
+  },
+  {
+    "month": "2026-02",
+    "ae": "Chatsuda",
+    "current_com": 7,
+    "current_value": 1243500.0,
+    "current_db_com": 4,
+    "current_db_value": 1060000.0,
+    "total_com": 15,
+    "total_value": 2360650.0
+  },
+  {
+    "month": "2026-02",
+    "ae": "Kawinthip",
+    "current_com": 13,
+    "current_value": 611785.0,
+    "current_db_com": 5,
+    "current_db_value": 256500.0,
+    "total_com": 23,
+    "total_value": 852235.0
+  },
+  {
+    "month": "2026-02",
+    "ae": "Kanok",
+    "current_com": 13,
+    "current_value": 801000.0,
+    "current_db_com": 8,
+    "current_db_value": 524000.0,
+    "total_com": 18,
+    "total_value": 979224.0
+  },
+  {
+    "month": "2026-02",
+    "ae": "Prapassarawe",
+    "current_com": 8,
+    "current_value": 218583.0,
+    "current_db_com": 3,
+    "current_db_value": 58000.0,
+    "total_com": 16,
+    "total_value": 321083.0
+  },
+  {
+    "month": "2026-02",
+    "ae": "Pancheewa.c",
+    "current_com": 7,
+    "current_value": 264800.0,
+    "current_db_com": 2,
+    "current_db_value": 61000.0,
+    "total_com": 19,
+    "total_value": 494000.0
+  },
+  {
+    "month": "2026-02",
+    "ae": "Penpichcha",
+    "current_com": 0,
+    "current_value": 0.0,
+    "current_db_com": 0,
+    "current_db_value": 0.0,
+    "total_com": 3,
+    "total_value": 48000.0
+  },
+  {
+    "month": "2026-02",
+    "ae": "Pitsinee",
+    "current_com": 0,
+    "current_value": 0.0,
+    "current_db_com": 0,
+    "current_db_value": 0.0,
+    "total_com": 2,
+    "total_value": 25500.0
+  },
+  {
+    "month": "2026-02",
+    "ae": "Napat.A",
+    "current_com": 0,
+    "current_value": 0.0,
+    "current_db_com": 0,
+    "current_db_value": 0.0,
+    "total_com": 0,
+    "total_value": 0.0
+  },
+  {
+    "month": "2026-02",
+    "ae": "Pak",
+    "current_com": 6,
+    "current_value": 125000.0,
+    "current_db_com": 4,
+    "current_db_value": 101000.0,
+    "total_com": 15,
+    "total_value": 337930.0
+  },
+  {
+    "month": "2026-02",
+    "ae": "Aornpailin",
+    "current_com": 0,
+    "current_value": 0.0,
+    "current_db_com": 0,
+    "current_db_value": 0.0,
+    "total_com": 9,
+    "total_value": 250750.0
+  },
+  {
+    "month": "2026-02",
+    "ae": "Kanlayanee",
+    "current_com": 7,
+    "current_value": 1016000.0,
+    "current_db_com": 3,
+    "current_db_value": 351000.0,
+    "total_com": 17,
+    "total_value": 1259200.0
+  },
+  {
+    "month": "2026-02",
+    "ae": "Paemika",
+    "current_com": 8,
+    "current_value": 422000.0,
+    "current_db_com": 6,
+    "current_db_value": 344000.0,
+    "total_com": 16,
+    "total_value": 551112.0
+  },
+  {
+    "month": "2026-02",
+    "ae": "Panadda",
+    "current_com": 4,
+    "current_value": 160500.0,
+    "current_db_com": 3,
+    "current_db_value": 153500.0,
+    "total_com": 11,
+    "total_value": 319000.0
+  },
+  {
+    "month": "2026-02",
+    "ae": "Prakaifa",
+    "current_com": 0,
+    "current_value": 0.0,
+    "current_db_com": 0,
+    "current_db_value": 0.0,
+    "total_com": 8,
+    "total_value": 245250.0
+  },
+  {
+    "month": "2026-02",
+    "ae": "Saruta",
+    "current_com": 2,
+    "current_value": 56000.0,
+    "current_db_com": 1,
+    "current_db_value": 27000.0,
+    "total_com": 10,
+    "total_value": 200500.0
+  },
+  {
+    "month": "2026-02",
+    "ae": "Dollaporn",
+    "current_com": 10,
+    "current_value": 955700.0,
+    "current_db_com": 5,
+    "current_db_value": 748700.0,
+    "total_com": 17,
+    "total_value": 1255450.0
+  },
+  {
+    "month": "2026-02",
+    "ae": "Chatchanok",
+    "current_com": 15,
+    "current_value": 725125.0,
+    "current_db_com": 7,
+    "current_db_value": 522625.0,
+    "total_com": 26,
+    "total_value": 999670.0
+  },
+  {
+    "month": "2026-02",
+    "ae": "Sanyapong",
+    "current_com": 13,
+    "current_value": 735200.0,
+    "current_db_com": 5,
+    "current_db_value": 215200.0,
+    "total_com": 27,
+    "total_value": 1005200.0
+  },
+  {
+    "month": "2026-02",
+    "ae": "Prapasiri",
+    "current_com": 0,
+    "current_value": 0.0,
+    "current_db_com": 0,
+    "current_db_value": 0.0,
+    "total_com": 3,
+    "total_value": 40500.0
+  },
+  {
+    "month": "2026-02",
+    "ae": "Thananya",
+    "current_com": 0,
+    "current_value": 0.0,
+    "current_db_com": 0,
+    "current_db_value": 0.0,
+    "total_com": 3,
+    "total_value": 26450.0
+  },
+  {
+    "month": "2026-03",
+    "ae": "Chatsuda",
+    "current_com": 5,
+    "current_value": 493000.0,
+    "current_db_com": 2,
+    "current_db_value": 350000.0,
+    "total_com": 10,
+    "total_value": 678000.0
+  },
+  {
+    "month": "2026-03",
+    "ae": "Kawinthip",
+    "current_com": 11,
+    "current_value": 548383.0,
+    "current_db_com": 3,
+    "current_db_value": 174383.0,
+    "total_com": 12,
+    "total_value": 586383.0
+  },
+  {
+    "month": "2026-03",
+    "ae": "Kanok",
+    "current_com": 11,
+    "current_value": 663055.0,
+    "current_db_com": 8,
+    "current_db_value": 521784.0,
+    "total_com": 14,
+    "total_value": 752555.0
+  },
+  {
+    "month": "2026-03",
+    "ae": "Prapassarawe",
+    "current_com": 3,
+    "current_value": 157000.0,
+    "current_db_com": 2,
+    "current_db_value": 128000.0,
+    "total_com": 7,
+    "total_value": 264000.0
+  },
+  {
+    "month": "2026-03",
+    "ae": "Pancheewa.c",
+    "current_com": 8,
+    "current_value": 209200.0,
+    "current_db_com": 5,
+    "current_db_value": 114000.0,
+    "total_com": 16,
+    "total_value": 357200.0
+  },
+  {
+    "month": "2026-03",
+    "ae": "Pitsinee",
+    "current_com": 0,
+    "current_value": 0.0,
+    "current_db_com": 0,
+    "current_db_value": 0.0,
+    "total_com": 1,
+    "total_value": 20000.0
+  },
+  {
+    "month": "2026-03",
+    "ae": "Pattarapon",
+    "current_com": 0,
+    "current_value": 0.0,
+    "current_db_com": 0,
+    "current_db_value": 0.0,
+    "total_com": 0,
+    "total_value": 0.0
+  },
+  {
+    "month": "2026-03",
+    "ae": "Thanyawee",
+    "current_com": 0,
+    "current_value": 0.0,
+    "current_db_com": 0,
+    "current_db_value": 0.0,
+    "total_com": 0,
+    "total_value": 0.0
+  },
+  {
+    "month": "2026-03",
+    "ae": "Rattasak",
+    "current_com": 0,
+    "current_value": 0.0,
+    "current_db_com": 0,
+    "current_db_value": 0.0,
+    "total_com": 3,
+    "total_value": 44000.0
+  },
+  {
+    "month": "2026-03",
+    "ae": "Pak",
+    "current_com": 3,
+    "current_value": 70000.0,
+    "current_db_com": 1,
+    "current_db_value": 39000.0,
+    "total_com": 4,
+    "total_value": 78000.0
+  },
+  {
+    "month": "2026-03",
+    "ae": "Aornpailin",
+    "current_com": 1,
+    "current_value": 28000.0,
+    "current_db_com": 1,
+    "current_db_value": 28000.0,
+    "total_com": 4,
+    "total_value": 117000.0
+  },
+  {
+    "month": "2026-03",
+    "ae": "Kanlayanee",
+    "current_com": 3,
+    "current_value": 472800.0,
+    "current_db_com": 2,
+    "current_db_value": 398800.0,
+    "total_com": 8,
+    "total_value": 687000.0
+  },
+  {
+    "month": "2026-03",
+    "ae": "Paemika",
+    "current_com": 2,
+    "current_value": 49500.0,
+    "current_db_com": 1,
+    "current_db_value": 40000.0,
+    "total_com": 7,
+    "total_value": 152500.0
+  },
+  {
+    "month": "2026-03",
+    "ae": "Panadda",
+    "current_com": 5,
+    "current_value": 543000.0,
+    "current_db_com": 4,
+    "current_db_value": 463000.0,
+    "total_com": 10,
+    "total_value": 772500.0
+  },
+  {
+    "month": "2026-03",
+    "ae": "Prakaifa",
+    "current_com": 1,
+    "current_value": 28000.0,
+    "current_db_com": 1,
+    "current_db_value": 28000.0,
+    "total_com": 5,
+    "total_value": 85000.0
+  },
+  {
+    "month": "2026-03",
+    "ae": "Saruta",
+    "current_com": 4,
+    "current_value": 120000.0,
+    "current_db_com": 2,
+    "current_db_value": 60000.0,
+    "total_com": 11,
+    "total_value": 200000.0
+  },
+  {
+    "month": "2026-03",
+    "ae": "Sasithorn",
+    "current_com": 0,
+    "current_value": 0.0,
+    "current_db_com": 0,
+    "current_db_value": 0.0,
+    "total_com": 1,
+    "total_value": 28000.0
+  },
+  {
+    "month": "2026-03",
+    "ae": "Dollaporn",
+    "current_com": 5,
+    "current_value": 619000.0,
+    "current_db_com": 3,
+    "current_db_value": 410000.0,
+    "total_com": 11,
+    "total_value": 810500.0
+  },
+  {
+    "month": "2026-03",
+    "ae": "Chatchanok",
+    "current_com": 5,
+    "current_value": 442000.0,
+    "current_db_com": 2,
+    "current_db_value": 348000.0,
+    "total_com": 10,
+    "total_value": 628500.0
+  },
+  {
+    "month": "2026-03",
+    "ae": "Sanyapong",
+    "current_com": 7,
+    "current_value": 537000.0,
+    "current_db_com": 4,
+    "current_db_value": 426000.0,
+    "total_com": 12,
+    "total_value": 674000.0
+  },
+  {
+    "month": "2026-03",
+    "ae": "Similan",
+    "current_com": 0,
+    "current_value": 0.0,
+    "current_db_com": 0,
+    "current_db_value": 0.0,
+    "total_com": 0,
+    "total_value": 0.0
+  },
+  {
+    "month": "2026-03",
+    "ae": "Sarantarika",
+    "current_com": 0,
+    "current_value": 0.0,
+    "current_db_com": 0,
+    "current_db_value": 0.0,
+    "total_com": 0,
+    "total_value": 0.0
+  },
+  {
+    "month": "2026-03",
+    "ae": "Prapasiri",
+    "current_com": 0,
+    "current_value": 0.0,
+    "current_db_com": 0,
+    "current_db_value": 0.0,
+    "total_com": 7,
+    "total_value": 166500.0
+  },
+  {
+    "month": "2026-03",
+    "ae": "Thananya",
+    "current_com": 0,
+    "current_value": 0.0,
+    "current_db_com": 0,
+    "current_db_value": 0.0,
+    "total_com": 2,
+    "total_value": 17950.0
+  }
+]

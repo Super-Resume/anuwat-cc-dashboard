@@ -1,0 +1,148 @@
+    <!-- TAB 4: Tab 4 Action Plan (Placeholder) -->
+<!-- TAB 4: Action Plan - แผนจัดการพอร์ท -->
+<div id="tab-4" class="tab-content">
+  <!-- Month Selector -->
+  <div class="action-month-selector" style="margin-bottom: 24px;">
+    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+      <button class="action-month-btn" data-month="2026-03" onclick="selectActionMonth('2026-03', this)" style="padding: 10px 16px; border: 2px solid #059669; background-color: #059669; color: white; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 14px;">มี.ค. 2026</button>
+      <button class="action-month-btn" data-month="2026-04" onclick="selectActionMonth('2026-04', this)" style="padding: 10px 16px; border: 2px solid #059669; background-color: transparent; color: #059669; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 14px;">เม.ย. 2026</button>
+      <button class="action-month-btn" data-month="2026-05" onclick="selectActionMonth('2026-05', this)" style="padding: 10px 16px; border: 2px solid #059669; background-color: transparent; color: #059669; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 14px;">พ.ค. 2026</button>
+      <button class="action-month-btn" data-month="2026-06" onclick="selectActionMonth('2026-06', this)" style="padding: 10px 16px; border: 2px solid #059669; background-color: transparent; color: #059669; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 14px;">มิ.ย. 2026</button>
+    </div>
+  </div>
+
+  <!-- KPI Cards -->
+  <div id="action-kpi-container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 32px;">
+    <div class="kpi-card" style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-left: 4px solid #059669;">
+      <div style="font-size: 12px; color: #666; margin-bottom: 8px; font-weight: 600;">เป้ารวมทีม</div>
+      <div style="font-size: 24px; font-weight: 700; color: #059669;">10,000,000</div>
+      <div style="font-size: 12px; color: #999; margin-top: 8px;">บาท</div>
+    </div>
+    <div class="kpi-card" style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-left: 4px solid #059669;">
+      <div style="font-size: 12px; color: #666; margin-bottom: 8px; font-weight: 600;">ยอดปิดแล้ว</div>
+      <div class="kpi-closed" style="font-size: 24px; font-weight: 700; color: #059669;">0</div>
+      <div style="font-size: 12px; color: #999; margin-top: 8px;">บาท</div>
+    </div>
+    <div class="kpi-card" style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-left: 4px solid #059669;">
+      <div style="font-size: 12px; color: #666; margin-bottom: 8px; font-weight: 600;">ขาดจากเป้า</div>
+      <div class="kpi-gap" style="font-size: 24px; font-weight: 700; color: #059669;">0</div>
+      <div style="font-size: 12px; color: #999; margin-top: 8px;">บาท</div>
+    </div>
+    <div class="kpi-card" style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-left: 4px solid #059669;">
+      <div style="font-size: 12px; color: #666; margin-bottom: 8px; font-weight: 600;">ลูกค้ายังไม่ต่อ</div>
+      <div class="kpi-notrenewed" style="font-size: 24px; font-weight: 700; color: #f97316;">0</div>
+      <div style="font-size: 12px; color: #999; margin-top: 8px;">รายการ</div>
+    </div>
+    <div class="kpi-card" style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-left: 4px solid #059669;">
+      <div style="font-size: 12px; color: #666; margin-bottom: 8px; font-weight: 600;">มูลค่า pipeline</div>
+      <div class="kpi-pipeline" style="font-size: 24px; font-weight: 700; color: #059669;">0</div>
+      <div style="font-size: 12px; color: #999; margin-top: 8px;">บาท</div>
+    </div>
+  </div>
+
+  <!-- CC Portfolio Cards -->
+  <div style="margin-bottom: 32px;">
+    <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 16px; color: #1f2937;">พอร์ต Account Executive (CC)</h3>
+    <div id="cc-portfolio-container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
+      <!-- Populated by JavaScript -->
+    </div>
+  </div>
+
+  <!-- Priority Customer List -->
+  <div style="margin-bottom: 32px;">
+    <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 16px; color: #1f2937;">รายการลูกค้าลำดับความสำคัญ</h3>
+
+    <!-- Filters -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 16px;">
+      <div>
+        <label style="font-size: 12px; font-weight: 600; color: #666; display: block; margin-bottom: 4px;">CC</label>
+        <select id="action-filter-cc" onchange="applyActionFilters()" style="width: 100%; padding: 8px; border: 1px solid #d1d5db; border-radius: 4px; font-size: 13px;">
+          <option value="">ทั้งหมด</option>
+        </select>
+      </div>
+      <div>
+        <label style="font-size: 12px; font-weight: 600; color: #666; display: block; margin-bottom: 4px;">AE</label>
+        <select id="action-filter-ae" onchange="applyActionFilters()" style="width: 100%; padding: 8px; border: 1px solid #d1d5db; border-radius: 4px; font-size: 13px;">
+          <option value="">ทั้งหมด</option>
+        </select>
+      </div>
+      <div>
+        <label style="font-size: 12px; font-weight: 600; color: #666; display: block; margin-bottom: 4px;">ลำดับความสำคัญ</label>
+        <select id="action-filter-priority" onchange="applyActionFilters()" style="width: 100%; padding: 8px; border: 1px solid #d1d5db; border-radius: 4px; font-size: 13px;">
+          <option value="">ทั้งหมด</option>
+          <option value="P1">P1 - ลูกค้าเสียหาย</option>
+          <option value="P2">P2 - เดือนนี้</option>
+          <option value="P3">P3 - เดือนหน้า</option>
+          <option value="P4">P4 - 2-3 เดือนข้างหน้า</option>
+        </select>
+      </div>
+      <div>
+        <label style="font-size: 12px; font-weight: 600; color: #666; display: block; margin-bottom: 4px;">เกรด</label>
+        <select id="action-filter-grade" onchange="applyActionFilters()" style="width: 100%; padding: 8px; border: 1px solid #d1d5db; border-radius: 4px; font-size: 13px;">
+          <option value="">ทั้งหมด</option>
+          <option value="A">A</option>
+          <option value="B">B</option>
+          <option value="C">C</option>
+          <option value="D">D</option>
+        </select>
+      </div>
+      <div>
+        <label style="font-size: 12px; font-weight: 600; color: #666; display: block; margin-bottom: 4px;">ค้นหา</label>
+        <input type="text" id="action-search-company" placeholder="ชื่อบริษัท..." onkeyup="applyActionFilters()" style="width: 100%; padding: 8px; border: 1px solid #d1d5db; border-radius: 4px; font-size: 13px;">
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div style="overflow-x: auto; background: white; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+      <table id="action-priority-table" style="width: 100%; border-collapse: collapse; font-size: 13px;">
+        <thead>
+          <tr style="background-color: #1f2937; border-bottom: 2px solid #059669;">
+            <th style="padding: 12px; text-align: left; font-weight: 600; color: #ffffff;">Priority</th>
+            <th style="padding: 12px; text-align: left; font-weight: 600; color: #ffffff;">บริษัท</th>
+            <th style="padding: 12px; text-align: left; font-weight: 600; color: #ffffff;">CC</th>
+            <th style="padding: 12px; text-align: left; font-weight: 600; color: #ffffff;">AE</th>
+            <th style="padding: 12px; text-align: left; font-weight: 600; color: #ffffff;">เกรด</th>
+            <th style="padding: 12px; text-align: right; font-weight: 600; color: #ffffff;">มูลค่า</th>
+            <th style="padding: 12px; text-align: center; font-weight: 600; color: #ffffff;">หมดอายุ</th>
+            <th style="padding: 12px; text-align: center; font-weight: 600; color: #ffffff;">วันเหลือ</th>
+            <th style="padding: 12px; text-align: center; font-weight: 600; color: #ffffff;">Feedback CC</th>
+            <th style="padding: 12px; text-align: center; font-weight: 600; color: #ffffff;">Feedback AE</th>
+            <th style="padding: 12px; text-align: center; font-weight: 600; color: #ffffff;">Potential</th>
+          </tr>
+        </thead>
+        <tbody id="action-priority-tbody">
+          <!-- Populated by JavaScript -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination -->
+    <div id="action-pagination" style="display: flex; justify-content: center; gap: 8px; margin-top: 16px; align-items: center;">
+      <!-- Populated by JavaScript -->
+    </div>
+  </div>
+
+  <!-- Action Summary Chart -->
+  <div style="margin-bottom: 32px;">
+    <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 16px; color: #1f2937;">สรุปการบริหารตามลำดับความสำคัญ (จำแนกตาม CC)</h3>
+    <div style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+      <canvas id="action-chart" style="max-height: 300px;"></canvas>
+    </div>
+  </div>
+
+  <!-- Happy Flag per CC -->
+  <div style="margin-bottom: 32px;">
+    <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 16px; color: #1f2937;">CC Happy Flag - แยกตาม CC</h3>
+    <div style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+      <canvas id="happy-flag-cc-chart" style="max-height: 350px;"></canvas>
+    </div>
+  </div>
+
+  <!-- Monthly Roadmap -->
+  <div style="margin-bottom: 32px;">
+    <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 16px; color: #1f2937;">แผนเดือน (Pipeline & Renewals)</h3>
+    <div id="monthly-roadmap" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
+      <!-- Populated by JavaScript -->
+    </div>
+  </div>
+</div>
