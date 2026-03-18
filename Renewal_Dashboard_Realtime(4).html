@@ -2085,7 +2085,7 @@
         // Stub functions removed - real implementations below
 
         // ===== CONSTANTS =====
-        var TODAY = new Date('2026-03-17');
+        var TODAY = new Date(); TODAY.setHours(0,0,0,0); // Always today's actual date
         var aeActualSales = {
             '2026-01': 8274481,
             '2026-02': 7335193,
@@ -2215,10 +2215,17 @@
         }
 
         function calculatePriority(expireMonth) {
-            if (expireMonth < '2026-03') return 'P1';
-            if (expireMonth === '2026-03') return 'P2';
-            if (expireMonth === '2026-04') return 'P3';
-            if (expireMonth === '2026-05' || expireMonth === '2026-06') return 'P4';
+            // Dynamic thresholds relative to TODAY
+            function _padMonth(d) { return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0'); }
+            const thisM  = _padMonth(TODAY);
+            const next1M = _padMonth(new Date(TODAY.getFullYear(), TODAY.getMonth()+1, 1));
+            const next2M = _padMonth(new Date(TODAY.getFullYear(), TODAY.getMonth()+2, 1));
+            const next3M = _padMonth(new Date(TODAY.getFullYear(), TODAY.getMonth()+3, 1));
+            const next4M = _padMonth(new Date(TODAY.getFullYear(), TODAY.getMonth()+4, 1));
+            if (expireMonth < thisM)  return 'P1'; // Overdue
+            if (expireMonth === thisM) return 'P2'; // This month
+            if (expireMonth === next1M || expireMonth === next2M) return 'P3'; // ~60 days
+            if (expireMonth === next3M || expireMonth === next4M) return 'P4'; // ~60-90 days
             return 'P5';
         }
 
@@ -2351,12 +2358,18 @@
             let sixtyDays = 0;
             let highRisk = 0;
 
+            function _padMonth(d) { return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0'); }
+            const thisM = _padMonth(TODAY);
+            // High-value risk: within 4 months from today
+            const riskCutoff = _padMonth(new Date(TODAY.getFullYear(), TODAY.getMonth()+4, 1));
+
             ccData.forEach(row => {
                 if (row.renewal_status === 'NONE') {
-                    if (row.expire_month < '2026-03') overdue++;
-                    if (row.expire_month === '2026-03') thisMonth++;
-                    if (row.expire_month === '2026-04') sixtyDays++;
-                    if (row.price > 100000 && row.expire_month <= '2026-06') highRisk++;
+                    const days = getDaysToExpireFull(row);
+                    if (days < 0)                        overdue++;
+                    if (row.expire_month === thisM)       thisMonth++;
+                    if (days >= 0 && days <= 60 && row.expire_month !== thisM) sixtyDays++;
+                    if (row.price > 100000 && row.expire_month <= riskCutoff) highRisk++;
                 }
             });
 
@@ -2391,7 +2404,7 @@
                 const ccRecords = ccData.filter(r => r.cc === cc);
                 const renewed = ccRecords.filter(r => r.renewal_status === 'RENEWED').length;
                 const none = ccRecords.filter(r => r.renewal_status === 'NONE').length;
-                const renewalRate = ccRecords.length > 0 ? ((renewed / ccRecords.length) * 100).toFixed(1) : 0;
+                const renewalRate = (renewed + none) > 0 ? ((renewed / (renewed + none)) * 100).toFixed(1) : 0;
                 const portfolioValue = ccRecords.reduce((sum, r) => sum + r.price, 0);
                 const renewedValue = ccRecords.filter(r => r.renewal_status === 'RENEWED').reduce((sum, r) => sum + r.renewal_value, 0);
                 const valueRate = portfolioValue > 0 ? ((renewedValue / portfolioValue) * 100).toFixed(1) : 0;
@@ -2781,7 +2794,7 @@
         let happyFlagDonutInstance = null;
         function generateHappyFlagDonut() {
             const flagCounts = {};
-            ccData.forEach(d => {
+            ccData.filter(d => d.renewal_status === 'NONE').forEach(d => {
                 const flag = d.cc_happy_flag || 'ยังไม่รู้';
                 flagCounts[flag] = (flagCounts[flag] || 0) + 1;
             });
