@@ -555,7 +555,17 @@
         .ae-month-btn:hover {
             background-color: #fef3c7;
         }
-        .ae-month-btn.active {
+        .ae-total-btn {
+    background: linear-gradient(135deg, #7c3aed, #4f46e5) !important;
+    border-color: #7c3aed !important;
+    color: #fff !important;
+}
+.ae-total-btn.active {
+    background: linear-gradient(135deg, #5b21b6, #3730a3) !important;
+    border-color: #5b21b6 !important;
+    box-shadow: 0 4px 12px rgba(124,58,237,0.4) !important;
+}
+.ae-month-btn.active {
             background-color: #e67e22;
             color: white;
         }
@@ -876,6 +886,7 @@
         <button class="ae-month-btn" data-month="2026-01" onclick="selectAEMonth('2026-01', this)">ม.ค. 2026</button>
         <button class="ae-month-btn" data-month="2026-02" onclick="selectAEMonth('2026-02', this)">ก.พ. 2026</button>
         <button class="ae-month-btn active" data-month="2026-03" onclick="selectAEMonth('2026-03', this)">มี.ค. 2026</button>
+        <button class="ae-month-btn ae-total-btn" data-month="total" onclick="selectAEMonth('total', this)">รวมทั้งหมด</button>
     </div>
 
     <!-- KPI Cards -->
@@ -1004,8 +1015,8 @@
     .ae-table-container {
         background-color: white;
         padding: 20px;
-        border-radius: 8px;
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        border-radius: 12px;
+        box-shadow: 0 4px 16px rgba(30, 58, 138, 0.1);
         overflow-x: auto;
     }
 
@@ -1016,36 +1027,56 @@
     }
 
     .ae-table thead {
-        background-color: #f5f5f5;
-        border-bottom: 2px solid #e67e22;
+        background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
     }
 
     .ae-table th {
-        padding: 12px;
+        padding: 14px 16px;
         text-align: left;
         font-weight: 600;
-        color: #333;
+        color: #ffffff;
+        letter-spacing: 0.03em;
+        font-size: 13px;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+    .ae-table tbody tr:nth-child(even) {
+        background-color: #eff6ff;
+    }
+
+    .ae-table tbody tr:nth-child(odd) {
+        background-color: #ffffff;
     }
 
     .ae-table td {
-        padding: 12px;
-        border-bottom: 1px solid #e0e0e0;
-        color: #666;
+        padding: 12px 16px;
+        border-bottom: 1px solid #dbeafe;
+        color: #1e293b;
+        font-size: 14px;
+    }
+
+    .ae-table td:first-child {
+        color: #94a3b8;
+        font-size: 12px;
     }
 
     .ae-table tbody tr:hover {
-        background-color: #fef9f3;
+        background-color: #dbeafe !important;
+        transition: background-color 0.15s ease;
     }
 
     .table-total-row {
-        background-color: #fff3e0;
-        font-weight: 600;
-        border-top: 2px solid #e67e22;
+        background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%) !important;
+        font-weight: 700;
+        border-top: 3px solid #1e3a8a;
     }
 
     .table-total-row td {
-        color: #e67e22;
+        color: #ffffff !important;
         border-bottom: none;
+        font-size: 14px;
+        padding: 14px 16px;
     }
 
     @media (max-width: 768px) {
@@ -3039,14 +3070,45 @@ function selectAEMonth(month, btn) {
         btn.classList.add('active');
     }
 
-    // Get data for selected month
-    const monthData = aeData.filter(d => d.month === month);
+    // Get data for selected month (or aggregate all months for 'total')
+    let monthData;
+    if (month === 'total') {
+        monthData = getAETotalData();
+    } else {
+        monthData = aeData.filter(d => d.month === month);
+    }
 
     // Render all components
     renderAEKPI(monthData);
     renderAEMonthlyChart();
     renderAELeaderboard(monthData);
     renderAETable(monthData);
+}
+
+function getAETotalData() {
+    // Aggregate all months per AE
+    const aeMap = {};
+    aeData.forEach(d => {
+        if (!aeMap[d.ae]) {
+            aeMap[d.ae] = {
+                month: 'total',
+                ae: d.ae,
+                current_com: 0,
+                current_value: 0,
+                current_db_com: 0,
+                current_db_value: 0,
+                total_com: 0,
+                total_value: 0
+            };
+        }
+        aeMap[d.ae].current_com += d.current_com || 0;
+        aeMap[d.ae].current_value += d.current_value || 0;
+        aeMap[d.ae].current_db_com += d.current_db_com || 0;
+        aeMap[d.ae].current_db_value += d.current_db_value || 0;
+        aeMap[d.ae].total_com += d.total_com || 0;
+        aeMap[d.ae].total_value += d.total_value || 0;
+    });
+    return Object.values(aeMap);
 }
 
 function renderAEKPI(data) {
