@@ -1414,6 +1414,13 @@
           <span style="font-size:12px;color:#6b7280;">–</span>
           <input type="date" id="filter-ae-fb-to" onchange="applyFilters()" style="padding:5px 8px;border:1px solid #d1d5db;border-radius:8px;font-size:12px;font-family:'Sarabun',sans-serif;">
         </div>
+        <!-- Price range -->
+        <div class="filter-group" style="gap:4px;">
+          <label class="filter-label">Price:</label>
+          <input type="number" id="filter-price-min" min="0" placeholder="Min" oninput="applyFilters()" style="width:90px;padding:5px 8px;border:1px solid #d1d5db;border-radius:8px;font-size:12px;font-family:'Sarabun',sans-serif;">
+          <span style="font-size:12px;color:#6b7280;">–</span>
+          <input type="number" id="filter-price-max" min="0" placeholder="Max" oninput="applyFilters()" style="width:90px;padding:5px 8px;border:1px solid #d1d5db;border-radius:8px;font-size:12px;font-family:'Sarabun',sans-serif;">
+        </div>
         <!-- Search -->
         <div class="filter-group">
           <input type="text" class="filter-search" id="filter-search" placeholder="Search company..." onkeyup="applyFilters()">
@@ -2423,6 +2430,10 @@
             const ccFbTo        = (document.getElementById('filter-cc-fb-to')   || {}).value || '';
             const aeFbFrom      = (document.getElementById('filter-ae-fb-from') || {}).value || '';
             const aeFbTo        = (document.getElementById('filter-ae-fb-to')   || {}).value || '';
+            const priceMinRaw   = (document.getElementById('filter-price-min')  || {}).value || '';
+            const priceMaxRaw   = (document.getElementById('filter-price-max')  || {}).value || '';
+            const priceMin      = priceMinRaw !== '' ? parseFloat(priceMinRaw) : null;
+            const priceMax      = priceMaxRaw !== '' ? parseFloat(priceMaxRaw) : null;
 
             filteredData = ccData.filter(row => {
                 if (row.renewal_status !== 'NONE') return false;
@@ -2441,6 +2452,9 @@
                     if (calledFilter === 'called'     && !hasFb) return false;
                     if (calledFilter === 'not_called' &&  hasFb) return false;
                 }
+                // Price range
+                if (priceMin !== null && (row.price || 0) < priceMin) return false;
+                if (priceMax !== null && (row.price || 0) > priceMax) return false;
                 // CC Feedback date range
                 if (ccFbFrom || ccFbTo) {
                     const ccDate = (row.last_feedback_cc || '').slice(0, 10);
@@ -2626,7 +2640,8 @@
             });
             document.getElementById('filter-search').value = '';
             var calledEl = document.getElementById('filter-called'); if (calledEl) calledEl.value = '';
-            ['filter-cc-fb-from','filter-cc-fb-to','filter-ae-fb-from','filter-ae-fb-to'].forEach(function(id) {
+            ['filter-cc-fb-from','filter-cc-fb-to','filter-ae-fb-from','filter-ae-fb-to',
+             'filter-price-min','filter-price-max'].forEach(function(id) {
                 var el = document.getElementById(id); if (el) el.value = '';
             });
             currentSort = { col: null, dir: 'asc' };
