@@ -1726,6 +1726,15 @@
             </div>
           </div>
         </div>
+        <!-- โทรแล้ว filter -->
+        <div class="filter-group">
+          <label class="filter-label">โทรแล้ว:</label>
+          <select id="filter-called" onchange="applyFilters()" style="padding:6px 10px;border:1px solid #d1d5db;border-radius:8px;font-size:13px;font-family:'Sarabun',sans-serif;background:white;cursor:pointer;">
+            <option value="">ทั้งหมด</option>
+            <option value="called">✅ โทรแล้ว</option>
+            <option value="not_called">⬜ ยังไม่โทร</option>
+          </select>
+        </div>
         <!-- Search -->
         <div class="filter-group">
           <input type="text" class="filter-search" id="filter-search" placeholder="Search company..." onkeyup="applyFilters()">
@@ -1754,6 +1763,7 @@
             <th class="sortable" data-col="jobrange"  onclick="sortColumn('jobrange')">Job Range <span class="sort-icon">⇅</span></th>
             <th>HRSay</th>
             <th>YouSay</th>
+            <th style="text-align:center;">โทรแล้ว</th>
             <th>Action</th>
             <th>Note</th>
           </tr>
@@ -2726,6 +2736,7 @@
             const segmentVals  = getMSValues('ms-segment');
             const jobRangeVals = getMSValues('ms-jobrange');
             const searchFilter = document.getElementById('filter-search').value.toLowerCase();
+            const calledFilter = (document.getElementById('filter-called') || {}).value || '';
 
             filteredData = ccData.filter(row => {
                 if (row.renewal_status !== 'NONE') return false;
@@ -2736,6 +2747,13 @@
                 if (priorityVals.length && !priorityVals.includes(calculatePriority(row.expire_month))) return false;
                 if (segmentVals.length  && !segmentVals.includes(calculateSegment(row).label))   return false;
                 if (jobRangeVals.length && !jobRangeVals.includes(calculateJobRange(row)))       return false;
+                if (calledFilter) {
+                    var curM = new Date().toISOString().slice(0,7);
+                    var hasFb = (row.last_feedback_cc && row.last_feedback_cc.slice(0,7) === curM) ||
+                                (row.last_feedback_ae && row.last_feedback_ae.slice(0,7) === curM);
+                    if (calledFilter === 'called'     && !hasFb) return false;
+                    if (calledFilter === 'not_called' &&  hasFb) return false;
+                }
                 return true;
             });
 
@@ -2832,6 +2850,14 @@
                         '#9ca3af'
                     };">${row.hrsay_pkg || '-'}</td>
                     <td style="text-align:center; font-size:12px;">${row.yousay_score > 0 ? '⭐' + row.yousay_score : '-'}</td>
+                    <td style="text-align:center;">${(function(){
+                        var curM = new Date().toISOString().slice(0,7);
+                        var hasFbCC = row.last_feedback_cc && row.last_feedback_cc.slice(0,7) === curM;
+                        var hasFbAE = row.last_feedback_ae && row.last_feedback_ae.slice(0,7) === curM;
+                        return (hasFbCC || hasFbAE)
+                            ? '<span style="display:inline-block;background:#dcfce7;color:#166534;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:700;">✅ โทรแล้ว</span>'
+                            : '';
+                    })()}</td>
                     <td style="text-align:center"><button class="fb-btn" data-src="cc" data-idx="${start + idx}">อัพเดต</button></td>
                     ${(function(){
                         var latest = (typeof fbGetLatestLog === 'function') ? fbGetLatestLog(row.company) : null;
@@ -2891,6 +2917,7 @@
                 updateMSLabel(id);
             });
             document.getElementById('filter-search').value = '';
+            var calledEl = document.getElementById('filter-called'); if (calledEl) calledEl.value = '';
             currentSort = { col: null, dir: 'asc' };
             document.querySelectorAll('#tab-4 th.sortable').forEach(th => {
                 th.classList.remove('sort-asc', 'sort-desc');
@@ -6252,7 +6279,7 @@ function renderActivityLog() {
         }
         else if (f === 'pain_point') daySummary.pain++;
         else if (f === 'note') daySummary.note++;
-        else if (f === 'last_contact_date') daySummary.contact++;
+        // last_contact_date excluded from summary
       });
       if (item.by) { dayUsers[item.by] = (dayUsers[item.by] || 0) + 1; }
       if (item.company) dayCompanies.add(item.company);
@@ -6278,7 +6305,7 @@ function renderActivityLog() {
     }
     if (daySummary.pain)    summaryPills += '<span class="al-sum-pill al-sum-pain">⚠️ Pain Point <strong>' + daySummary.pain + '</strong></span>';
     if (daySummary.note)    summaryPills += '<span class="al-sum-pill al-sum-note">📝 Note <strong>' + daySummary.note + '</strong></span>';
-    if (daySummary.contact) summaryPills += '<span class="al-sum-pill al-sum-contact">📞 วันที่คุย <strong>' + daySummary.contact + '</strong></span>';
+
 
     var userRows = Object.keys(dayUsers).map(function(u) {
       return '<span class="al-sum-user">👤 ' + u + ' <strong>' + dayUsers[u] + '</strong></span>';
