@@ -1400,6 +1400,20 @@
             <option value="not_called">⬜ ยังไม่โทร</option>
           </select>
         </div>
+        <!-- CC Feedback date range -->
+        <div class="filter-group" style="gap:4px;">
+          <label class="filter-label">CC Feedback:</label>
+          <input type="date" id="filter-cc-fb-from" onchange="applyFilters()" style="padding:5px 8px;border:1px solid #d1d5db;border-radius:8px;font-size:12px;font-family:'Sarabun',sans-serif;">
+          <span style="font-size:12px;color:#6b7280;">–</span>
+          <input type="date" id="filter-cc-fb-to" onchange="applyFilters()" style="padding:5px 8px;border:1px solid #d1d5db;border-radius:8px;font-size:12px;font-family:'Sarabun',sans-serif;">
+        </div>
+        <!-- AE Feedback date range -->
+        <div class="filter-group" style="gap:4px;">
+          <label class="filter-label">AE Feedback:</label>
+          <input type="date" id="filter-ae-fb-from" onchange="applyFilters()" style="padding:5px 8px;border:1px solid #d1d5db;border-radius:8px;font-size:12px;font-family:'Sarabun',sans-serif;">
+          <span style="font-size:12px;color:#6b7280;">–</span>
+          <input type="date" id="filter-ae-fb-to" onchange="applyFilters()" style="padding:5px 8px;border:1px solid #d1d5db;border-radius:8px;font-size:12px;font-family:'Sarabun',sans-serif;">
+        </div>
         <!-- Search -->
         <div class="filter-group">
           <input type="text" class="filter-search" id="filter-search" placeholder="Search company..." onkeyup="applyFilters()">
@@ -1420,8 +1434,8 @@
             <th class="sortable" data-col="price"     onclick="sortColumn('price')">Price     <span class="sort-icon">⇅</span></th>
             <th class="sortable" data-col="expire"    onclick="sortColumn('expire')">Expire    <span class="sort-icon">⇅</span></th>
             <th class="sortable" data-col="days"      onclick="sortColumn('days')">Days      <span class="sort-icon">⇅</span></th>
-            <th>CC Feedback</th>
-            <th>AE Feedback</th>
+            <th class="sortable" data-col="cc_feedback" onclick="sortColumn('cc_feedback')">CC Feedback <span class="sort-icon">⇅</span></th>
+            <th class="sortable" data-col="ae_feedback" onclick="sortColumn('ae_feedback')">AE Feedback <span class="sort-icon">⇅</span></th>
             <th>Potential</th>
             <th class="sortable" data-col="potential_date" onclick="sortColumn('potential_date')">Potential Updated <span class="sort-icon">⇅</span></th>
             <th class="sortable" data-col="segment"   onclick="sortColumn('segment')">Segment   <span class="sort-icon">⇅</span></th>
@@ -2403,8 +2417,12 @@
             const gradeVals    = getMSValues('ms-grade');
             const segmentVals  = getMSValues('ms-segment');
             const jobRangeVals = getMSValues('ms-jobrange');
-            const searchFilter = document.getElementById('filter-search').value.toLowerCase();
-            const calledFilter = (document.getElementById('filter-called') || {}).value || '';
+            const searchFilter  = document.getElementById('filter-search').value.toLowerCase();
+            const calledFilter  = (document.getElementById('filter-called') || {}).value || '';
+            const ccFbFrom      = (document.getElementById('filter-cc-fb-from') || {}).value || '';
+            const ccFbTo        = (document.getElementById('filter-cc-fb-to')   || {}).value || '';
+            const aeFbFrom      = (document.getElementById('filter-ae-fb-from') || {}).value || '';
+            const aeFbTo        = (document.getElementById('filter-ae-fb-to')   || {}).value || '';
 
             filteredData = ccData.filter(row => {
                 if (row.renewal_status !== 'NONE') return false;
@@ -2422,6 +2440,20 @@
                                 && validCC.indexOf(row.cc_key_feedback) >= 0;
                     if (calledFilter === 'called'     && !hasFb) return false;
                     if (calledFilter === 'not_called' &&  hasFb) return false;
+                }
+                // CC Feedback date range
+                if (ccFbFrom || ccFbTo) {
+                    const ccDate = (row.last_feedback_cc || '').slice(0, 10);
+                    if (!ccDate) return false;
+                    if (ccFbFrom && ccDate < ccFbFrom) return false;
+                    if (ccFbTo   && ccDate > ccFbTo)   return false;
+                }
+                // AE Feedback date range
+                if (aeFbFrom || aeFbTo) {
+                    const aeDate = (row.last_feedback_ae || '').slice(0, 10);
+                    if (!aeDate) return false;
+                    if (aeFbFrom && aeDate < aeFbFrom) return false;
+                    if (aeFbTo   && aeDate > aeFbTo)   return false;
                 }
                 return true;
             });
@@ -2453,6 +2485,12 @@
                         case 'potential_date':
                             va = a.potential_date || '';
                             vb = b.potential_date || ''; break;
+                        case 'cc_feedback':
+                            va = a.last_feedback_cc || '';
+                            vb = b.last_feedback_cc || ''; break;
+                        case 'ae_feedback':
+                            va = (a.last_feedback_ae || '').slice(0, 10);
+                            vb = (b.last_feedback_ae || '').slice(0, 10); break;
                         default: va = 0; vb = 0;
                     }
                     const cmp = typeof va === 'string' ? va.localeCompare(vb) : (va - vb);
@@ -2588,6 +2626,9 @@
             });
             document.getElementById('filter-search').value = '';
             var calledEl = document.getElementById('filter-called'); if (calledEl) calledEl.value = '';
+            ['filter-cc-fb-from','filter-cc-fb-to','filter-ae-fb-from','filter-ae-fb-to'].forEach(function(id) {
+                var el = document.getElementById(id); if (el) el.value = '';
+            });
             currentSort = { col: null, dir: 'asc' };
             document.querySelectorAll('#tab-4 th.sortable').forEach(th => {
                 th.classList.remove('sort-asc', 'sort-desc');
