@@ -1103,469 +1103,134 @@
     }
 </style>
 
-    <!-- TAB 3: Tab 3 Bridge (Placeholder) -->
-<div id="tab-3" class="tab-content bridge-tab">
-    <div class="tab-header">
-        <h2>CC↔AE Bridge - วิเคราะห์ความสัมพันธ์</h2>
-        <p class="tab-subtitle">Analysis of CC-AE relationships across renewed deals</p>
+    <!-- TAB 3: CC↔AE Bridge -->
+<div id="tab-3" class="tab-content">
+<style>
+  .bridge-wrap { padding: 20px; background: #f8fafc; min-height: 100%; }
+  .bridge-wrap h2 { font-size: 20px; font-weight: 700; color: #1f2937; margin: 0 0 4px; }
+  .bridge-wrap .subtitle { color: #6b7280; font-size: 13px; margin: 0 0 24px; }
+
+  /* KPI row */
+  .br-kpi-row { display: grid; grid-template-columns: repeat(auto-fit,minmax(150px,1fr)); gap: 14px; margin-bottom: 28px; }
+  .br-kpi { background: white; border-radius: 10px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .br-kpi-label { font-size: 11px; font-weight: 600; color: #6b7280; text-transform: uppercase; margin-bottom: 4px; }
+  .br-kpi-value { font-size: 26px; font-weight: 800; color: #1f2937; line-height: 1; }
+  .br-kpi-sub   { font-size: 11px; color: #9ca3af; margin-top: 4px; }
+
+  /* Section card */
+  .br-card { background: white; border-radius: 10px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.08); margin-bottom: 24px; }
+  .br-card h3 { font-size: 15px; font-weight: 700; color: #1f2937; margin: 0 0 4px; }
+  .br-card .br-desc { font-size: 12px; color: #6b7280; margin: 0 0 16px; }
+
+  /* CC x AE matrix */
+  .br-matrix { overflow-x: auto; }
+  .br-matrix table { border-collapse: collapse; font-size: 12px; width: 100%; }
+  .br-matrix th { background: #1f2937; color: white; padding: 8px 10px; text-align: center; font-weight: 600; white-space: nowrap; }
+  .br-matrix th.row-hd { text-align: left; min-width: 100px; }
+  .br-matrix td { padding: 7px 10px; text-align: center; border-bottom: 1px solid #f3f4f6; border-right: 1px solid #f3f4f6; }
+  .br-matrix td.row-hd { text-align: left; font-weight: 600; background: #f9fafb; }
+  .br-matrix tr:hover td { background: #f0f9ff; }
+  .br-matrix .cell-val { font-weight: 700; font-size: 13px; }
+  .br-matrix .cell-sub { font-size: 10px; color: #9ca3af; }
+
+  /* CC Performance cards */
+  .br-cc-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap: 14px; }
+  .br-cc-card { border: 1px solid #e5e7eb; border-radius: 10px; padding: 14px 16px; }
+  .br-cc-name { font-size: 14px; font-weight: 700; color: #1f2937; margin-bottom: 8px; }
+  .br-cc-stat { display: flex; justify-content: space-between; font-size: 12px; color: #374151; margin-bottom: 4px; }
+  .br-cc-stat span:last-child { font-weight: 600; }
+  .br-cc-bar { height: 4px; background: #e5e7eb; border-radius: 2px; margin: 8px 0 4px; overflow: hidden; }
+  .br-cc-bar-fill { height: 100%; border-radius: 2px; }
+
+  /* Deal quality */
+  .br-quality { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+  .br-quality-bar { flex: 1; min-width: 200px; height: 24px; border-radius: 6px; overflow: hidden; display: flex; }
+  .br-quality-legend { display: flex; gap: 16px; flex-wrap: wrap; }
+  .br-legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; }
+  .br-legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+  /* Table */
+  .br-filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; }
+  .br-filters select { padding: 6px 10px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 12px; font-family: inherit; }
+  .br-filters label { font-size: 12px; font-weight: 600; color: #6b7280; }
+  .br-tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .br-tbl thead tr { background: #1f2937; }
+  .br-tbl th { padding: 9px 10px; color: white; font-weight: 600; text-align: left; white-space: nowrap; }
+  .br-tbl td { padding: 8px 10px; border-bottom: 1px solid #f3f4f6; }
+  .br-tbl tr:hover td { background: #f9fafb; }
+  .br-tbl a { color: #2563eb; text-decoration: none; }
+  .br-tbl a:hover { text-decoration: underline; }
+  .badge-up   { background:#dcfce7;color:#166534;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700; }
+  .badge-down { background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700; }
+  .badge-same { background:#f3f4f6;color:#374151;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700; }
+  .br-pagination { display:flex; gap:4px; margin-top:12px; flex-wrap:wrap; align-items:center; }
+  .br-pg-btn { padding:4px 10px; border:1px solid #d1d5db; border-radius:4px; font-size:12px; cursor:pointer; background:white; }
+  .br-pg-btn.active { background:#1f2937; color:white; border-color:#1f2937; }
+  .br-pg-info { font-size:12px; color:#6b7280; margin-left:8px; }
+</style>
+
+<div class="bridge-wrap">
+  <h2>CC↔AE Bridge</h2>
+  <p class="subtitle">วิเคราะห์ความสัมพันธ์ระหว่าง CC (Nurturing) และ AE (Closing) — ดีลที่ปิดสำเร็จแล้ว</p>
+
+  <!-- KPI Row -->
+  <div id="br-kpi-row" class="br-kpi-row"></div>
+
+  <!-- CC x AE Matrix -->
+  <div class="br-card">
+    <h3>📊 CC × AE Deal Matrix</h3>
+    <p class="br-desc">จำนวนดีลและมูลค่ารวมในแต่ละคู่ CC→AE — เซลล์ที่เข้มกว่า = มูลค่าสูงกว่า</p>
+    <div class="br-matrix" id="br-matrix"></div>
+  </div>
+
+  <!-- CC Performance -->
+  <div class="br-card">
+    <h3>👤 CC Performance Summary</h3>
+    <p class="br-desc">สรุปผลการทำงานของแต่ละ CC — จำนวนดีล, มูลค่ารวม, ขนาดดีลเฉลี่ย, อัตรา Upsell</p>
+    <div class="br-cc-grid" id="br-cc-perf"></div>
+  </div>
+
+  <!-- Deal Quality -->
+  <div class="br-card">
+    <h3>💰 Deal Quality — Upsell / Same / Downsell</h3>
+    <p class="br-desc">เปรียบเทียบราคาปิดกับมูลค่าก่อนหน้า — แสดงว่าลูกค้า Upgrade, คงเดิม หรือ Downgrade</p>
+    <div class="br-quality" id="br-quality"></div>
+  </div>
+
+  <!-- Lead Time -->
+  <div class="br-card">
+    <h3>⏱ Lead Time — ปิดเร็วแค่ไหนก่อนหมดอายุ</h3>
+    <p class="br-desc">ระยะเวลาระหว่างเดือนที่รับดีล vs เดือนที่หมดอายุ (คำนวณด้วย Year+Month จริง)</p>
+    <div id="br-leadtime"></div>
+  </div>
+
+  <!-- Detail Table -->
+  <div class="br-card">
+    <h3>📋 Deal Detail Table</h3>
+    <p class="br-desc">รายชื่อดีลทั้งหมด — คลิก Company เพื่อเปิด AE Call</p>
+    <div class="br-filters">
+      <label>CC:</label>
+      <select id="br-filter-cc" onchange="brApplyFilters()">
+        <option value="">All CC</option>
+      </select>
+      <label>AE:</label>
+      <select id="br-filter-ae" onchange="brApplyFilters()">
+        <option value="">All AE</option>
+      </select>
+      <label>Quality:</label>
+      <select id="br-filter-quality" onchange="brApplyFilters()">
+        <option value="">All</option>
+        <option value="up">⬆ Upsell</option>
+        <option value="same">= Same</option>
+        <option value="down">⬇ Downsell</option>
+      </select>
     </div>
-
-    <!-- KPI Cards Section -->
-    <div class="section">
-        <h3 class="section-title">Key Performance Indicators</h3>
-        <div id="bridge-kpi-container" class="kpi-grid">
-            <!-- Populated by renderBridgeKPIs() -->
-        </div>
-    </div>
-
-    <!-- Heatmap Section -->
-    <div class="section">
-        <h3 class="section-title">Heatmap: Received vs Expire Month (Price Sum)</h3>
-        <div class="heatmap-section">
-            <p class="section-description">Matrix showing total deal prices by received and expire month. Darker purple indicates higher values.</p>
-            <div id="bridge-heatmap" class="heatmap-wrapper">
-                <!-- Populated by renderBridgeHeatmap() -->
-            </div>
-        </div>
-    </div>
-
-    <!-- Lead Time Analysis Section -->
-    <div class="section">
-        <h3 class="section-title">CC Preparation Timeline Analysis</h3>
-        <p class="section-description">Lead time breakdown by expiry month. Green: 3+ months before, Yellow: 1-2 months, Orange: same month, Red: after expiry.</p>
-        <div id="lead-time-analysis" class="lead-time-wrapper">
-            <!-- Populated by renderLeadTimeAnalysis() -->
-        </div>
-    </div>
-
-    <!-- Revenue Source Analysis Section -->
-    <div class="section">
-        <h3 class="section-title">AE Revenue Source Analysis</h3>
-        <p class="section-description">Revenue contribution by expiry month for each received month. Shows where revenue originated.</p>
-        <div id="revenue-source-analysis" class="revenue-wrapper">
-            <!-- Populated by renderRevenueSourceAnalysis() -->
-        </div>
-    </div>
-
-    <!-- Detail Table Section -->
-    <div class="section">
-        <h3 class="section-title">Bridge Deals Detail Table</h3>
-        <p class="section-description">All 303 renewed deals with company, CC, AE, grade, pricing, and lead time analysis. Click page numbers to navigate.</p>
-        <div id="bridge-table-container" class="table-container">
-            <!-- Populated by renderBridgeTable() -->
-        </div>
-    </div>
-
-    <!-- Styles -->
-    <style>
-        #tab-3 {
-            padding: 20px;
-            background: #f8f9fa;
-            color: #333;
-        }
-
-        .bridge-tab .tab-header {
-            margin-bottom: 30px;
-            border-bottom: 2px solid #7c3aed;
-            padding-bottom: 15px;
-        }
-
-        .bridge-tab .tab-header h2 {
-            color: #7c3aed;
-            font-size: 28px;
-            margin: 0 0 5px 0;
-            font-weight: 700;
-        }
-
-        .bridge-tab .tab-subtitle {
-            color: #666;
-            margin: 0;
-            font-size: 14px;
-        }
-
-        .bridge-tab .section {
-            background: white;
-            border-radius: 8px;
-            padding: 25px;
-            margin-bottom: 25px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-        }
-
-        .bridge-tab .section-title {
-            color: #7c3aed;
-            font-size: 18px;
-            margin: 0 0 15px 0;
-            font-weight: 600;
-            border-left: 4px solid #7c3aed;
-            padding-left: 12px;
-        }
-
-        .bridge-tab .section-description {
-            color: #999;
-            font-size: 13px;
-            margin: 0 0 15px 0;
-            font-style: italic;
-        }
-
-        /* KPI Cards */
-        .kpi-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
-            margin-bottom: 15px;
-        }
-
-        .kpi-card {
-            background: linear-gradient(135deg, #f3f0ff 0%, #ede9fe 100%);
-            border: 1px solid #e9d5ff;
-            border-radius: 8px;
-            padding: 20px;
-            text-align: center;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-
-        .kpi-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.15);
-        }
-
-        .kpi-label {
-            color: #666;
-            font-size: 12px;
-            font-weight: 500;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 8px;
-        }
-
-        .kpi-value {
-            color: #7c3aed;
-            font-size: 32px;
-            font-weight: 700;
-            margin-bottom: 8px;
-        }
-
-        .kpi-subtitle {
-            color: #999;
-            font-size: 12px;
-        }
-
-        /* Heatmap */
-        .heatmap-section {
-            overflow-x: auto;
-        }
-
-        .heatmap-wrapper {
-            overflow-x: auto;
-            background: #fafafa;
-            border-radius: 6px;
-            padding: 15px;
-        }
-
-        .heatmap-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 13px;
-            background: white;
-        }
-
-        .heatmap-table th,
-        .heatmap-table td {
-            border: 1px solid #e0e0e0;
-            padding: 12px;
-            text-align: center;
-        }
-
-        .heatmap-table th {
-            background: #f3f0ff;
-            color: #7c3aed;
-            font-weight: 600;
-        }
-
-        .heatmap-table .month-label {
-            background: #f9f5ff;
-            font-weight: 600;
-            color: #7c3aed;
-            text-align: left;
-        }
-
-        /* Lead Time Analysis */
-        .lead-time-wrapper {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        .lead-time-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
-        }
-
-        .lead-time-item {
-            background: #f9f5ff;
-            border: 1px solid #e9d5ff;
-            border-radius: 6px;
-            padding: 15px;
-        }
-
-        .lead-time-month {
-            font-size: 13px;
-            font-weight: 600;
-            color: #7c3aed;
-            margin-bottom: 10px;
-        }
-
-        .lead-time-bar-container {
-            display: flex;
-            height: 20px;
-            background: #e5e7eb;
-            border-radius: 4px;
-            overflow: hidden;
-            margin-bottom: 10px;
-        }
-
-        .bar-segment {
-            height: 100%;
-            display: inline-block;
-            transition: opacity 0.2s;
-        }
-
-        .bar-segment:hover {
-            opacity: 0.8;
-        }
-
-        .lead-time-stats {
-            font-size: 12px;
-            color: #666;
-            margin-top: 8px;
-        }
-
-        /* Revenue Source Analysis */
-        .revenue-wrapper {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
-        }
-
-        .revenue-card {
-            background: linear-gradient(135deg, #f3f0ff 0%, #ede9fe 100%);
-            border: 1px solid #e9d5ff;
-            border-radius: 8px;
-            padding: 20px;
-        }
-
-        .revenue-month {
-            font-size: 12px;
-            font-weight: 600;
-            color: #7c3aed;
-            text-transform: uppercase;
-            margin-bottom: 8px;
-            letter-spacing: 0.5px;
-        }
-
-        .revenue-amount {
-            font-size: 24px;
-            font-weight: 700;
-            color: #7c3aed;
-            margin-bottom: 15px;
-        }
-
-        .revenue-breakdown {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .breakdown-item {
-            display: grid;
-            grid-template-columns: 40px 1fr 40px;
-            align-items: center;
-            gap: 8px;
-            font-size: 12px;
-        }
-
-        .expire-label {
-            color: #666;
-            font-weight: 500;
-        }
-
-        .breakdown-bar {
-            height: 16px;
-            border-radius: 3px;
-            min-width: 20px;
-        }
-
-        .breakdown-pct {
-            color: #7c3aed;
-            font-weight: 600;
-            text-align: right;
-        }
-
-        /* Table */
-        .table-container {
-            overflow-x: auto;
-        }
-
-        .table-wrapper {
-            margin-bottom: 20px;
-        }
-
-        .bridge-detail-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 12px;
-            background: white;
-        }
-
-        .bridge-detail-table th {
-            background: #f3f0ff;
-            color: #7c3aed;
-            padding: 12px;
-            text-align: left;
-            font-weight: 600;
-            border-bottom: 2px solid #e9d5ff;
-            position: sticky;
-            top: 0;
-        }
-
-        .bridge-detail-table td {
-            padding: 12px;
-            border-bottom: 1px solid #f0f0f0;
-        }
-
-        .bridge-detail-table tbody tr:hover {
-            background: #f9f5ff;
-        }
-
-        .company-cell a {
-            color: #7c3aed;
-            text-decoration: none;
-            font-weight: 500;
-        }
-
-        .company-cell a:hover {
-            text-decoration: underline;
-        }
-
-        .price-cell {
-            text-align: right;
-            font-family: 'Courier New', monospace;
-            color: #333;
-        }
-
-        /* Pagination */
-        .pagination {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            margin-top: 20px;
-            padding-top: 15px;
-            border-top: 1px solid #e0e0e0;
-        }
-
-        .page-btn {
-            background: #f0f0f0;
-            color: #333;
-            border: 1px solid #ddd;
-            padding: 6px 12px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 12px;
-            font-weight: 500;
-            transition: all 0.2s;
-        }
-
-        .page-btn:hover {
-            background: #e0e0e0;
-            border-color: #bbb;
-        }
-
-        .page-btn.active {
-            background: #7c3aed;
-            color: white;
-            border-color: #7c3aed;
-        }
-
-        .page-info {
-            color: #999;
-            font-size: 11px;
-            margin-left: 15px;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            #tab-3 {
-                padding: 15px;
-            }
-
-            .bridge-tab .section {
-                padding: 15px;
-                margin-bottom: 15px;
-            }
-
-            .kpi-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 10px;
-            }
-
-            .kpi-value {
-                font-size: 24px;
-            }
-
-            .heatmap-table th,
-            .heatmap-table td {
-                padding: 8px;
-                font-size: 11px;
-            }
-
-            .lead-time-container {
-                grid-template-columns: 1fr;
-            }
-
-            .revenue-wrapper {
-                grid-template-columns: 1fr;
-            }
-
-            .bridge-detail-table {
-                font-size: 11px;
-            }
-
-            .bridge-detail-table th,
-            .bridge-detail-table td {
-                padding: 8px;
-            }
-
-            .pagination {
-                flex-wrap: wrap;
-            }
-        }
-
-        .ae-month-btn {
-            padding: 10px 16px;
-            border: 2px solid #e67e22;
-            background-color: transparent;
-            color: #e67e22;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 14px;
-            font-family: 'Sarabun', sans-serif;
-            transition: all 0.2s;
-        }
-        .ae-month-btn:hover {
-            background-color: #fef3c7;
-        }
-        .ae-month-btn.active {
-            background-color: #e67e22;
-            color: white;
-        }
-    </style>
+    <div id="br-table"></div>
+    <div class="br-pagination" id="br-pagination"></div>
+  </div>
+</div>
 </div>
 
-    <!-- TAB 4: Tab 4 Action Plan (Placeholder) -->
-<!-- TAB 4: Action Plan - แผนจัดการพอร์ท -->
 <div id="tab-4" class="tab-content">
   <!-- Month Selector -->
   <div class="action-month-selector" style="margin-bottom: 24px;">
@@ -3409,295 +3074,331 @@ function initializeBridge() {
     renderBridgeTable();
 }
 
-function renderBridgeKPIs() {
-    if (!window.bridgeData || window.bridgeData.length === 0) return;
+// ===== CC↔AE BRIDGE (Tab 3) =====
+(function() {
 
-    const data = window.bridgeData;
+var _brData = null;       // filtered working set
+var _brPage = 1;
+var _brPageSz = 20;
 
-    // Calculate KPIs
-    const total = data.length;
-
-    const beforeExpiry = data.filter(d => {
-        const rec = parseInt(d.received_month.split('-')[1]);
-        const exp = parseInt(d.expire_month.split('-')[1]);
-        return rec < exp;
-    }).length;
-    const beforePercent = ((beforeExpiry / total) * 100).toFixed(1);
-
-    const sameMonth = data.filter(d => {
-        const rec = d.received_month.split('-')[1];
-        const exp = d.expire_month.split('-')[1];
-        return rec === exp;
-    }).length;
-
-    const afterExpiry = data.filter(d => {
-        const rec = parseInt(d.received_month.split('-')[1]);
-        const exp = parseInt(d.expire_month.split('-')[1]);
-        return rec > exp;
-    }).length;
-
-    const kpiContainer = document.getElementById('bridge-kpi-container');
-    if (!kpiContainer) return;
-
-    const totalPrice = data.reduce((sum, d) => sum + (d.price || 0), 0);
-
-    kpiContainer.innerHTML = `
-        <div class="kpi-card">
-            <div class="kpi-label">Total Renewed Deals</div>
-            <div class="kpi-value">${total}</div>
-            <div class="kpi-subtitle">หมายเหตุ: ปิดสำเร็จ</div>
-        </div>
-        <div class="kpi-card">
-            <div class="kpi-label">ปิดก่อนหมดอายุ</div>
-            <div class="kpi-value">${beforeExpiry}</div>
-            <div class="kpi-subtitle">${beforePercent}% of total</div>
-        </div>
-        <div class="kpi-card">
-            <div class="kpi-label">ปิดเดือนเดียวกัน</div>
-            <div class="kpi-value">${sameMonth}</div>
-            <div class="kpi-subtitle">${((sameMonth / total) * 100).toFixed(1)}% of total</div>
-        </div>
-        <div class="kpi-card">
-            <div class="kpi-label">ปิดหลังหมดอายุ</div>
-            <div class="kpi-value">${afterExpiry}</div>
-            <div class="kpi-subtitle">${((afterExpiry / total) * 100).toFixed(1)}% of total</div>
-        </div>
-    `;
+function _fmt(v) {
+  if (!v && v !== 0) return '\u00b40';
+  return '\u00b4' + Number(v).toLocaleString('th-TH');
+}
+function _fmtK(v) {
+  if (!v) return '\u00b40';
+  return v >= 1000000 ? '\u00b4' + (v/1000000).toFixed(1) + 'M' : '\u00b4' + (v/1000).toFixed(0) + 'K';
+}
+function _leadMonths(rec, exp) {
+  // Year-aware lead time: negative = closed before expiry (good), positive = closed after
+  if (!rec || !exp || rec.length < 7 || exp.length < 7) return null;
+  var ry = parseInt(rec.slice(0,4)), rm = parseInt(rec.slice(5,7));
+  var ey = parseInt(exp.slice(0,4)), em = parseInt(exp.slice(5,7));
+  if (isNaN(ry)||isNaN(rm)||isNaN(ey)||isNaN(em)) return null;
+  return (ry - ey) * 12 + (rm - em);
+}
+function _quality(price, prev) {
+  if (!price || !prev) return 'same';
+  if (price > prev) return 'up';
+  if (price < prev) return 'down';
+  return 'same';
 }
 
-function renderBridgeHeatmap() {
-    if (!window.bridgeData || window.bridgeData.length === 0) return;
-
-    const data = window.bridgeData;
-    const receivedMonths = ['2026-01', '2026-02', '2026-03'];
-    const expireMonths = Array.from(new Set(data.map(d => d.expire_month))).filter(m => m !== 'unknown').sort();
-
-    // Create heatmap matrix
-    const matrix = {};
-    expireMonths.forEach(em => {
-        matrix[em] = {};
-        receivedMonths.forEach(rm => {
-            matrix[em][rm] = 0;
-        });
-    });
-
-    // Fill matrix with price sums
-    data.forEach(d => {
-        if (d.expire_month !== 'unknown' && matrix[d.expire_month]) {
-            matrix[d.expire_month][d.received_month] = (matrix[d.expire_month][d.received_month] || 0) + (d.price || 0);
-        }
-    });
-
-    // Find max value for color intensity
-    let maxValue = 0;
-    Object.values(matrix).forEach(row => {
-        Object.values(row).forEach(val => {
-            if (val > maxValue) maxValue = val;
-        });
-    });
-
-    // Generate heatmap HTML
-    const container = document.getElementById('bridge-heatmap');
-    if (!container) return;
-
-    let html = '<table class="heatmap-table"><thead><tr><th>Expire Month</th>';
-    receivedMonths.forEach(rm => {
-        html += `<th>${rm.split('-')[1]}</th>`;
-    });
-    html += '</tr></thead><tbody>';
-
-    expireMonths.forEach(em => {
-        html += `<tr><td class="month-label">${em.split('-')[1]}</td>`;
-        receivedMonths.forEach(rm => {
-            const value = matrix[em][rm];
-            const intensity = value === 0 ? 0 : (value / maxValue);
-            const opacity = Math.max(0.1, intensity);
-            const bgColor = `rgba(124, 58, 237, ${opacity * 0.8})`;
-            const displayValue = value === 0 ? '-' : formatCurrency(value);
-            html += `<td style="background-color: ${bgColor}; color: ${intensity > 0.5 ? '#fff' : '#000'};">${displayValue}</td>`;
-        });
-        html += '</tr>';
-    });
-
-    html += '</tbody></table>';
-    container.innerHTML = html;
+function brInit() {
+  if (!window.bridgeData || !window.bridgeData.length) return;
+  _brData = window.bridgeData;
+  _brPopulateFilters();
+  brApplyFilters();
 }
 
-function renderLeadTimeAnalysis() {
-    if (!window.bridgeData || window.bridgeData.length === 0) return;
-
-    const data = window.bridgeData;
-    const expireMonths = Array.from(new Set(data.map(d => d.expire_month)))
-        .filter(m => m !== 'unknown' && m.startsWith('2026'))
-        .sort();
-
-    const container = document.getElementById('lead-time-analysis');
-    if (!container) return;
-
-    let html = '<div class="lead-time-container">';
-
-    expireMonths.forEach(em => {
-        const monthDeals = data.filter(d => d.expire_month === em);
-        const green3plus = monthDeals.filter(d => {
-            const rec = parseInt(d.received_month.split('-')[1]);
-            const exp = parseInt(em.split('-')[1]);
-            return (exp - rec) >= 3;
-        }).reduce((sum, d) => sum + (d.price || 0), 0);
-
-        const yellow1to2 = monthDeals.filter(d => {
-            const rec = parseInt(d.received_month.split('-')[1]);
-            const exp = parseInt(em.split('-')[1]);
-            const diff = exp - rec;
-            return diff >= 1 && diff < 3;
-        }).reduce((sum, d) => sum + (d.price || 0), 0);
-
-        const orange0 = monthDeals.filter(d => {
-            const rec = parseInt(d.received_month.split('-')[1]);
-            const exp = parseInt(em.split('-')[1]);
-            return rec === exp;
-        }).reduce((sum, d) => sum + (d.price || 0), 0);
-
-        const redNeg = monthDeals.filter(d => {
-            const rec = parseInt(d.received_month.split('-')[1]);
-            const exp = parseInt(em.split('-')[1]);
-            return rec > exp;
-        }).reduce((sum, d) => sum + (d.price || 0), 0);
-
-        const total = green3plus + yellow1to2 + orange0 + redNeg;
-        const avgLeadTime = monthDeals.reduce((sum, d) => {
-            const rec = parseInt(d.received_month.split('-')[1]);
-            const exp = parseInt(em.split('-')[1]);
-            return sum + (exp - rec);
-        }, 0) / monthDeals.length;
-
-        html += `
-            <div class="lead-time-item">
-                <div class="lead-time-month">Expire: ${em.split('-')[1]} (${monthDeals.length} deals)</div>
-                <div class="lead-time-bar-container">
-                    ${green3plus > 0 ? `<div class="bar-segment" style="width: ${(green3plus / total) * 100}%; background-color: #10b981;"></div>` : ''}
-                    ${yellow1to2 > 0 ? `<div class="bar-segment" style="width: ${(yellow1to2 / total) * 100}%; background-color: #eab308;"></div>` : ''}
-                    ${orange0 > 0 ? `<div class="bar-segment" style="width: ${(orange0 / total) * 100}%; background-color: #f97316;"></div>` : ''}
-                    ${redNeg > 0 ? `<div class="bar-segment" style="width: ${(redNeg / total) * 100}%; background-color: #ef4444;"></div>` : ''}
-                </div>
-                <div class="lead-time-stats">Avg lead time: ${avgLeadTime.toFixed(1)} months</div>
-            </div>
-        `;
-    });
-
-    html += '</div>';
-    container.innerHTML = html;
+function _brPopulateFilters() {
+  var ccs = Array.from(new Set(_brData.map(function(d){return d.cc||''})).values()).filter(Boolean).sort();
+  var aes = Array.from(new Set(_brData.map(function(d){return d.ae||''})).values()).filter(Boolean).sort();
+  var ccSel = document.getElementById('br-filter-cc');
+  var aeSel = document.getElementById('br-filter-ae');
+  if (!ccSel || !aeSel) return;
+  ccs.forEach(function(v){ ccSel.innerHTML += '<option value="'+v+'">'+v+'</option>'; });
+  aes.forEach(function(v){ aeSel.innerHTML += '<option value="'+v+'">'+v+'</option>'; });
 }
 
-function renderRevenueSourceAnalysis() {
-    if (!window.bridgeData || window.bridgeData.length === 0) return;
-
-    const data = window.bridgeData;
-    const receivedMonths = ['2026-01', '2026-02', '2026-03'];
-    const container = document.getElementById('revenue-source-analysis');
-    if (!container) return;
-
-    let html = '<div class="revenue-source-container">';
-
-    receivedMonths.forEach(rm => {
-        const monthDeals = data.filter(d => d.received_month === rm);
-        const expireBreakdown = {};
-
-        monthDeals.forEach(d => {
-            const em = d.expire_month;
-            expireBreakdown[em] = (expireBreakdown[em] || 0) + (d.price || 0);
-        });
-
-        const sortedExpires = Object.keys(expireBreakdown).sort();
-        const totalRevenue = monthDeals.reduce((sum, d) => sum + (d.price || 0), 0);
-
-        html += `<div class="revenue-card">
-            <div class="revenue-month">Received: ${rm.split('-')[1]}</div>
-            <div class="revenue-amount">${formatCurrency(totalRevenue)}</div>
-            <div class="revenue-breakdown">`;
-
-        sortedExpires.forEach(em => {
-            const amount = expireBreakdown[em];
-            const pct = ((amount / totalRevenue) * 100).toFixed(1);
-            html += `<div class="breakdown-item">
-                <span class="expire-label">Exp ${em.split('-')[1]}</span>
-                <div class="breakdown-bar" style="background: linear-gradient(90deg, #7c3aed 0%, #a78bfa 100%); width: ${pct}%;"></div>
-                <span class="breakdown-pct">${pct}%</span>
-            </div>`;
-        });
-
-        html += '</div></div>';
-    });
-
-    html += '</div>';
-    container.innerHTML = html;
-}
-
-function renderBridgeTable() {
-    if (!window.bridgeData || window.bridgeData.length === 0) return;
-
-    const data = window.bridgeData;
-    const pageSize = 15;
-    let currentPage = 1;
-
-    const container = document.getElementById('bridge-table-container');
-    if (!container) return;
-
-    function renderPage(page) {
-        const start = (page - 1) * pageSize;
-        const end = start + pageSize;
-        const pageData = data.slice(start, end);
-
-        let html = '<div class="table-wrapper"><table class="bridge-detail-table"><thead><tr>';
-        html += '<th>Company</th><th>CC</th><th>AE</th><th>Grade</th><th>Deal Price</th><th>Prev Value</th><th>Expire</th><th>Received</th><th>Lead Time</th>';
-        html += '</tr></thead><tbody>';
-
-        pageData.forEach(d => {
-            const rec = parseInt(d.received_month.split('-')[1]);
-            const exp = parseInt(d.expire_month.split('-')[1]);
-            const leadTime = exp - rec;
-            let leadColor = '#10b981';
-            if (leadTime >= 3) leadColor = '#10b981';
-            else if (leadTime >= 1 && leadTime < 3) leadColor = '#eab308';
-            else if (leadTime === 0) leadColor = '#f97316';
-            else leadColor = '#ef4444';
-
-            const companyLink = d.link ? `<a href="${d.link}" target="_blank">${d.company}</a>` : d.company;
-
-            html += `<tr data-link="${d.link || ''}">
-                <td class="company-cell">${companyLink}</td>
-                <td>${d.cc || '-'}</td>
-                <td>${d.ae || '-'}</td>
-                <td>${d.grade || '-'}</td>
-                <td class="price-cell">${formatCurrency(d.price)}</td>
-                <td class="price-cell">${d.prev_value ? formatCurrency(d.prev_value) : '-'}</td>
-                <td>${d.expire_month.split('-')[1]}</td>
-                <td>${d.received_month.split('-')[1]}</td>
-                <td style="color: ${leadColor}; font-weight: bold;">${leadTime}</td>
-                <td style="text-align:center">${d.link ? '<button class="fb-btn fb-btn-sm" data-src="bridge" data-link="' + d.link + '">อัพเดต</button>' : ''}</td>
-            </tr>`;
-        });
-
-        html += '</tbody></table></div>';
-
-        // Pagination
-        const totalPages = Math.ceil(data.length / pageSize);
-        html += '<div class="pagination">';
-        for (let i = 1; i <= totalPages; i++) {
-            const active = i === currentPage ? 'active' : '';
-            html += `<button class="page-btn ${active}" onclick="window.bridgePageClick && window.bridgePageClick(${i})">${i}</button>`;
-        }
-        html += `<span class="page-info">Page ${currentPage} of ${totalPages} (${data.length} total)</span></div>`;
-
-        container.innerHTML = html;
+window.brApplyFilters = function() {
+  var cc = (document.getElementById('br-filter-cc')||{}).value || '';
+  var ae = (document.getElementById('br-filter-ae')||{}).value || '';
+  var q  = (document.getElementById('br-filter-quality')||{}).value || '';
+  var filtered = (_brData || window.bridgeData || []).filter(function(d) {
+    if (cc && d.cc !== cc) return false;
+    if (ae && d.ae !== ae) return false;
+    if (q) {
+      var dq = _quality(d.price, d.prev_value);
+      if (dq !== q) return false;
     }
+    return true;
+  });
+  _brPage = 1;
+  _brRenderAll(window.bridgeData, filtered);
+};
 
-    window.bridgePageClick = function(page) {
-        currentPage = page;
-        renderPage(page);
-    };
-
-    renderPage(1);
+function _brRenderAll(all, filtered) {
+  _brKPIs(all);
+  _brMatrix(all);
+  _brCCPerf(all);
+  _brQuality(all);
+  _brLeadTime(all);
+  _brTable(filtered);
 }
+
+function _brKPIs(data) {
+  var el = document.getElementById('br-kpi-row');
+  if (!el) return;
+
+  var total    = data.length;
+  var totalVal = data.reduce(function(s,d){ return s+(d.price||0); }, 0);
+  var upsells  = data.filter(function(d){ return _quality(d.price,d.prev_value)==='up'; }).length;
+  
+  var leads = data.map(function(d){ return _leadMonths(d.received_month,d.expire_month); }).filter(function(v){ return v!==null; });
+  var avgLead = leads.length ? (leads.reduce(function(s,v){return s+v;},0)/leads.length) : 0;
+  var early   = leads.filter(function(v){ return v <= -3; }).length;
+
+  el.innerHTML = [
+    { label:'Total Deals', val: total.toLocaleString(), sub:'ดีลที่ปิดสำเร็จ' },
+    { label:'Total Value', val: _fmtK(totalVal), sub:'มูลค่ารวม' },
+    { label:'Upsell Deals', val: upsells.toLocaleString(), sub: ((upsells/total*100).toFixed(1))+'% of total' },
+    { label:'ปิดก่อน 3+ เดือน', val: early.toLocaleString(), sub: ((early/leads.length*100).toFixed(1))+'% early' },
+    { label:'Avg Lead Time', val: Math.abs(avgLead).toFixed(1)+' mo', sub: avgLead<0?'ก่อนหมดอายุ':'หลังหมดอายุ' },
+  ].map(function(k){
+    return '<div class="br-kpi"><div class="br-kpi-label">'+k.label+'</div>'
+          +'<div class="br-kpi-value">'+k.val+'</div>'
+          +'<div class="br-kpi-sub">'+k.sub+'</div></div>';
+  }).join('');
+}
+
+function _brMatrix(data) {
+  var el = document.getElementById('br-matrix');
+  if (!el) return;
+
+  var ccList = Array.from(new Set(data.map(function(d){return d.cc||''}))).filter(Boolean).sort();
+  var aeList = Array.from(new Set(data.map(function(d){return d.ae||''}))).filter(Boolean).sort();
+
+  // Build matrix: cc -> ae -> {count, value}
+  var mat = {};
+  ccList.forEach(function(cc){
+    mat[cc] = {};
+    aeList.forEach(function(ae){ mat[cc][ae] = {n:0, v:0}; });
+  });
+  data.forEach(function(d){
+    if (d.cc && d.ae && mat[d.cc] && mat[d.cc][d.ae] !== undefined) {
+      mat[d.cc][d.ae].n++;
+      mat[d.cc][d.ae].v += (d.price||0);
+    }
+  });
+
+  // Find max value for color intensity
+  var maxV = 0;
+  ccList.forEach(function(cc){ aeList.forEach(function(ae){ if(mat[cc][ae].v > maxV) maxV = mat[cc][ae].v; }); });
+
+  var html = '<table><thead><tr><th class="row-hd">CC \\ AE</th>';
+  aeList.forEach(function(ae){ html += '<th>'+ae+'</th>'; });
+  html += '<th>Total</th></tr></thead><tbody>';
+
+  ccList.forEach(function(cc){
+    var rowTotal = aeList.reduce(function(s,ae){return s+mat[cc][ae].n;},0);
+    var rowVal   = aeList.reduce(function(s,ae){return s+mat[cc][ae].v;},0);
+    html += '<tr><td class="row-hd">'+cc+'</td>';
+    aeList.forEach(function(ae){
+      var cell = mat[cc][ae];
+      if (cell.n === 0) {
+        html += '<td style="color:#d1d5db;">—</td>';
+      } else {
+        var intensity = maxV > 0 ? cell.v / maxV : 0;
+        var bg = 'rgba(37,99,235,' + (0.08 + intensity * 0.72).toFixed(2) + ')';
+        var fg = intensity > 0.55 ? '#fff' : '#1e3a8a';
+        html += '<td style="background:'+bg+';color:'+fg+';">'
+             +'<div class="cell-val">'+cell.n+'</div>'
+             +'<div class="cell-sub">'+_fmtK(cell.v)+'</div></td>';
+      }
+    });
+    html += '<td style="background:#f9fafb;font-weight:700;">'+rowTotal+'<div class="cell-sub">'+_fmtK(rowVal)+'</div></td></tr>';
+  });
+
+  // Total row
+  html += '<tr style="background:#f1f5f9;font-weight:700;"><td class="row-hd">Total</td>';
+  aeList.forEach(function(ae){
+    var n = ccList.reduce(function(s,cc){return s+mat[cc][ae].n;},0);
+    var v = ccList.reduce(function(s,cc){return s+mat[cc][ae].v;},0);
+    html += '<td>'+n+'<div class="cell-sub">'+_fmtK(v)+'</div></td>';
+  });
+  var grandN = data.length;
+  var grandV = data.reduce(function(s,d){return s+(d.price||0);},0);
+  html += '<td>'+grandN+'<div class="cell-sub">'+_fmtK(grandV)+'</div></td></tr>';
+  html += '</tbody></table>';
+  el.innerHTML = html;
+}
+
+function _brCCPerf(data) {
+  var el = document.getElementById('br-cc-perf');
+  if (!el) return;
+
+  var ccList = Array.from(new Set(data.map(function(d){return d.cc||''}))).filter(Boolean).sort();
+  var colors = { 'Onin':'#3b82f6','Nattadit':'#8b5cf6','Hatairat':'#ec4899','Pattaraporn':'#f59e0b','Thananya':'#10b981' };
+  var maxVal = 0;
+
+  var stats = ccList.map(function(cc){
+    var rows = data.filter(function(d){return d.cc===cc;});
+    var total = rows.length;
+    var val   = rows.reduce(function(s,d){return s+(d.price||0);},0);
+    var avg   = total ? val/total : 0;
+    var up    = rows.filter(function(d){return _quality(d.price,d.prev_value)==='up';}).length;
+    if (val > maxVal) maxVal = val;
+    return { cc: cc, total: total, val: val, avg: avg, up: up, upPct: total?(up/total*100):0, color: colors[cc]||'#6b7280' };
+  });
+
+  el.innerHTML = stats.map(function(s){
+    var barW = maxVal > 0 ? (s.val/maxVal*100).toFixed(1) : 0;
+    return '<div class="br-cc-card">'
+      +'<div class="br-cc-name" style="border-left:3px solid '+s.color+';padding-left:8px;">'+s.cc+'</div>'
+      +'<div class="br-cc-stat"><span>Deals</span><span>'+s.total+'</span></div>'
+      +'<div class="br-cc-stat"><span>Total Value</span><span>'+_fmtK(s.val)+'</span></div>'
+      +'<div class="br-cc-stat"><span>Avg Deal</span><span>'+_fmtK(s.avg)+'</span></div>'
+      +'<div class="br-cc-stat"><span>Upsell Rate</span><span>'+s.upPct.toFixed(1)+'%</span></div>'
+      +'<div class="br-cc-bar"><div class="br-cc-bar-fill" style="width:'+barW+'%;background:'+s.color+';"></div></div>'
+      +'</div>';
+  }).join('');
+}
+
+function _brQuality(data) {
+  var el = document.getElementById('br-quality');
+  if (!el) return;
+
+  var up   = data.filter(function(d){return _quality(d.price,d.prev_value)==='up';});
+  var same = data.filter(function(d){return _quality(d.price,d.prev_value)==='same';});
+  var down = data.filter(function(d){return _quality(d.price,d.prev_value)==='down';});
+  var total = data.length;
+
+  var upPct   = (up.length/total*100).toFixed(1);
+  var samePct = (same.length/total*100).toFixed(1);
+  var downPct = (down.length/total*100).toFixed(1);
+
+  var upVal   = up.reduce(function(s,d){return s+(d.price-(d.prev_value||d.price));},0);
+  var downVal = down.reduce(function(s,d){return s+((d.prev_value||d.price)-d.price);},0);
+
+  el.innerHTML =
+    '<div class="br-quality-bar">'
+    +'<div style="width:'+upPct+'%;background:#22c55e;" title="Upsell '+upPct+'%"></div>'
+    +'<div style="width:'+samePct+'%;background:#94a3b8;" title="Same '+samePct+'%"></div>'
+    +'<div style="width:'+downPct+'%;background:#ef4444;" title="Downsell '+downPct+'%"></div>'
+    +'</div>'
+    +'<div class="br-quality-legend">'
+    +'<div class="br-legend-item"><div class="br-legend-dot" style="background:#22c55e;"></div>'
+    +'<span><strong>\u2b06 Upsell</strong> '+up.length+' deals ('+upPct+'%) +'+_fmtK(upVal)+'</span></div>'
+    +'<div class="br-legend-item"><div class="br-legend-dot" style="background:#94a3b8;"></div>'
+    +'<span><strong>= Same</strong> '+same.length+' deals ('+samePct+'%)</span></div>'
+    +'<div class="br-legend-item"><div class="br-legend-dot" style="background:#ef4444;"></div>'
+    +'<span><strong>\u2b07 Downsell</strong> '+down.length+' deals ('+downPct+'%) \u2212'+_fmtK(downVal)+'</span></div>'
+    +'</div>';
+}
+
+function _brLeadTime(data) {
+  var el = document.getElementById('br-leadtime');
+  if (!el) return;
+
+  var buckets = [
+    { key:'6+', label:'6+ เดือนก่อน', color:'#059669', test:function(v){return v<=-6;} },
+    { key:'3-5', label:'3–5 เดือนก่อน', color:'#22c55e', test:function(v){return v>=-5&&v<=-3;} },
+    { key:'1-2', label:'1–2 เดือนก่อน', color:'#eab308', test:function(v){return v>=-2&&v<=-1;} },
+    { key:'0', label:'เดือนเดียวกัน', color:'#f97316', test:function(v){return v===0;} },
+    { key:'late', label:'หลังหมดอายุ', color:'#ef4444', test:function(v){return v>0;} },
+  ];
+
+  var leads = data.map(function(d){ return _leadMonths(d.received_month,d.expire_month); }).filter(function(v){return v!==null;});
+  var total = leads.length;
+
+  var html = '<div style="display:flex;flex-direction:column;gap:8px;">';
+  buckets.forEach(function(b){
+    var n = leads.filter(b.test).length;
+    var pct = total ? (n/total*100).toFixed(1) : 0;
+    html += '<div style="display:flex;align-items:center;gap:10px;">'
+      +'<div style="width:160px;font-size:12px;color:#374151;">'+b.label+'</div>'
+      +'<div style="flex:1;height:16px;background:#f3f4f6;border-radius:4px;overflow:hidden;">'
+      +'<div style="width:'+pct+'%;height:100%;background:'+b.color+';border-radius:4px;"></div></div>'
+      +'<div style="width:80px;font-size:12px;font-weight:700;color:'+b.color+';">'+n+' ('+pct+'%)</div>'
+      +'</div>';
+  });
+  html += '</div>';
+  el.innerHTML = html;
+}
+
+function _brTable(data) {
+  var tableEl = document.getElementById('br-table');
+  var pagEl   = document.getElementById('br-pagination');
+  if (!tableEl || !pagEl) return;
+
+  var totalPages = Math.ceil(data.length / _brPageSz);
+  if (_brPage > totalPages) _brPage = 1;
+
+  var start = (_brPage-1)*_brPageSz;
+  var rows  = data.slice(start, start+_brPageSz);
+
+  var html = '<div style="overflow-x:auto;"><table class="br-tbl"><thead><tr>'
+    +'<th>Company</th><th>CC</th><th>AE</th><th>Grade</th>'
+    +'<th>Deal Price</th><th>Prev Value</th><th>Quality</th>'
+    +'<th>Expire</th><th>Received</th><th>Lead Time</th><th></th>'
+    +'</tr></thead><tbody>';
+
+  rows.forEach(function(d){
+    var lt = _leadMonths(d.received_month, d.expire_month);
+    var ltTxt = lt === null ? '—' : (lt <= 0 ? Math.abs(lt)+' mo early' : lt+' mo late');
+    var ltColor = lt === null ? '#9ca3af' : lt < 0 ? '#059669' : lt===0 ? '#f97316' : '#ef4444';
+    var q = _quality(d.price, d.prev_value);
+    var qBadge = q==='up' ? '<span class="badge-up">\u2b06 Upsell</span>'
+               : q==='down' ? '<span class="badge-down">\u2b07 Down</span>'
+               : '<span class="badge-same">= Same</span>';
+    var co = d.link ? '<a href="'+d.link+'" target="_blank">'+d.company+'</a>' : (d.company||'—');
+    html += '<tr>'
+      +'<td>'+co+'</td>'
+      +'<td>'+( d.cc||'—')+'</td>'
+      +'<td>'+(d.ae||'—')+'</td>'
+      +'<td>'+(d.grade||'—')+'</td>'
+      +'<td>'+_fmt(d.price)+'</td>'
+      +'<td>'+(d.prev_value?_fmt(d.prev_value):'—')+'</td>'
+      +'<td>'+qBadge+'</td>'
+      +'<td>'+(d.expire_month||'—')+'</td>'
+      +'<td>'+(d.received_month||'—')+'</td>'
+      +'<td style="color:'+ltColor+';font-weight:700;">'+ltTxt+'</td>'
+      +'<td>'+(d.link?'<button class="fb-btn fb-btn-sm" data-src="bridge" data-link="'+d.link+'">อัพเดต</button>':'')+'</td>'
+      +'</tr>';
+  });
+  html += '</tbody></table></div>';
+  tableEl.innerHTML = html;
+
+  // Pagination
+  var pag = '';
+  if (_brPage > 1) pag += '<button class="br-pg-btn" onclick="brPageGo('+(_brPage-1)+')">‹</button>';
+  var lo = Math.max(1,_brPage-2), hi = Math.min(totalPages,_brPage+2);
+  for (var i=lo;i<=hi;i++) pag += '<button class="br-pg-btn'+(i===_brPage?' active':'')+'" onclick="brPageGo('+i+')">'+i+'</button>';
+  if (_brPage < totalPages) pag += '<button class="br-pg-btn" onclick="brPageGo('+(_brPage+1)+')">›</button>';
+  pag += '<span class="br-pg-info">'+start+1+'–'+(Math.min(start+_brPageSz,data.length))+' of '+data.length+'</span>';
+  pagEl.innerHTML = pag;
+}
+
+window.brPageGo = function(p) { _brPage = p; brApplyFilters(); };
+
+// Auto-init when tab 3 is selected
+var _brInited = false;
+var _origSwitchTab = window.switchTab;
+window.switchTab = function(n, btn) {
+  if (typeof _origSwitchTab === 'function') _origSwitchTab(n, btn);
+  if (n === 3 && !_brInited) { brInit(); _brInited = true; }
+};
+
+// Also init on page load if tab 3 is already active
+window.addEventListener('load', function() {
+  setTimeout(function() {
+    var t3 = document.getElementById('tab-3');
+    if (t3 && t3.classList.contains('active')) { brInit(); _brInited = true; }
+  }, 600);
+});
+
+})();
 
 // Helper function to format currency (assumes global formatCurrency exists)
 if (typeof formatCurrency === 'undefined') {
