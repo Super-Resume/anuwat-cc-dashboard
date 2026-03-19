@@ -6369,13 +6369,21 @@ function renderActivityLog() {
     // Build day summary
     var daySummary = { pain: 0, note: 0, contact: 0 };
     var dayUsers = {}, dayCompanies = new Set();
-    var happyFlagValues = {}; // {value: count}
+    var happyFlagValues = {}; // {value: count} — overall happy flag updates today
+
+    // Seg 4 & 5 tracking: company -> latest happy flag seen today
+    var _seg4Label = '4 BeforeSSD2-3m';
+    var _seg5Label = '5 BeforeSSD1m/60%\u2264Job<70%';
+    var seg4Map = {}; // company -> happyFlag
+    var seg5Map = {}; // company -> happyFlag
+
     items.forEach(function(item) {
       var fs = (item.fields || '').split(',');
+      var itemUpdatedHappyFlag = (item.fields || '').indexOf('cc_happy_flag') >= 0;
       fs.forEach(function(f) {
         f = f.trim();
         if (f === 'cc_happy_flag') {
-          var hv = (item.happyFlag || (item.savedData && item.savedData.cc_happy_flag) || 'ไม่ระบุ').trim();
+          var hv = (item.happyFlag || (item.savedData && item.savedData.cc_happy_flag) || '\u0e44\u0e21\u0e48\u0e23\u0e30\u0e1a\u0e38').trim();
           happyFlagValues[hv] = (happyFlagValues[hv] || 0) + 1;
         }
         else if (f === 'pain_point') daySummary.pain++;
@@ -6384,36 +6392,104 @@ function renderActivityLog() {
       });
       if (item.by) { dayUsers[item.by] = (dayUsers[item.by] || 0) + 1; }
       if (item.company) dayCompanies.add(item.company);
+
+      // Seg 4 & 5 breakdown: look up segment for this company
+      if (typeof ccData !== 'undefined' && typeof calculateSegment === 'function') {
+        for (var _si = 0; _si < ccData.length; _si++) {
+          if (ccData[_si].company === item.company) {
+            var _segRes = calculateSegment(ccData[_si]);
+            // Use this entry's happy flag if it was explicitly updated today,
+            // otherwise fall back to the company's current ccData value
+            var _hfVal = itemUpdatedHappyFlag
+              ? ((item.happyFlag || '').trim() || '\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e23\u0e39\u0e49')
+              : ((ccData[_si].cc_happy_flag || '').trim() || '\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e23\u0e39\u0e49');
+            if (_segRes.label === _seg4Label) {
+              // If this entry explicitly updated happy flag, it wins; else only set if not yet seen today
+              if (itemUpdatedHappyFlag || !seg4Map[item.company]) seg4Map[item.company] = _hfVal;
+            } else if (_segRes.label === _seg5Label) {
+              if (itemUpdatedHappyFlag || !seg5Map[item.company]) seg5Map[item.company] = _hfVal;
+            }
+            break;
+          }
+        }
+      }
     });
+
+    // Tally a seg map into { happyFlagValue: count }
+    function _countSegHappy(segMap) {
+      var tally = {};
+      Object.keys(segMap).forEach(function(co) {
+        var v = segMap[co];
+        tally[v] = (tally[v] || 0) + 1;
+      });
+      return tally;
+    }
 
     // Happy Flag pill: show value breakdown
     var happyFlagColorMap = {
+      'Happy \u0e15\u0e48\u0e2d\u0e41\u0e19\u0e48': { bg: '#dcfce7', color: '#166534' },
       'happy': { bg: '#dcfce7', color: '#166534' },
-      'ยิ้มแย้ม': { bg: '#dcfce7', color: '#166534' },
+      '\u0e44\u0e21\u0e48 Happy': { bg: '#fee2e2', color: '#991b1b' },
       'not happy': { bg: '#fee2e2', color: '#991b1b' },
-      'ไม่ happy': { bg: '#fee2e2', color: '#991b1b' },
-      'ยังไม่รู้': { bg: '#fef3c7', color: '#854d0e' },
+      '50/50': { bg: '#e0f2fe', color: '#075985' },
+      '\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e23\u0e39\u0e49': { bg: '#fef3c7', color: '#854d0e' },
     };
+
+    function _renderHappyTally(tally) {
+      var out = '';
+      Object.keys(tally).forEach(function(hv) {
+        var c = happyFlagColorMap[hv] || { bg: '#f3f4f6', color: '#374151' };
+        out += '<span style="background:' + c.bg + ';color:' + c.color + ';padding:1px 6px;border-radius:8px;font-size:10px;font-weight:700;">' + hv + '\u00a0' + tally[hv] + '</span>';
+      });
+      return out;
+    }
+
     var summaryPills = '';
     var happyKeys = Object.keys(happyFlagValues);
     if (happyKeys.length > 0) {
-      summaryPills += '<span class="al-sum-pill al-sum-happy" style="gap:6px;">😊 Happy Flag:';
+      summaryPills += '<span class="al-sum-pill al-sum-happy" style="gap:6px;">\ud83d\ude0a Happy Flag:';
       happyKeys.forEach(function(hv) {
         var c = happyFlagColorMap[hv] || { bg: '#f3f4f6', color: '#374151' };
         summaryPills += ' <span style="background:' + c.bg + ';color:' + c.color + ';padding:1px 7px;border-radius:10px;font-size:11px;font-weight:700;">' + hv + ' ' + happyFlagValues[hv] + '</span>';
       });
       summaryPills += '</span>';
     }
-    if (daySummary.pain)    summaryPills += '<span class="al-sum-pill al-sum-pain">⚠️ Pain Point <strong>' + daySummary.pain + '</strong></span>';
-    if (daySummary.note)    summaryPills += '<span class="al-sum-pill al-sum-note">📝 Note <strong>' + daySummary.note + '</strong></span>';
+    if (daySummary.pain)    summaryPills += '<span class="al-sum-pill al-sum-pain">\u26a0\ufe0f Pain Point <strong>' + daySummary.pain + '</strong></span>';
+    if (daySummary.note)    summaryPills += '<span class="al-sum-pill al-sum-note">\ud83d\udcdd Note <strong>' + daySummary.note + '</strong></span>';
 
+    // Seg 4 & 5 breakdown row
+    var _seg4Tally = _countSegHappy(seg4Map);
+    var _seg5Tally = _countSegHappy(seg5Map);
+    var _seg4Count = Object.keys(seg4Map).length;
+    var _seg5Count = Object.keys(seg5Map).length;
+    var segSummaryHtml = '';
+    if (_seg4Count > 0 || _seg5Count > 0) {
+      segSummaryHtml += '<div style="margin-top:8px;padding-top:8px;border-top:1px dashed #e2e8f0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;">';
+      segSummaryHtml += '<span style="font-size:11px;font-weight:700;color:#6b7280;margin-right:2px;">\ud83d\udcca Seg:</span>';
+      if (_seg4Count > 0) {
+        segSummaryHtml += '<span style="display:inline-flex;align-items:center;gap:4px;background:#eff6ff;border:1px solid #bfdbfe;padding:3px 8px;border-radius:8px;font-size:11px;">';
+        segSummaryHtml += '<span style="font-weight:700;color:#1d4ed8;">Seg\u00a04</span>';
+        segSummaryHtml += '<span style="color:#9ca3af;font-size:10px;">(' + _seg4Count + '\u00a0บ.)</span>\u00a0';
+        segSummaryHtml += _renderHappyTally(_seg4Tally);
+        segSummaryHtml += '</span>';
+      }
+      if (_seg5Count > 0) {
+        segSummaryHtml += '<span style="display:inline-flex;align-items:center;gap:4px;background:#f5f3ff;border:1px solid #ddd6fe;padding:3px 8px;border-radius:8px;font-size:11px;">';
+        segSummaryHtml += '<span style="font-weight:700;color:#6d28d9;">Seg\u00a05</span>';
+        segSummaryHtml += '<span style="color:#9ca3af;font-size:10px;">(' + _seg5Count + '\u00a0บ.)</span>\u00a0';
+        segSummaryHtml += _renderHappyTally(_seg5Tally);
+        segSummaryHtml += '</span>';
+      }
+      segSummaryHtml += '</div>';
+    }
 
     var userRows = Object.keys(dayUsers).map(function(u) {
-      return '<span class="al-sum-user">👤 ' + u + ' <strong>' + dayUsers[u] + '</strong></span>';
+      return '<span class="al-sum-user">\ud83d\udc64 ' + u + ' <strong>' + dayUsers[u] + '</strong></span>';
     }).join('');
 
     html += '<div class="al-day-summary">';
-    html += '<div class="al-sum-row">' + summaryPills + '<span class="al-sum-pill al-sum-company">🏢 บริษัท <strong>' + dayCompanies.size + '</strong></span></div>';
+    html += '<div class="al-sum-row">' + summaryPills + '<span class="al-sum-pill al-sum-company">\ud83c\udfe2 \u0e1a\u0e23\u0e34\u0e29\u0e31\u0e17 <strong>' + dayCompanies.size + '</strong></span></div>';
+    if (segSummaryHtml) html += segSummaryHtml;
     if (userRows) html += '<div class="al-sum-row al-sum-users-row">' + userRows + '</div>';
     html += '</div>';
     items.forEach(function(e) {
@@ -6686,7 +6762,11 @@ function fbOpenModal(link, company, currentData, sourceTab) {
   document.getElementById('fbCompanyName').textContent = company;
 
   var saved = fbGetSaved(link);
-  document.getElementById('fb_cc_happy_flag').value = (saved.cc_happy_flag || currentData.cc_happy_flag || '');
+  // Only pre-fill from explicitly saved value — NOT from ccData default.
+  // Falling back to currentData.cc_happy_flag caused fbSave() to write the
+  // ccData default (e.g. "ยังไม่รู้") to Firebase on every save, even when
+  // the user never touched the Happy Flag field.
+  document.getElementById('fb_cc_happy_flag').value = (saved.cc_happy_flag || '');
   document.getElementById('fb_pain_point').value = (saved.pain_point || currentData.pain_point || '');
   document.getElementById('fb_note').value = (saved.note || '');
   document.getElementById('fb_last_contact_date').value = (saved.last_contact_date || new Date().toISOString().split('T')[0]);
