@@ -3067,11 +3067,8 @@ function renderAETable(data) {
 
 function initializeBridge() {
     bridgeInitialized = true;
-    renderBridgeKPIs();
-    renderBridgeHeatmap();
-    renderLeadTimeAnalysis();
-    renderRevenueSourceAnalysis();
-    renderBridgeTable();
+    window.bridgeData = bridgeData; // expose to window scope for bridge IIFE
+    if (typeof brInit === 'function') brInit();
 }
 
 // ===== CC↔AE BRIDGE (Tab 3) =====
@@ -3082,12 +3079,12 @@ var _brPage = 1;
 var _brPageSz = 20;
 
 function _fmt(v) {
-  if (!v && v !== 0) return '\u00b40';
-  return '\u00b4' + Number(v).toLocaleString('th-TH');
+  if (!v && v !== 0) return '฿0';
+  return '฿' + Number(v).toLocaleString('th-TH');
 }
 function _fmtK(v) {
-  if (!v) return '\u00b40';
-  return v >= 1000000 ? '\u00b4' + (v/1000000).toFixed(1) + 'M' : '\u00b4' + (v/1000).toFixed(0) + 'K';
+  if (!v) return '฿0';
+  return v >= 1000000 ? '฿' + (v/1000000).toFixed(1) + 'M' : '฿' + (v/1000).toFixed(0) + 'K';
 }
 function _leadMonths(rec, exp) {
   // Year-aware lead time: negative = closed before expiry (good), positive = closed after
@@ -3104,7 +3101,7 @@ function _quality(price, prev) {
   return 'same';
 }
 
-function brInit() {
+window.brInit = function brInit() {
   if (!window.bridgeData || !window.bridgeData.length) return;
   _brData = window.bridgeData;
   _brPopulateFilters();
@@ -3382,21 +3379,7 @@ function _brTable(data) {
 
 window.brPageGo = function(p) { _brPage = p; brApplyFilters(); };
 
-// Auto-init when tab 3 is selected
-var _brInited = false;
-var _origSwitchTab = window.switchTab;
-window.switchTab = function(n, btn) {
-  if (typeof _origSwitchTab === 'function') _origSwitchTab(n, btn);
-  if (n === 3 && !_brInited) { brInit(); _brInited = true; }
-};
-
-// Also init on page load if tab 3 is already active
-window.addEventListener('load', function() {
-  setTimeout(function() {
-    var t3 = document.getElementById('tab-3');
-    if (t3 && t3.classList.contains('active')) { brInit(); _brInited = true; }
-  }, 600);
-});
+// Initialization handled by initializeBridge() called from switchTab
 
 })();
 
