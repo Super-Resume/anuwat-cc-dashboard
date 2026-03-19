@@ -2749,8 +2749,7 @@
                 if (jobRangeVals.length && !jobRangeVals.includes(calculateJobRange(row)))       return false;
                 if (calledFilter) {
                     var curM = new Date().toISOString().slice(0,7);
-                    var hasFb = (row.last_feedback_cc && row.last_feedback_cc.slice(0,7) === curM) ||
-                                (row.last_feedback_ae && row.last_feedback_ae.slice(0,7) === curM);
+                    var hasFb = row.last_feedback_cc && row.last_feedback_cc.slice(0,7) === curM;
                     if (calledFilter === 'called'     && !hasFb) return false;
                     if (calledFilter === 'not_called' &&  hasFb) return false;
                 }
@@ -2852,9 +2851,8 @@
                     <td style="text-align:center; font-size:12px;">${row.yousay_score > 0 ? '⭐' + row.yousay_score : '-'}</td>
                     <td style="text-align:center;">${(function(){
                         var curM = new Date().toISOString().slice(0,7);
-                        var hasFbCC = row.last_feedback_cc && row.last_feedback_cc.slice(0,7) === curM;
-                        var hasFbAE = row.last_feedback_ae && row.last_feedback_ae.slice(0,7) === curM;
-                        return (hasFbCC || hasFbAE)
+                        var hasFb = row.last_feedback_cc && row.last_feedback_cc.slice(0,7) === curM;
+                        return hasFb
                             ? '<span style="display:inline-block;background:#dcfce7;color:#166534;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:700;">✅ โทรแล้ว</span>'
                             : '';
                     })()}</td>
