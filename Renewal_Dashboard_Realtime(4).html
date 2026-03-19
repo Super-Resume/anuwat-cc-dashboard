@@ -1780,6 +1780,9 @@
   </div>
 
 
+  <!-- Seg 4 & 5 Happy Flag Summary -->
+  <div id="seg45-summary-container" style="margin-bottom: 32px;"></div>
+
   <!-- Happy Flag per CC -->
   <div style="margin-bottom: 32px;">
     <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 16px; color: #1f2937;">CC Happy Flag - แยกตาม CC</h3>
@@ -3720,6 +3723,101 @@ function initializeActionPlan() {
   populateActionFilters();
 }
 
+function renderSeg45HappySummary() {
+  var container = document.getElementById('seg45-summary-container');
+  if (!container) return;
+  if (typeof ccData === 'undefined' || typeof calculateSegment !== 'function') {
+    container.innerHTML = '';
+    return;
+  }
+
+  var targetSegs = ['4 BeforeSSD2-3m', '5 BeforeSSD1m/60%\u226450%\u2264Job<70%'];
+  // Normalise to actual label values returned by calculateSegment
+  // We collect all unique seg labels first to match
+  var seg4Label = '4 BeforeSSD2-3m';
+  var seg5Label = '5 BeforeSSD1m/60%\u2264Job<70%';
+
+  var segMap = {};
+  segMap[seg4Label] = { happy: 0, fifty: 0, not_happy: 0, unknown: 0, total: 0 };
+  segMap[seg5Label] = { happy: 0, fifty: 0, not_happy: 0, unknown: 0, total: 0 };
+
+  ccData.forEach(function(row) {
+    if (row.renewal_status !== 'NONE') return;
+    var seg = calculateSegment(row).label;
+    if (!segMap[seg]) return;
+    segMap[seg].total++;
+    var hf = (row.cc_happy_flag || '').trim();
+    if (hf === 'Happy \u0e15\u0e48\u0e2d\u0e41\u0e19\u0e48') segMap[seg].happy++;
+    else if (hf === '50/50') segMap[seg].fifty++;
+    else if (hf === '\u0e44\u0e21\u0e48 Happy') segMap[seg].not_happy++;
+    else segMap[seg].unknown++;
+  });
+
+  var grandHappy = 0, grandFifty = 0, grandNotHappy = 0, grandUnknown = 0, grandTotal = 0;
+  Object.keys(segMap).forEach(function(s) {
+    grandHappy    += segMap[s].happy;
+    grandFifty    += segMap[s].fifty;
+    grandNotHappy += segMap[s].not_happy;
+    grandUnknown  += segMap[s].unknown;
+    grandTotal    += segMap[s].total;
+  });
+
+  function pct(n, t) { return t ? Math.round(n / t * 100) + '%' : '-'; }
+
+  var rows = '';
+  [seg4Label, seg5Label].forEach(function(seg) {
+    var d = segMap[seg];
+    rows += '<tr>' +
+      '<td style="font-weight:600;font-size:12px;">' + seg + '</td>' +
+      '<td style="text-align:center;">' +
+        '<span style="display:inline-block;background:#dcfce7;color:#166534;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700;">' + d.happy + '</span>' +
+        ' <span style="color:#9ca3af;font-size:10px;">(' + pct(d.happy, d.total) + ')</span>' +
+      '</td>' +
+      '<td style="text-align:center;">' +
+        '<span style="display:inline-block;background:#fef9c3;color:#854d0e;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700;">' + d.fifty + '</span>' +
+        ' <span style="color:#9ca3af;font-size:10px;">(' + pct(d.fifty, d.total) + ')</span>' +
+      '</td>' +
+      '<td style="text-align:center;">' +
+        '<span style="display:inline-block;background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700;">' + d.not_happy + '</span>' +
+        ' <span style="color:#9ca3af;font-size:10px;">(' + pct(d.not_happy, d.total) + ')</span>' +
+      '</td>' +
+      '<td style="text-align:center;">' +
+        '<span style="display:inline-block;background:#f3f4f6;color:#374151;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700;">' + d.unknown + '</span>' +
+        ' <span style="color:#9ca3af;font-size:10px;">(' + pct(d.unknown, d.total) + ')</span>' +
+      '</td>' +
+      '<td style="text-align:center;font-weight:700;">' + d.total + '</td>' +
+    '</tr>';
+  });
+
+  // Grand total row
+  rows += '<tr style="background:#f9fafb;font-weight:700;">' +
+    '<td>รวม</td>' +
+    '<td style="text-align:center;"><span style="display:inline-block;background:#dcfce7;color:#166534;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700;">' + grandHappy + '</span></td>' +
+    '<td style="text-align:center;"><span style="display:inline-block;background:#fef9c3;color:#854d0e;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700;">' + grandFifty + '</span></td>' +
+    '<td style="text-align:center;"><span style="display:inline-block;background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700;">' + grandNotHappy + '</span></td>' +
+    '<td style="text-align:center;"><span style="display:inline-block;background:#f3f4f6;color:#374151;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700;">' + grandUnknown + '</span></td>' +
+    '<td style="text-align:center;font-weight:700;">' + grandTotal + '</td>' +
+  '</tr>';
+
+  container.innerHTML =
+    '<h3 style="font-size:16px;font-weight:700;margin-bottom:16px;color:#1f2937;">Seg 4 & 5 — Happy Flag Summary</h3>' +
+    '<div style="background:white;padding:20px;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,0.1);overflow-x:auto;">' +
+      '<table style="width:100%;border-collapse:collapse;font-size:13px;">' +
+        '<thead>' +
+          '<tr style="background:#1f2937;color:white;">' +
+            '<th style="padding:10px 12px;text-align:left;">Segment</th>' +
+            '<th style="padding:10px 12px;text-align:center;">Happy \u0e15\u0e48\u0e2d\u0e41\u0e19\u0e48</th>' +
+            '<th style="padding:10px 12px;text-align:center;">50/50</th>' +
+            '<th style="padding:10px 12px;text-align:center;">\u0e44\u0e21\u0e48 Happy</th>' +
+            '<th style="padding:10px 12px;text-align:center;">\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e23\u0e39\u0e49</th>' +
+            '<th style="padding:10px 12px;text-align:center;">Total</th>' +
+          '</tr>' +
+        '</thead>' +
+        '<tbody>' + rows + '</tbody>' +
+      '</table>' +
+    '</div>';
+}
+
 function selectActionMonth(month, btn) {
   selectedActionMonth = month;
 
@@ -3737,6 +3835,7 @@ function selectActionMonth(month, btn) {
   renderActionChart(month);
   renderHappyFlagCCChart();
   renderMonthlyRoadmap();
+  renderSeg45HappySummary();
 }
 
 function renderActionKPI(month) {
