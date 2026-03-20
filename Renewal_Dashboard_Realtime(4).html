@@ -2525,7 +2525,6 @@
             const priceMax      = priceMaxRaw !== '' ? parseFloat(priceMaxRaw) : null;
 
             filteredData = ccData.filter(row => {
-                if (row.renewal_status !== 'NONE') return false;
                 if (ccVals.length       && !ccVals.includes(row.cc))                              return false;
                 if (aeVals.length       && !aeVals.includes(row.ae))                              return false;
                 if (gradeVals.length    && !gradeVals.includes(row.grade))                        return false;
@@ -2649,8 +2648,8 @@
                 tr.setAttribute('data-link', row.link);
                 tr.setAttribute('data-company', row.company);
                 tr.innerHTML = `
-                    <td><span class="priority-badge priority-${priority.toLowerCase()}">${priority}</span></td>
-                    <td><a href="${row.link}" class="company-link" target="_blank">${row.company}</a></td>
+                    <td><span class="priority-badge priority-${priority.toLowerCase()}">${row.renewal_status === 'RENEWED' ? 'P✅' : priority}</span></td>
+                    <td><a href="${row.link}" class="company-link" target="_blank">${row.company}</a>${row.renewal_status === 'RENEWED' ? ' <span style="display:inline-block;background:#d1fae5;color:#065f46;padding:1px 6px;border-radius:6px;font-size:10px;font-weight:700;vertical-align:middle;">✅ Renewed</span>' : ''}</td>
                     <td>${row.cc}</td>
                     <td>${row.ae || '-'}</td>
                     <td>${row.grade}</td>
@@ -3800,13 +3799,15 @@ function renderActionPriorityList(month) {
   const selectedDate = new Date(month + '-01');
 
   // Filter and classify by priority
+  const _today = new Date();
   actionPriorityData = portfolioData
-    .filter(item => item.renewal_status === 'NONE')
     .map(item => {
       const itemExpire = new Date(item.expire_month + '-01');
       let priority = 'P4';
 
-      if (itemExpire < selectedDate) {
+      if (item.renewal_status === 'RENEWED') {
+        priority = 'P4'; // Renewed — lowest priority, still shown
+      } else if (itemExpire < selectedDate) {
         priority = 'P1';
       } else if (itemExpire.getTime() === selectedDate.getTime()) {
         priority = 'P2';
@@ -3826,7 +3827,7 @@ function renderActionPriorityList(month) {
         }
       }
 
-      const daysToExpire = Math.ceil((itemExpire - new Date('2026-03-15')) / (1000 * 60 * 60 * 24));
+      const daysToExpire = Math.ceil((itemExpire - _today) / (1000 * 60 * 60 * 24));
 
       return { ...item, priority, daysToExpire, itemExpire };
     })
@@ -3936,7 +3937,7 @@ function renderActionPriorityTable() {
     row.setAttribute('data-link', item.link || '');
     row.innerHTML = `
       <td style="padding: 12px; color: white; font-weight: 600; background-color: ${priorityColor};">${item.priority}</td>
-      <td style="padding: 12px; color: #0ea5e9;"><a href="${item.link}" target="_blank" style="text-decoration: none; color: #0ea5e9; font-weight: 500;">${item.company}</a></td>
+      <td style="padding: 12px; color: #0ea5e9;"><a href="${item.link}" target="_blank" style="text-decoration: none; color: #0ea5e9; font-weight: 500;">${item.company}</a>${item.renewal_status === 'RENEWED' ? ' <span style="display:inline-block;background:#d1fae5;color:#065f46;padding:1px 6px;border-radius:6px;font-size:10px;font-weight:700;vertical-align:middle;">✅ Renewed</span>' : ''}</td>
       <td style="padding: 12px; color: #1f2937;">${item.cc}</td>
       <td style="padding: 12px; color: #1f2937;">${item.ae}</td>
       <td style="padding: 12px; text-align: center; color: #1f2937; font-weight: 600;">${item.grade}</td>
@@ -5472,7 +5473,6 @@ function buildAlignAttentionData(mainCCs) {
 
   portfolioData.forEach(function(r) {
     if (mainCCs.indexOf(r.cc) === -1) return;
-    if (r.renewal_status === 'RENEWED') return;
 
     var h = healthMap[r.link];
     if (!h) return; // no health data for this record
@@ -5481,22 +5481,24 @@ function buildAlignAttentionData(mainCCs) {
     if (ws.score === 0) return; // no flags triggered
 
     alignAttentionData.push({
-      company:      h.company,
-      link:         h.link,
-      cc:           h.cc,
-      ae:           h.ae,
-      grade:        h.grade,
-      price:        h.price || 0,
-      usage_pct:    h.usage_pct || 0,
-      buy_job:      h.job_quota || 0,
-      happy_flag:   h.happy_flag || 'ยังไม่รู้',
-      score:        ws.score,
-      scoreLabel:   ws.label,
-      scoreColor:   ws.color,
-      scoreBg:      ws.bg,
-      pts:          ws.pts,
-      flags:        ws.flags,
-      issueTypes:   ws.flags.map(function(f) { return f.type; })
+      company:        h.company,
+      link:           h.link,
+      cc:             h.cc,
+      ae:             h.ae,
+      grade:          h.grade,
+      price:          h.price || 0,
+      usage_pct:      h.usage_pct || 0,
+      buy_job:        h.job_quota || 0,
+      happy_flag:     h.happy_flag || 'ยังไม่รู้',
+      renewal_status: r.renewal_status || 'NONE',
+      expire_month:   r.expire_month || '',
+      score:          ws.score,
+      scoreLabel:     ws.label,
+      scoreColor:     ws.color,
+      scoreBg:        ws.bg,
+      pts:            ws.pts,
+      flags:          ws.flags,
+      issueTypes:     ws.flags.map(function(f) { return f.type; })
     });
   });
 
@@ -5585,10 +5587,15 @@ function renderAlignAttentionTable() {
     html += d.score + ' ' + d.scoreLabel + '</span></td>';
     // Raw pts
     html += '<td style="text-align:center; font-size:13px; font-weight:600; color:#374151;">' + d.pts + '</td>';
-    // Company
+    // Company + renewal status badge
     html += '<td style="padding:8px; min-width:160px;">';
     if (d.link) html += '<a href="' + d.link + '" target="_blank" style="color:#3b82f6; text-decoration:none; font-size:13px;">' + d.company + '</a>';
     else html += '<span style="font-size:13px;">' + d.company + '</span>';
+    if (d.renewal_status === 'RENEWED') {
+      html += ' <span style="display:inline-block; background:#d1fae5; color:#065f46; padding:1px 6px; border-radius:6px; font-size:10px; font-weight:700; vertical-align:middle;">✅ Renewed</span>';
+    } else if (d.expire_month) {
+      html += ' <span style="display:inline-block; background:#f3f4f6; color:#6b7280; padding:1px 6px; border-radius:6px; font-size:10px; font-weight:600; vertical-align:middle;">หมด ' + d.expire_month + '</span>';
+    }
     html += '</td>';
     html += '<td style="font-size:12px; padding:6px 8px;">' + d.cc + '</td>';
     html += '<td style="font-size:12px; padding:6px 8px;">' + d.ae + '</td>';
