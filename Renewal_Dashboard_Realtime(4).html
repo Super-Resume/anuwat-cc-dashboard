@@ -786,7 +786,7 @@
   // Simple hash: sha256-lite via djb2 for obfuscation (not cryptographic)
   function h(s){var r=5381;for(var i=0;i<s.length;i++)r=((r<<5)+r)^s.charCodeAt(i);return(r>>>0).toString(16).padStart(8,'0');}
   var gate = document.getElementById('pw-gate');
-  var KEY  = 'rdash_auth';
+  var KEY  = 'rdash_auth_v2'; sessionStorage.removeItem('rdash_auth');
   if (sessionStorage.getItem(KEY) === h('cctopgun')) {
     gate.style.display = 'none';
   } else {
