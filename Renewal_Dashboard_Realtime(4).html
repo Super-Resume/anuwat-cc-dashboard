@@ -2520,8 +2520,13 @@
                 if (calledFilter) {
                     var curM = new Date().toISOString().slice(0,7);
                     var validCC = ['Onin','Nattadit','Hatairat','Pattaraporn'];
-                    var hasFb = row.last_feedback_cc && row.last_feedback_cc.slice(0,7) === curM
-                                && validCC.indexOf(row.cc_key_feedback) >= 0;
+                    // Priority 1: updated feedback in this HTML this month
+                    var fbEntry = (typeof fbStore !== 'undefined') && fbStore[row.link];
+                    var updatedThisMonth = fbEntry && fbEntry._at && fbEntry._at.slice(0,7) === curM;
+                    // Priority 2: last_feedback_cc this month + valid cc_key_feedback
+                    var hasCCFb = row.last_feedback_cc && row.last_feedback_cc.slice(0,7) === curM
+                                  && validCC.indexOf(row.cc_key_feedback) >= 0;
+                    var hasFb = updatedThisMonth || hasCCFb;
                     if (calledFilter === 'called'     && !hasFb) return false;
                     if (calledFilter === 'not_called' &&  hasFb) return false;
                 }
@@ -2647,8 +2652,13 @@
                     <td style="text-align:center;">${(function(){
                         var curM = new Date().toISOString().slice(0,7);
                         var validCC = ['Onin','Nattadit','Hatairat','Pattaraporn'];
-                        var hasFb = row.last_feedback_cc && row.last_feedback_cc.slice(0,7) === curM
-                                    && validCC.indexOf(row.cc_key_feedback) >= 0;
+                        // Priority 1: updated feedback in this HTML this month
+                        var fbEntry = (typeof fbStore !== 'undefined') && fbStore[row.link];
+                        var updatedThisMonth = fbEntry && fbEntry._at && fbEntry._at.slice(0,7) === curM;
+                        // Priority 2: last_feedback_cc this month + valid cc_key_feedback
+                        var hasCCFb = row.last_feedback_cc && row.last_feedback_cc.slice(0,7) === curM
+                                      && validCC.indexOf(row.cc_key_feedback) >= 0;
+                        var hasFb = updatedThisMonth || hasCCFb;
                         return hasFb
                             ? '<span style="display:inline-block;background:#dcfce7;color:#166534;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:700;">✅ โทรแล้ว</span>'
                             : '';
