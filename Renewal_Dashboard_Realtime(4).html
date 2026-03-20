@@ -4853,25 +4853,34 @@ function renderAlignMatrix(mainCCs) {
 
 // --- Section 2: AE Performance Overview ---
 function renderAlignAEPerf(mainCCs) {
+  var _rateM = new Date().toISOString().slice(0, 7); // current month for rate denominator
   var aeStats = {};
   portfolioData.forEach(function(r) {
     if (mainCCs.indexOf(r.cc) === -1) return;
     var ae = r.ae;
-    if (!aeStats[ae]) aeStats[ae] = { total: 0, renewed: 0, totalVal: 0, renewedVal: 0, grades: {} };
+    if (!aeStats[ae]) aeStats[ae] = { total: 0, renewed: 0, totalVal: 0, renewedVal: 0, eligible: 0, renewedElig: 0, grades: {} };
     aeStats[ae].total++;
     aeStats[ae].totalVal += (r.price || 0);
     if (r.renewal_status === 'RENEWED') {
       aeStats[ae].renewed++;
       aeStats[ae].renewedVal += (r.renewal_value || r.price || 0);
     }
+    // Renewal rate: only contracts that have expired or expire this month
+    if (r.expire_month && r.expire_month <= _rateM) {
+      aeStats[ae].eligible++;
+      if (r.renewal_status === 'RENEWED') aeStats[ae].renewedElig++;
+    }
     var g = r.grade || '?';
     if (!aeStats[ae].grades[g]) aeStats[ae].grades[g] = 0;
     aeStats[ae].grades[g]++;
   });
 
-  // Add bridge (received) data
+  // Add bridge (received) data — Q1 of current year only
+  var _curYear = new Date().getFullYear().toString();
+  var _q1Months = [_curYear + '-01', _curYear + '-02', _curYear + '-03'];
   var aeReceived = {};
   bridgeData.forEach(function(b) {
+    if (_q1Months.indexOf(b.received_month) === -1) return;
     if (!aeReceived[b.ae]) aeReceived[b.ae] = { count: 0, value: 0 };
     aeReceived[b.ae].count++;
     aeReceived[b.ae].value += (b.price || 0);
@@ -4886,14 +4895,14 @@ function renderAlignAEPerf(mainCCs) {
   html += '<th style="text-align:center;">Renewed</th>';
   html += '<th style="text-align:right;">Renewed Value</th>';
   html += '<th style="text-align:center;">Renewal Rate</th>';
-  html += '<th style="text-align:center;">Deals Received (Q1)</th>';
+  html += '<th style="text-align:center;">Deals Received (Q1 ' + new Date().getFullYear() + ')</th>';
   html += '<th style="text-align:right;">Received Value</th>';
   html += '<th style="text-align:center;">Grade A/B</th>';
   html += '</tr></thead><tbody>';
 
   aes.forEach(function(ae) {
     var s = aeStats[ae];
-    var rate = s.total > 0 ? (s.renewed / s.total * 100) : 0;
+    var rate = s.eligible > 0 ? (s.renewedElig / s.eligible * 100) : 0;
     var rateColor = rate >= 20 ? '#059669' : rate >= 10 ? '#d97706' : '#dc2626';
     var recv = aeReceived[ae] || { count: 0, value: 0 };
     var abCount = (s.grades['A'] || 0) + (s.grades['B'] || 0);
@@ -4920,10 +4929,15 @@ function renderAlignCCWorkloadChart(mainCCs) {
   var ccStats = {};
   mainCCs.forEach(function(cc) { ccStats[cc] = { count: 0, value: 0, critical: 0, high: 0 }; });
 
+  // Count & value from portfolioData (full portfolio per CC)
+  portfolioData.forEach(function(r) {
+    if (!ccStats[r.cc]) return;
+    ccStats[r.cc].count++;
+    ccStats[r.cc].value += (r.price || 0);
+  });
+  // Critical/High risk flags still from healthData
   healthData.forEach(function(h) {
     if (!ccStats[h.cc]) return;
-    ccStats[h.cc].count++;
-    ccStats[h.cc].value += (h.price || 0);
     if (h.risk === 'Critical') ccStats[h.cc].critical++;
     if (h.risk === 'High') ccStats[h.cc].high++;
   });
@@ -4955,8 +4969,11 @@ function renderAlignCCWorkloadChart(mainCCs) {
 
 // --- Section 3b: AE Sales Chart ---
 function renderAlignAESalesChart() {
+  var curYear = new Date().getFullYear().toString();
+  var q1Months = [curYear + '-01', curYear + '-02', curYear + '-03'];
   var aeTotals = {};
   bridgeData.forEach(function(b) {
+    if (q1Months.indexOf(b.received_month) === -1) return; // Q1 current year only
     if (!aeTotals[b.ae]) aeTotals[b.ae] = 0;
     aeTotals[b.ae] += (b.price || 0);
   });
@@ -4972,7 +4989,7 @@ function renderAlignAESalesChart() {
     data: {
       labels: aes,
       datasets: [{
-        label: 'ยอด Received (Q1 2026)',
+        label: 'ยอด Received (Q1 ' + curYear + ')',
         data: values,
         backgroundColor: colors,
         borderRadius: 4
@@ -5003,11 +5020,12 @@ function renderAlignAESalesChart() {
 // --- Section 4: CC-AE Performance Gap ---
 function renderAlignPerformanceGap(mainCCs) {
   // Official CC-AE mapping (10 Mar 2026)
+  // CC-AE mapping — synced with Renewal_Universe_15MAR2026_2.csv
   var ccAeMap = {
-    'Hatairat': ['Rattasak', 'Chatsuda', 'Kanok', 'Paemika', 'Pitsinee'],
-    'Onin': ['Chatchanok', 'Kawinthip', 'Sanyapong', 'Prapasiri', 'Simirun'],
-    'Nattadit': ['Aornpailin', 'Dollaporn', 'Panadda', 'Saruta', 'Sasitorn'],
-    'Pattaraporn': ['Kanlayanee', 'Pak', 'Pancheewa.c', 'Prakaifa', 'Prapassarawe', 'Pattarapon']
+    'Hatairat':    ['Rattasak', 'Chatsuda', 'Kanok', 'Paemika', 'Pitsinee'],
+    'Onin':        ['Chatchanok', 'Kawinthip', 'Sanyapong', 'Prapasiri'],
+    'Nattadit':    ['Aornpailin', 'Dollaporn', 'Panadda', 'Saruta', 'Sasithorn'],
+    'Pattaraporn': ['Kanlayanee', 'Pak', 'Pancheewa.c', 'Prakaifa', 'Prapassarawe']
   };
 
   var ccColors = { 'Hatairat': '#bfdbfe', 'Onin': '#e9d5ff', 'Nattadit': '#fef3c7', 'Pattaraporn': '#bbf7d0' };
@@ -5115,8 +5133,14 @@ function renderAlignPerformanceGap(mainCCs) {
 // --- Section 5a: Revenue at Risk KPIs ---
 function renderAlignRiskKPIs(mainCCs) {
   var totalPortfolio = 0, atRiskVal = 0, renewedVal = 0;
+  // Dynamic half-year window (H1 = Jan–Jun, H2 = Jul–Dec)
+  var _now5 = new Date();
+  var _yr5 = _now5.getFullYear();
+  var _mo5 = _now5.getMonth() + 1;
+  var _halfStart = _yr5 + (_mo5 <= 6 ? '-01' : '-07');
+  var _halfEnd   = _yr5 + (_mo5 <= 6 ? '-06' : '-12');
   var expiringQ1Q2 = portfolioData.filter(function(r) {
-    return mainCCs.indexOf(r.cc) !== -1 && r.expire_month && r.expire_month >= '2026-01' && r.expire_month <= '2026-06';
+    return mainCCs.indexOf(r.cc) !== -1 && r.expire_month && r.expire_month >= _halfStart && r.expire_month <= _halfEnd;
   });
 
   expiringQ1Q2.forEach(function(r) {
@@ -5128,7 +5152,7 @@ function renderAlignRiskKPIs(mainCCs) {
   var lostPct = totalPortfolio > 0 ? ((atRiskVal / totalPortfolio) * 100) : 0;
 
   var kpis = [
-    { label: 'Portfolio หมดอายุ (H1 2026)', value: formatCurrency(totalPortfolio), color: '#3b82f6', sub: expiringQ1Q2.length + ' สัญญา' },
+    { label: 'Portfolio หมดอายุ (' + (_mo5 <= 6 ? 'H1' : 'H2') + ' ' + _yr5 + ')', value: formatCurrency(totalPortfolio), color: '#3b82f6', sub: expiringQ1Q2.length + ' สัญญา' },
     { label: 'Renewed แล้ว', value: formatCurrency(renewedVal), color: '#059669', sub: expiringQ1Q2.filter(function(r) { return r.renewal_status === 'RENEWED'; }).length + ' สัญญา' },
     { label: 'มูลค่า At Risk', value: formatCurrency(atRiskVal), color: '#dc2626', sub: expiringQ1Q2.filter(function(r) { return r.renewal_status !== 'RENEWED'; }).length + ' สัญญา' },
     { label: '% ยังไม่ต่อสัญญา', value: lostPct.toFixed(1) + '%', color: lostPct > 50 ? '#dc2626' : '#d97706', sub: 'ของ H1 2026' }
@@ -5220,7 +5244,7 @@ function renderAlignRiskCharts(mainCCs) {
 
 // --- Section 6: Attention Gaps ---
 function buildAlignAttentionData(mainCCs) {
-  var today = new Date('2026-03-15');
+  var today = new Date();
   alignAttentionData = [];
 
   healthData.forEach(function(h) {
@@ -5255,6 +5279,7 @@ function buildAlignAttentionData(mainCCs) {
         risk: h.risk,
         health_score: h.health_score || 0,
         usage_pct: h.usage_pct || 0,
+        buy_job: h.buy_job || 0,
         happy_flag: h.happy_flag || 'ยังไม่รู้',
         issues: issues,
         issueTypes: issues.map(function(i) {
@@ -5341,7 +5366,7 @@ function renderAlignAttentionTable() {
     html += '<td>' + d.cc + '</td>';
     html += '<td>' + d.ae + '</td>';
     html += '<td style="text-align:right;">' + formatCurrency(d.price) + '</td>';
-    html += '<td style="text-align:center;">' + (d.job_quota === 99999 ? 'Unlimited' : d.usage_pct.toFixed(0) + '%') + '</td>';
+    html += '<td style="text-align:center;">' + (d.buy_job >= 999 ? 'Unlimited' : d.usage_pct.toFixed(0) + '%') + '</td>';
     html += '<td style="text-align:center;">' + d.happy_flag + '</td>';
     html += '<td style="font-size:12px;">';
     d.issues.forEach(function(issue) {
