@@ -782,24 +782,42 @@
 
 <script>
 (function(){
-  var HASH = '8f4b3e5c2a1d9f7e6b0c4a8d5e2f1b3c9a7d4e6f0b2c5a8d1e4f7b0c3a6d9e2f5';
-  // Simple hash: sha256-lite via djb2 for obfuscation (not cryptographic)
+  // Simple hash: djb2 for obfuscation (not cryptographic)
   function h(s){var r=5381;for(var i=0;i<s.length;i++)r=((r<<5)+r)^s.charCodeAt(i);return(r>>>0).toString(16).padStart(8,'0');}
   var gate = document.getElementById('pw-gate');
-  var KEY  = 'rdash_auth_v2'; sessionStorage.removeItem('rdash_auth');
-  if (sessionStorage.getItem(KEY) === h('cctopgun')) {
-    gate.style.display = 'none';
-  } else {
-    gate.style.display = 'flex';
-    setTimeout(function(){ document.getElementById('pw-input').focus(); }, 100);
+  var KEY      = 'rdash_auth_v2';
+  var TIME_KEY = 'rdash_auth_time';
+  var VALID_AFTER = 1773977729608; // force re-login for sessions created before this timestamp
+  // Clean up old keys
+  sessionStorage.removeItem('rdash_auth');
+
+  function isAuthed() {
+    var stored = sessionStorage.getItem(KEY);
+    var storedTime = parseInt(sessionStorage.getItem(TIME_KEY) || '0', 10);
+    return stored === h('cctopgun') && storedTime >= VALID_AFTER;
   }
+  function showGate() {
+    gate.style.opacity = '1';
+    gate.style.display = 'flex';
+    setTimeout(function(){ var i=document.getElementById('pw-input'); if(i)i.focus(); }, 100);
+  }
+  function hideGate() {
+    gate.style.transition = 'opacity .3s';
+    gate.style.opacity = '0';
+    setTimeout(function(){ gate.style.display = 'none'; }, 300);
+  }
+
+  if (isAuthed()) { hideGate(); } else { showGate(); }
+
+  // Periodic check every 10s — kicks out open tabs when password changes
+  setInterval(function(){ if (!isAuthed()) { sessionStorage.removeItem(KEY); sessionStorage.removeItem(TIME_KEY); showGate(); } }, 10000);
+
   window.pwCheck = function() {
     var val = document.getElementById('pw-input').value;
     if (h(val) === h('cctopgun')) {
       sessionStorage.setItem(KEY, h('cctopgun'));
-      gate.style.transition = 'opacity .3s';
-      gate.style.opacity = '0';
-      setTimeout(function(){ gate.style.display = 'none'; }, 300);
+      sessionStorage.setItem(TIME_KEY, Date.now().toString());
+      hideGate();
     } else {
       var err = document.getElementById('pw-error');
       err.textContent = 'Password ไม่ถูกต้อง ลองใหม่อีกครั้ง';
