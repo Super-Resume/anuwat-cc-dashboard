@@ -2521,8 +2521,15 @@
                     var curM = new Date().toISOString().slice(0,7);
                     var validCC = ['Onin','Nattadit','Hatairat','Pattaraporn'];
                     // Priority 1: updated feedback in this HTML this month
-                    var fbEntry = (typeof fbStore !== 'undefined') && fbStore[row.link];
-                    var updatedThisMonth = fbEntry && fbEntry._at && fbEntry._at.slice(0,7) === curM;
+                    // _at stored as Thai locale "19/3/2569 15:15:22" (Buddhist year) — convert to YYYY-MM
+                    var fbEntry = (typeof fbGetSaved === 'function') ? fbGetSaved(row.link) : {};
+                    var fbAtRaw = (fbEntry && fbEntry._at) ? fbEntry._at : '';
+                    var fbAtISO = '';
+                    if (fbAtRaw) {
+                        var _dp = fbAtRaw.split(' ')[0].split('/');
+                        if (_dp.length === 3) fbAtISO = (parseInt(_dp[2]) - 543) + '-' + ('0' + _dp[1]).slice(-2);
+                    }
+                    var updatedThisMonth = (fbAtISO === curM);
                     // Priority 2: last_feedback_cc this month + valid cc_key_feedback
                     var hasCCFb = row.last_feedback_cc && row.last_feedback_cc.slice(0,7) === curM
                                   && validCC.indexOf(row.cc_key_feedback) >= 0;
@@ -2653,8 +2660,15 @@
                         var curM = new Date().toISOString().slice(0,7);
                         var validCC = ['Onin','Nattadit','Hatairat','Pattaraporn'];
                         // Priority 1: updated feedback in this HTML this month
-                        var fbEntry = (typeof fbStore !== 'undefined') && fbStore[row.link];
-                        var updatedThisMonth = fbEntry && fbEntry._at && fbEntry._at.slice(0,7) === curM;
+                        // _at stored as Thai locale "19/3/2569 15:15:22" (Buddhist year) — convert to YYYY-MM
+                        var fbEntry = (typeof fbGetSaved === 'function') ? fbGetSaved(row.link) : {};
+                        var fbAtRaw = (fbEntry && fbEntry._at) ? fbEntry._at : '';
+                        var fbAtISO = '';
+                        if (fbAtRaw) {
+                            var _dp = fbAtRaw.split(' ')[0].split('/');
+                            if (_dp.length === 3) fbAtISO = (parseInt(_dp[2]) - 543) + '-' + ('0' + _dp[1]).slice(-2);
+                        }
+                        var updatedThisMonth = (fbAtISO === curM);
                         // Priority 2: last_feedback_cc this month + valid cc_key_feedback
                         var hasCCFb = row.last_feedback_cc && row.last_feedback_cc.slice(0,7) === curM
                                       && validCC.indexOf(row.cc_key_feedback) >= 0;
