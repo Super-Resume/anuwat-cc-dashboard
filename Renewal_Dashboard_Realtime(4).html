@@ -1642,63 +1642,109 @@
         </button>
       </div>
       <div class="health-filter-bar">
+        <!-- Risk Level -->
         <div>
           <label>Risk Level</label>
-          <select id="health-filter-risk" onchange="applyHealthFilters()">
-            <option value="">ทั้งหมด</option>
-            <option value="Critical">Critical</option>
-            <option value="High">High</option>
-            <option value="Medium">Medium</option>
-            <option value="Low">Low</option>
-          </select>
+          <div class="ms-wrapper" id="hms-risk">
+            <div class="ms-toggle" onclick="toggleMS('hms-risk')" id="hms-risk-toggle"><span class="ms-label" id="hms-risk-label">All</span><span class="ms-arrow">▾</span></div>
+            <div class="ms-dropdown" id="hms-risk-dropdown">
+              <div class="ms-select-all" onclick="selectAllMSHealth('hms-risk')">☑ เลือก/ล้างทั้งหมด</div>
+              <hr class="ms-divider">
+              <label class="ms-item"><input type="checkbox" value="Critical" onchange="updateMSLabel('hms-risk');applyHealthFilters()"><span style="color:#dc2626;font-weight:700;">● Critical</span></label>
+              <label class="ms-item"><input type="checkbox" value="High" onchange="updateMSLabel('hms-risk');applyHealthFilters()"><span style="color:#f97316;font-weight:700;">● High</span></label>
+              <label class="ms-item"><input type="checkbox" value="Medium" onchange="updateMSLabel('hms-risk');applyHealthFilters()"><span style="color:#eab308;font-weight:700;">● Medium</span></label>
+              <label class="ms-item"><input type="checkbox" value="Low" onchange="updateMSLabel('hms-risk');applyHealthFilters()"><span style="color:#22c55e;font-weight:700;">● Low</span></label>
+            </div>
+          </div>
         </div>
+        <!-- CC -->
         <div>
           <label>CC</label>
-          <select id="health-filter-cc" onchange="applyHealthFilters()"></select>
+          <div class="ms-wrapper" id="hms-cc">
+            <div class="ms-toggle" onclick="toggleMS('hms-cc')" id="hms-cc-toggle"><span class="ms-label" id="hms-cc-label">All</span><span class="ms-arrow">▾</span></div>
+            <div class="ms-dropdown" id="hms-cc-dropdown">
+              <div class="ms-select-all" onclick="selectAllMSHealth('hms-cc')">☑ เลือก/ล้างทั้งหมด</div>
+              <hr class="ms-divider">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
         </div>
+        <!-- AE -->
+        <div>
+          <label>AE</label>
+          <div class="ms-wrapper" id="hms-ae">
+            <div class="ms-toggle" onclick="toggleMS('hms-ae')" id="hms-ae-toggle"><span class="ms-label" id="hms-ae-label">All</span><span class="ms-arrow">▾</span></div>
+            <div class="ms-dropdown" id="hms-ae-dropdown">
+              <div class="ms-select-all" onclick="selectAllMSHealth('hms-ae')">☑ เลือก/ล้างทั้งหมด</div>
+              <hr class="ms-divider">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+        <!-- Grade -->
         <div>
           <label>Grade</label>
-          <select id="health-filter-grade" onchange="applyHealthFilters()">
-            <option value="">ทั้งหมด</option>
-            <option value="A">A</option>
-            <option value="B">B</option>
-            <option value="C">C</option>
-            <option value="D">D</option>
-          </select>
+          <div class="ms-wrapper" id="hms-grade">
+            <div class="ms-toggle" onclick="toggleMS('hms-grade')" id="hms-grade-toggle"><span class="ms-label" id="hms-grade-label">All</span><span class="ms-arrow">▾</span></div>
+            <div class="ms-dropdown" id="hms-grade-dropdown">
+              <div class="ms-select-all" onclick="selectAllMSHealth('hms-grade')">☑ เลือก/ล้างทั้งหมด</div>
+              <hr class="ms-divider">
+              <label class="ms-item"><input type="checkbox" value="A" onchange="updateMSLabel('hms-grade');applyHealthFilters()">A</label>
+              <label class="ms-item"><input type="checkbox" value="B" onchange="updateMSLabel('hms-grade');applyHealthFilters()">B</label>
+              <label class="ms-item"><input type="checkbox" value="C" onchange="updateMSLabel('hms-grade');applyHealthFilters()">C</label>
+              <label class="ms-item"><input type="checkbox" value="D" onchange="updateMSLabel('hms-grade');applyHealthFilters()">D</label>
+            </div>
+          </div>
         </div>
+        <!-- Job Usage -->
         <div>
           <label>Job Usage</label>
-          <select id="health-filter-usage" onchange="applyHealthFilters()">
-            <option value="">ทั้งหมด</option>
-            <option value="zero">ไม่ใช้เลย (0%)</option>
-            <option value="low">ใช้น้อย (&lt;30%)</option>
-            <option value="mid">ปานกลาง (30-70%)</option>
-            <option value="high">ใช้เยอะ (70%+)</option>
-          </select>
+          <div class="ms-wrapper" id="hms-usage">
+            <div class="ms-toggle" onclick="toggleMS('hms-usage')" id="hms-usage-toggle"><span class="ms-label" id="hms-usage-label">All</span><span class="ms-arrow">▾</span></div>
+            <div class="ms-dropdown" id="hms-usage-dropdown">
+              <div class="ms-select-all" onclick="selectAllMSHealth('hms-usage')">☑ เลือก/ล้างทั้งหมด</div>
+              <hr class="ms-divider">
+              <label class="ms-item"><input type="checkbox" value="zero" onchange="updateMSLabel('hms-usage');applyHealthFilters()">ไม่ใช้เลย (0%)</label>
+              <label class="ms-item"><input type="checkbox" value="low" onchange="updateMSLabel('hms-usage');applyHealthFilters()">ใช้น้อย (&lt;30%)</label>
+              <label class="ms-item"><input type="checkbox" value="mid" onchange="updateMSLabel('hms-usage');applyHealthFilters()">ปานกลาง (30-70%)</label>
+              <label class="ms-item"><input type="checkbox" value="high" onchange="updateMSLabel('hms-usage');applyHealthFilters()">ใช้เยอะ (70%+)</label>
+            </div>
+          </div>
         </div>
+        <!-- Branding -->
         <div>
           <label>Branding</label>
-          <select id="health-filter-branding" onchange="applyHealthFilters()">
-            <option value="">ทั้งหมด</option>
-            <option value="Premium">Premium (Gold/Platinum)</option>
-            <option value="Active">Active (Silver/Basic)</option>
-            <option value="Free Only">Free Only</option>
-            <option value="None">ไม่มี Branding</option>
-          </select>
+          <div class="ms-wrapper" id="hms-branding">
+            <div class="ms-toggle" onclick="toggleMS('hms-branding')" id="hms-branding-toggle"><span class="ms-label" id="hms-branding-label">All</span><span class="ms-arrow">▾</span></div>
+            <div class="ms-dropdown" id="hms-branding-dropdown">
+              <div class="ms-select-all" onclick="selectAllMSHealth('hms-branding')">☑ เลือก/ล้างทั้งหมด</div>
+              <hr class="ms-divider">
+              <label class="ms-item"><input type="checkbox" value="Premium" onchange="updateMSLabel('hms-branding');applyHealthFilters()">Premium (Gold/Platinum)</label>
+              <label class="ms-item"><input type="checkbox" value="Active" onchange="updateMSLabel('hms-branding');applyHealthFilters()">Active (Silver/Basic)</label>
+              <label class="ms-item"><input type="checkbox" value="Free Only" onchange="updateMSLabel('hms-branding');applyHealthFilters()">Free Only</label>
+              <label class="ms-item"><input type="checkbox" value="None" onchange="updateMSLabel('hms-branding');applyHealthFilters()">ไม่มี Branding</label>
+            </div>
+          </div>
         </div>
+        <!-- Happy Flag -->
         <div>
           <label>Happy Flag</label>
-          <select id="health-filter-happy" onchange="applyHealthFilters()">
-            <option value="">ทั้งหมด</option>
-            <option value="Happy ต่อแน่">😊 Happy ต่อแน่</option>
-            <option value="50/50">😐 50/50</option>
-            <option value="ไม่ Happy">😟 ไม่ Happy</option>
-            <option value="ยังไม่รู้">❓ ยังไม่รู้</option>
-          </select>
+          <div class="ms-wrapper" id="hms-happy">
+            <div class="ms-toggle" onclick="toggleMS('hms-happy')" id="hms-happy-toggle"><span class="ms-label" id="hms-happy-label">All</span><span class="ms-arrow">▾</span></div>
+            <div class="ms-dropdown" id="hms-happy-dropdown">
+              <div class="ms-select-all" onclick="selectAllMSHealth('hms-happy')">☑ เลือก/ล้างทั้งหมด</div>
+              <hr class="ms-divider">
+              <label class="ms-item"><input type="checkbox" value="Happy ต่อแน่" onchange="updateMSLabel('hms-happy');applyHealthFilters()">😊 Happy ต่อแน่</label>
+              <label class="ms-item"><input type="checkbox" value="50/50" onchange="updateMSLabel('hms-happy');applyHealthFilters()">😐 50/50</label>
+              <label class="ms-item"><input type="checkbox" value="ไม่ Happy" onchange="updateMSLabel('hms-happy');applyHealthFilters()">😟 ไม่ Happy</label>
+              <label class="ms-item"><input type="checkbox" value="ยังไม่รู้" onchange="updateMSLabel('hms-happy');applyHealthFilters()">❓ ยังไม่รู้</label>
+            </div>
+          </div>
         </div>
+        <!-- Search -->
         <div>
           <label>ค้นหาบริษัท</label>
-          <input type="text" id="health-search" placeholder="ชื่อบริษัท..." onkeyup="applyHealthFilters()">
+          <input type="text" id="health-search" placeholder="ชื่อบริษัท..." onkeyup="applyHealthFilters()" style="width:100%;padding:8px;border:1px solid #d1d5db;border-radius:6px;font-size:13px;font-family:'Sarabun',sans-serif;">
         </div>
       </div>
 
@@ -1708,23 +1754,24 @@
           <thead>
             <tr>
               <th style="width:40px;">#</th>
-              <th>Risk</th>
-              <th>Score</th>
-              <th>บริษัท</th>
-              <th>CC</th>
-              <th>Grade</th>
-              <th style="text-align:right;">มูลค่า</th>
-              <th style="text-align:center;">Job Quota</th>
-              <th style="text-align:center;">Used</th>
-              <th style="text-align:center;">Usage%</th>
-              <th style="text-align:center;">Post 1M</th>
-              <th style="text-align:center;">Post 3M</th>
-              <th style="text-align:center;">Search%</th>
+              <th class="h-sortable" data-hcol="risk" onclick="setHealthSort('risk')" style="cursor:pointer;user-select:none;">Risk <span id="hsort-risk">↕</span></th>
+              <th class="h-sortable" data-hcol="health_score" onclick="setHealthSort('health_score')" style="cursor:pointer;user-select:none;">Score <span id="hsort-health_score">↕</span></th>
+              <th class="h-sortable" data-hcol="company" onclick="setHealthSort('company')" style="cursor:pointer;user-select:none;">บริษัท <span id="hsort-company">↕</span></th>
+              <th class="h-sortable" data-hcol="cc" onclick="setHealthSort('cc')" style="cursor:pointer;user-select:none;">CC <span id="hsort-cc">↕</span></th>
+              <th class="h-sortable" data-hcol="ae" onclick="setHealthSort('ae')" style="cursor:pointer;user-select:none;">AE <span id="hsort-ae">↕</span></th>
+              <th class="h-sortable" data-hcol="grade" onclick="setHealthSort('grade')" style="cursor:pointer;user-select:none;">Grade <span id="hsort-grade">↕</span></th>
+              <th class="h-sortable" data-hcol="price" onclick="setHealthSort('price')" style="cursor:pointer;user-select:none;text-align:right;">มูลค่า <span id="hsort-price">↕</span></th>
+              <th class="h-sortable" data-hcol="job_quota" onclick="setHealthSort('job_quota')" style="cursor:pointer;user-select:none;text-align:center;">Job Quota <span id="hsort-job_quota">↕</span></th>
+              <th class="h-sortable" data-hcol="job_usage" onclick="setHealthSort('job_usage')" style="cursor:pointer;user-select:none;text-align:center;">Used <span id="hsort-job_usage">↕</span></th>
+              <th class="h-sortable" data-hcol="usage_pct" onclick="setHealthSort('usage_pct')" style="cursor:pointer;user-select:none;text-align:center;">Usage% <span id="hsort-usage_pct">↕</span></th>
+              <th class="h-sortable" data-hcol="db1m" onclick="setHealthSort('db1m')" style="cursor:pointer;user-select:none;text-align:center;">Post 1M <span id="hsort-db1m">↕</span></th>
+              <th class="h-sortable" data-hcol="db3m" onclick="setHealthSort('db3m')" style="cursor:pointer;user-select:none;text-align:center;">Post 3M <span id="hsort-db3m">↕</span></th>
+              <th class="h-sortable" data-hcol="search_pct" onclick="setHealthSort('search_pct')" style="cursor:pointer;user-select:none;text-align:center;">Search% <span id="hsort-search_pct">↕</span></th>
               <th style="text-align:center;">Happy</th>
               <th style="text-align:center;">Branding</th>
               <th style="text-align:center;">HRSay Potential</th>
-              <th style="text-align:center;">Yousay</th>
-              <th>Pkg End</th>
+              <th class="h-sortable" data-hcol="yousay_score" onclick="setHealthSort('yousay_score')" style="cursor:pointer;user-select:none;text-align:center;">Yousay <span id="hsort-yousay_score">↕</span></th>
+              <th class="h-sortable" data-hcol="pkg_end" onclick="setHealthSort('pkg_end')" style="cursor:pointer;user-select:none;">Pkg End <span id="hsort-pkg_end">↕</span></th>
               <th style="text-align:center;">Action</th>
             </tr>
           </thead>
@@ -4323,15 +4370,54 @@ function initializeHealth() {
   renderHealthPagination();
 }
 
+// Health tab multi-select helper (calls applyHealthFilters instead of applyFilters)
+function selectAllMSHealth(id) {
+  const checkboxes = document.querySelectorAll('#' + id + ' input[type=checkbox]');
+  const anyChecked = Array.from(checkboxes).some(cb => cb.checked);
+  checkboxes.forEach(cb => cb.checked = !anyChecked);
+  updateMSLabel(id);
+  applyHealthFilters();
+}
+function getHMS(id) {
+  return Array.from(document.querySelectorAll('#' + id + ' input[type=checkbox]:checked')).map(cb => cb.value);
+}
+
+// Sort state for health table
+var healthSortCol = 'risk';
+var healthSortDir = 1;
+
+function setHealthSort(col) {
+  if (healthSortCol === col) {
+    healthSortDir = -healthSortDir;
+  } else {
+    healthSortCol = col;
+    healthSortDir = 1;
+  }
+  // Update header indicators
+  document.querySelectorAll('[id^="hsort-"]').forEach(el => el.textContent = '↕');
+  var el = document.getElementById('hsort-' + col);
+  if (el) el.textContent = healthSortDir === 1 ? '↑' : '↓';
+  applyHealthFilters();
+}
+
 function populateHealthFilters() {
-  const ccSelect = document.getElementById('health-filter-cc');
-  ccSelect.innerHTML = '<option value="">ทั้งหมด</option>';
+  // CC dropdown
+  const ccDrop = document.getElementById('hms-cc-dropdown');
   const ccSet = new Set(healthData.map(d => d.cc).filter(Boolean));
   Array.from(ccSet).sort().forEach(cc => {
-    const opt = document.createElement('option');
-    opt.value = cc;
-    opt.textContent = cc;
-    ccSelect.appendChild(opt);
+    const lbl = document.createElement('label');
+    lbl.className = 'ms-item';
+    lbl.innerHTML = '<input type="checkbox" value="' + cc + '" onchange="updateMSLabel(\'hms-cc\');applyHealthFilters()">' + cc;
+    ccDrop.appendChild(lbl);
+  });
+  // AE dropdown
+  const aeDrop = document.getElementById('hms-ae-dropdown');
+  const aeSet = new Set(healthData.map(d => d.ae).filter(Boolean));
+  Array.from(aeSet).sort().forEach(ae => {
+    const lbl = document.createElement('label');
+    lbl.className = 'ms-item';
+    lbl.innerHTML = '<input type="checkbox" value="' + ae + '" onchange="updateMSLabel(\'hms-ae\');applyHealthFilters()">' + ae;
+    aeDrop.appendChild(lbl);
   });
 }
 
@@ -4501,36 +4587,63 @@ function renderHealthCCRiskChart() {
 }
 
 function applyHealthFilters() {
-  const riskFilter = document.getElementById('health-filter-risk').value;
-  const ccFilter = document.getElementById('health-filter-cc').value;
-  const gradeFilter = document.getElementById('health-filter-grade').value;
-  const usageFilter = document.getElementById('health-filter-usage').value;
-  const brandingFilter = document.getElementById('health-filter-branding').value;
-  const happyFilter = document.getElementById('health-filter-happy').value;
-  const searchFilter = document.getElementById('health-search').value.toLowerCase();
+  const riskVals     = getHMS('hms-risk');
+  const ccVals       = getHMS('hms-cc');
+  const aeVals       = getHMS('hms-ae');
+  const gradeVals    = getHMS('hms-grade');
+  const usageVals    = getHMS('hms-usage');
+  const brandingVals = getHMS('hms-branding');
+  const happyVals    = getHMS('hms-happy');
+  const searchFilter = (document.getElementById('health-search') || {}).value ? document.getElementById('health-search').value.toLowerCase() : '';
 
   const _riskOrder = { 'Critical': 0, 'High': 1, 'Medium': 2, 'Low': 3 };
+
   healthFilteredData = healthData.filter(d => {
-    if (riskFilter && d.risk !== riskFilter) return false;
-    if (ccFilter && d.cc !== ccFilter) return false;
-    if (gradeFilter && d.grade !== gradeFilter) return false;
-    if (brandingFilter && d.branding_status !== brandingFilter) return false;
-    if (happyFilter && (d.happy_flag || 'ยังไม่รู้') !== happyFilter) return false;
+    if (riskVals.length && !riskVals.includes(d.risk)) return false;
+    if (ccVals.length  && !ccVals.includes(d.cc))     return false;
+    if (aeVals.length  && !aeVals.includes(d.ae))     return false;
+    if (gradeVals.length && !gradeVals.includes(d.grade)) return false;
+    if (brandingVals.length && !brandingVals.includes(d.branding_status)) return false;
+    if (happyVals.length && !happyVals.includes(d.happy_flag || 'ยังไม่รู้')) return false;
     if (searchFilter && !d.company.toLowerCase().includes(searchFilter)) return false;
-    if (usageFilter) {
-      if (d.job_quota === 99999) return false; // unlimited accounts excluded from usage filter
-      if (usageFilter === 'zero' && d.usage_pct !== 0) return false;
-      if (usageFilter === 'low' && (d.usage_pct === 0 || d.usage_pct >= 30)) return false;
-      if (usageFilter === 'mid' && (d.usage_pct < 30 || d.usage_pct >= 70)) return false;
-      if (usageFilter === 'high' && d.usage_pct < 70) return false;
+    if (usageVals.length) {
+      const isUnlimited = d.job_quota === 99999 || d.job_quota === 0;
+      const matchUsage = usageVals.some(u => {
+        if (isUnlimited) return false;
+        if (u === 'zero') return d.usage_pct === 0;
+        if (u === 'low')  return d.usage_pct > 0 && d.usage_pct < 30;
+        if (u === 'mid')  return d.usage_pct >= 30 && d.usage_pct < 70;
+        if (u === 'high') return d.usage_pct >= 70;
+        return false;
+      });
+      if (!matchUsage) return false;
     }
     return true;
   });
 
+  // Sort
   healthFilteredData.sort((a, b) => {
-    const rd = (_riskOrder[a.risk] ?? 4) - (_riskOrder[b.risk] ?? 4);
-    return rd !== 0 ? rd : a.health_score - b.health_score;
+    var va, vb;
+    const col = healthSortCol;
+    if (col === 'risk') {
+      va = _riskOrder[a.risk] ?? 4;
+      vb = _riskOrder[b.risk] ?? 4;
+    } else if (['health_score','price','job_quota','job_usage','usage_pct','db1m','db3m','search_pct','yousay_score'].includes(col)) {
+      va = a[col] || 0; vb = b[col] || 0;
+    } else {
+      va = (a[col] || '').toString().toLowerCase();
+      vb = (b[col] || '').toString().toLowerCase();
+    }
+    if (va < vb) return -healthSortDir;
+    if (va > vb) return  healthSortDir;
+    // secondary sort: risk asc, then score asc
+    if (col !== 'risk') {
+      const rd = (_riskOrder[a.risk] ?? 4) - (_riskOrder[b.risk] ?? 4);
+      if (rd !== 0) return rd;
+    }
+    return a.health_score - b.health_score;
   });
+
   healthCurrentPage = 1;
   renderHealthTable();
   renderHealthPagination();
@@ -4565,6 +4678,7 @@ function renderHealthTable() {
       </td>
       <td><a href="${d.link}" target="_blank" style="color:#0ea5e9; text-decoration:none; font-weight:500;">${d.company.length > 35 ? d.company.substring(0, 35) + '...' : d.company}</a></td>
       <td>${d.cc}</td>
+      <td style="font-size:12px;">${d.ae || '-'}</td>
       <td style="text-align:center; font-weight:600;">${d.grade}</td>
       <td style="text-align:right;">${formatCurrency(d.price)}</td>
       <td style="text-align:center;">${isUnlimited ? '∞' : d.job_quota}</td>
