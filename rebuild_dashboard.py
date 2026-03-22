@@ -321,6 +321,20 @@ def build_bridge(renewal_csv):
 def build_health(all_current_csv, renewal_csv):
     print("\n📦 Building health_data.json ...")
 
+    # Build apply_direct lookup from application_record.csv
+    apply_direct_lookup = {}
+    app_csv = find_file('application_record.csv')
+    if app_csv:
+        with open(app_csv, 'r', encoding='utf-8-sig') as f:
+            for row in csv.DictReader(f):
+                id_emp = row.get('id_emp', '').strip()
+                avg_val = float(row.get('avg_applications_per_position', 0) or 0)
+                if id_emp:
+                    apply_direct_lookup[id_emp] = round(avg_val, 1)
+        print(f"  ✅ apply_direct loaded: {len(apply_direct_lookup)} companies")
+    else:
+        print("  ⚠️  application_record.csv not found — avg_apply_direct will be 0")
+
     # Build portfolio lookup
     portfolio_ids = set()
     with open(renewal_csv, 'r', encoding='utf-8-sig') as f:
@@ -399,6 +413,7 @@ def build_health(all_current_csv, renewal_csv):
                 "health_score": score,
                 "risk": risk,
                 "in_portfolio": emp_id in portfolio_ids,
+                "avg_apply_direct": apply_direct_lookup.get(emp_id, 0),
             })
 
     outpath = os.path.join(BASE_DIR, 'health_data.json')
