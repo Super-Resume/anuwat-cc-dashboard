@@ -1771,6 +1771,8 @@
               <th class="h-sortable" data-hcol="db1m" onclick="setHealthSort('db1m')" style="cursor:pointer;user-select:none;text-align:center;">Post 1M <span id="hsort-db1m">↕</span></th>
               <th class="h-sortable" data-hcol="db3m" onclick="setHealthSort('db3m')" style="cursor:pointer;user-select:none;text-align:center;">Post 3M <span id="hsort-db3m">↕</span></th>
               <th class="h-sortable" data-hcol="search_pct" onclick="setHealthSort('search_pct')" style="cursor:pointer;user-select:none;text-align:center;">Search% <span id="hsort-search_pct">↕</span></th>
+              <th class="h-sortable" data-hcol="jobsdb" onclick="setHealthSort('jobsdb')" style="cursor:pointer;user-select:none;text-align:center;">JobsDB <span id="hsort-jobsdb">↕</span></th>
+              <th class="h-sortable" data-hcol="jobthai" onclick="setHealthSort('jobthai')" style="cursor:pointer;user-select:none;text-align:center;">JobThai <span id="hsort-jobthai">↕</span></th>
               <th class="h-sortable" data-hcol="cc_service_times" onclick="setHealthSort('cc_service_times')" style="cursor:pointer;user-select:none;text-align:center;">จำนวน CC Service <span id="hsort-cc_service_times">↕</span></th>
               <th class="h-sortable" data-hcol="happy_flag" onclick="setHealthSort('happy_flag')" style="cursor:pointer;user-select:none;text-align:center;">Happy <span id="hsort-happy_flag">↕</span></th>
               <th style="text-align:center;">Branding</th>
@@ -5103,6 +5105,8 @@ function renderHealthTable() {
       <td style="text-align:center; ${d.job_quota > 0 && d.db1m === 0 ? 'color:#ef4444;' : ''}">${d.db1m}</td>
       <td style="text-align:center; ${d.job_quota > 0 && d.db3m === 0 ? 'color:#ef4444;' : ''}">${d.db3m}</td>
       <td style="text-align:center; color:${d.search_quota > 0 && d.search_pct === 0 ? '#ef4444' : d.search_quota === 0 ? '#9ca3af' : '#22c55e'};">${d.search_quota === 0 ? '-' : d.search_pct + '%'}</td>
+      <td style="text-align:center; font-weight:600; color:${d.jobsdb != null ? '#1d4ed8' : '#9ca3af'};">${d.jobsdb != null ? d.jobsdb : '-'}</td>
+      <td style="text-align:center; font-weight:600; color:${d.jobthai != null ? '#0891b2' : '#9ca3af'};">${d.jobthai != null ? d.jobthai : '-'}</td>
       <td style="text-align:center;"><span style="font-weight:700; font-size:13px; color:${svcColor};">${svcCount}</span></td>
       <td style="text-align:center;"><span style="display:inline-block; padding:2px 8px; border-radius:10px; font-size:11px; font-weight:700; color:${happyColor}; background:${happyBg};">${happyText}</span></td>
       <td style="text-align:center;"><span style="padding:2px 8px; border-radius:10px; font-size:10px; font-weight:700; color:${
