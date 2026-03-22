@@ -1573,7 +1573,7 @@
         .health-filter-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 20px; background: white; padding: 16px; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
         .health-filter-bar label { font-size: 11px; font-weight: 600; color: #6b7280; display: block; margin-bottom: 4px; }
         .health-filter-bar select, .health-filter-bar input { width: 100%; padding: 8px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 13px; font-family: 'Sarabun', sans-serif; }
-        .health-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+        .health-table { width: max-content; min-width: 100%; border-collapse: collapse; font-size: 12px; }
         .health-table thead tr { background: #1f2937; }
         .health-table th { padding: 10px 8px; color: white; font-weight: 600; text-align: left; white-space: nowrap; }
         .health-table td { padding: 8px; border-bottom: 1px solid #e5e7eb; }
@@ -1763,7 +1763,7 @@
               <th class="h-sortable" data-hcol="grade" onclick="setHealthSort('grade')" style="cursor:pointer;user-select:none;">Grade <span id="hsort-grade">↕</span></th>
               <th class="h-sortable" data-hcol="price" onclick="setHealthSort('price')" style="cursor:pointer;user-select:none;text-align:right;">มูลค่า <span id="hsort-price">↕</span></th>
               <th class="h-sortable" data-hcol="pkg_end" onclick="setHealthSort('pkg_end')" style="cursor:pointer;user-select:none;text-align:center;">Pkg End <span id="hsort-pkg_end">↕</span></th>
-              <th class="h-sortable" data-hcol="est_remain" onclick="setHealthSort('est_remain')" style="cursor:pointer;user-select:none;text-align:center;">Est.Remain<br>(เดือน) <span id="hsort-est_remain">↕</span></th>
+              <th class="h-sortable" data-hcol="predict_end" onclick="setHealthSort('predict_end')" style="cursor:pointer;user-select:none;text-align:center;">Predict End <span id="hsort-predict_end">↕</span></th>
               <th class="h-sortable" data-hcol="job_quota" onclick="setHealthSort('job_quota')" style="cursor:pointer;user-select:none;text-align:center;">Job Quota <span id="hsort-job_quota">↕</span></th>
               <th class="h-sortable" data-hcol="job_usage" onclick="setHealthSort('job_usage')" style="cursor:pointer;user-select:none;text-align:center;">Used <span id="hsort-job_usage">↕</span></th>
               <th class="h-sortable" data-hcol="usage_pct" onclick="setHealthSort('usage_pct')" style="cursor:pointer;user-select:none;text-align:center;">Usage% <span id="hsort-usage_pct">↕</span></th>
@@ -1771,9 +1771,8 @@
               <th class="h-sortable" data-hcol="db1m" onclick="setHealthSort('db1m')" style="cursor:pointer;user-select:none;text-align:center;">Post 1M <span id="hsort-db1m">↕</span></th>
               <th class="h-sortable" data-hcol="db3m" onclick="setHealthSort('db3m')" style="cursor:pointer;user-select:none;text-align:center;">Post 3M <span id="hsort-db3m">↕</span></th>
               <th class="h-sortable" data-hcol="search_pct" onclick="setHealthSort('search_pct')" style="cursor:pointer;user-select:none;text-align:center;">Search% <span id="hsort-search_pct">↕</span></th>
-              <th class="h-sortable" data-hcol="avg_apply_direct" onclick="setHealthSort('avg_apply_direct')" style="cursor:pointer;user-select:none;text-align:center;">Avg Apply<br>Direct <span id="hsort-avg_apply_direct">↕</span></th>
-              <th class="h-sortable" data-hcol="kangpla_step" onclick="setHealthSort('kangpla_step')" style="cursor:pointer;user-select:none;text-align:center;">Step<br>ก้างปลา <span id="hsort-kangpla_step">↕</span></th>
-              <th style="text-align:center;">Happy</th>
+              <th class="h-sortable" data-hcol="cc_service_times" onclick="setHealthSort('cc_service_times')" style="cursor:pointer;user-select:none;text-align:center;">จำนวน CC Service <span id="hsort-cc_service_times">↕</span></th>
+              <th class="h-sortable" data-hcol="happy_flag" onclick="setHealthSort('happy_flag')" style="cursor:pointer;user-select:none;text-align:center;">Happy <span id="hsort-happy_flag">↕</span></th>
               <th style="text-align:center;">Branding</th>
               <th style="text-align:center;">HRSay Potential</th>
               <th class="h-sortable" data-hcol="yousay_score" onclick="setHealthSort('yousay_score')" style="cursor:pointer;user-select:none;text-align:center;">Yousay <span id="hsort-yousay_score">↕</span></th>
@@ -5066,7 +5065,18 @@ function renderHealthTable() {
     const isUnlimited = d.job_quota === 99999;
     const usageColor = isUnlimited ? '#6b7280' : d.usage_pct === 0 ? '#ef4444' : d.usage_pct < 30 ? '#f97316' : d.usage_pct < 70 ? '#eab308' : '#22c55e';
 
-    const happyIcon = d.happy_flag === 'Happy ต่อแน่' ? '😊' : d.happy_flag === '50/50' ? '😐' : d.happy_flag === 'ไม่ Happy' ? '😟' : '❓';
+    // Happy text + color
+    const happyText  = d.happy_flag || 'ยังไม่รู้';
+    const happyColor = happyText === 'Happy ต่อแน่' ? '#059669' : happyText === '50/50' ? '#d97706' : happyText === 'ไม่ Happy' ? '#dc2626' : '#6b7280';
+    const happyBg    = happyText === 'Happy ต่อแน่' ? '#d1fae5' : happyText === '50/50' ? '#fef3c7' : happyText === 'ไม่ Happy' ? '#fee2e2' : '#f3f4f6';
+
+    // CC Service times color
+    const svcCount = d.cc_service_times || 0;
+    const svcColor = svcCount === 0 ? '#dc2626' : svcCount <= 2 ? '#f97316' : svcCount <= 5 ? '#d97706' : '#059669';
+
+    // Predict end: YYYYMM → YYYY/MM display
+    const predEnd = d.predict_end ? String(d.predict_end) : '';
+    const predDisplay = predEnd.length === 6 ? predEnd.slice(0,4) + '/' + predEnd.slice(4) : (predEnd || '-');
 
     const stepC  = d.kangpla_step > 0 ? ['','#6b7280','#3b82f6','#8b5cf6','#f59e0b','#ef4444','#22c55e'][d.kangpla_step] : '#d1d5db';
     const stepBg = d.kangpla_step > 0 ? ['','#f3f4f6','#dbeafe','#ede9fe','#fef3c7','#fee2e2','#dcfce7'][d.kangpla_step] : '#f9fafb';
@@ -5084,8 +5094,8 @@ function renderHealthTable() {
       <td style="font-size:12px;">${d.ae || '-'}</td>
       <td style="text-align:center; font-weight:600;">${d.grade}</td>
       <td style="text-align:right;">${formatCurrency(d.price)}</td>
-      <td style="font-size:11px; color:#6b7280; text-align:center;">${d.pkg_end ? d.pkg_end.substring(0,10) : '-'}</td>
-      <td style="text-align:center; font-weight:600; color:${d.est_remain > 0 ? (d.est_remain <= 1 ? '#ef4444' : d.est_remain <= 2 ? '#f97316' : '#22c55e') : '#9ca3af'};">${d.est_remain > 0 ? d.est_remain.toFixed(1) : '-'}</td>
+      <td style="text-align:center; font-size:11px; color:#6b7280; white-space:nowrap;">${d.pkg_end ? d.pkg_end.substring(0,10) : '-'}</td>
+      <td style="text-align:center; font-size:11px; color:#6b7280; white-space:nowrap;">${predDisplay}</td>
       <td style="text-align:center;">${isUnlimited ? '∞' : d.job_quota}</td>
       <td style="text-align:center;">${d.job_usage}</td>
       <td style="text-align:center; font-weight:700; color:${usageColor};">${isUnlimited ? '<span style="font-size:11px; color:#6b7280;">Unlimited</span>' : d.usage_pct + '%'}</td>
@@ -5093,9 +5103,8 @@ function renderHealthTable() {
       <td style="text-align:center; ${d.job_quota > 0 && d.db1m === 0 ? 'color:#ef4444;' : ''}">${d.db1m}</td>
       <td style="text-align:center; ${d.job_quota > 0 && d.db3m === 0 ? 'color:#ef4444;' : ''}">${d.db3m}</td>
       <td style="text-align:center; color:${d.search_quota > 0 && d.search_pct === 0 ? '#ef4444' : d.search_quota === 0 ? '#9ca3af' : '#22c55e'};">${d.search_quota === 0 ? '-' : d.search_pct + '%'}</td>
-      <td style="text-align:center; font-weight:600; color:${d.avg_apply_direct > 0 ? '#7c3aed' : '#9ca3af'};">${d.avg_apply_direct > 0 ? d.avg_apply_direct.toFixed(1) : '-'}</td>
-      <td style="text-align:center; min-width:130px;">${d.kangpla_step > 0 ? '<span style="display:inline-block; padding:1px 7px; border-radius:10px; font-size:11px; font-weight:700; color:' + stepC + '; background:' + stepBg + ';">S' + d.kangpla_step + '</span><br><span style="font-size:10px; color:' + stepC + '; display:block; line-height:1.3; margin-top:2px;">' + stepNm + '</span>' : '<span style="color:#d1d5db;">-</span>'}</td>
-      <td style="text-align:center; font-size:16px;" title="${d.happy_flag}">${happyIcon}</td>
+      <td style="text-align:center;"><span style="font-weight:700; font-size:13px; color:${svcColor};">${svcCount}</span></td>
+      <td style="text-align:center;"><span style="display:inline-block; padding:2px 8px; border-radius:10px; font-size:11px; font-weight:700; color:${happyColor}; background:${happyBg};">${happyText}</span></td>
       <td style="text-align:center;"><span style="padding:2px 8px; border-radius:10px; font-size:10px; font-weight:700; color:${
         d.branding_status === 'Premium' ? '#7c3aed' : d.branding_status === 'Active' ? '#2563eb' : d.branding_status === 'Free Only' ? '#6b7280' : '#d1d5db'
       }; background:${
