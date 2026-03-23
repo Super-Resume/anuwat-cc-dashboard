@@ -1626,7 +1626,7 @@
       <div class="health-charts-grid">
         <div class="health-chart-card">
           <div class="health-chart-title">Risk Level Distribution</div>
-          <canvas id="health-risk-donut"></canvas>
+          <div style="position:relative; height:200px;"><canvas id="health-risk-donut"></canvas></div>
         </div>
         <div class="health-chart-card">
           <div class="health-chart-title">Health Score Distribution</div>
@@ -1651,11 +1651,11 @@
       <div class="health-charts-grid">
         <div class="health-chart-card">
           <div class="health-chart-title">Branding Status ลูกค้าทั้งหมด</div>
-          <canvas id="branding-status-donut"></canvas>
+          <div style="position:relative; height:200px;"><canvas id="branding-status-donut"></canvas></div>
         </div>
         <div class="health-chart-card">
           <div class="health-chart-title">HRSay Pipeline (Potential Status)</div>
-          <canvas id="hrsay-pipeline-chart"></canvas>
+          <div style="position:relative; height:200px;"><canvas id="hrsay-pipeline-chart"></canvas></div>
         </div>
       </div>
       <div class="health-kpi-grid" id="branding-kpi-container" style="margin-bottom: 24px;"></div>
@@ -5357,7 +5357,7 @@ function renderHealthRiskDonut() {
       }]
     },
     options: {
-      responsive: true, cutout: '55%',
+      responsive: true, maintainAspectRatio: false, cutout: '55%',
       plugins: {
         legend: { position: 'bottom', labels: { font: { family: 'Sarabun', size: 12 }, padding: 12 } },
         tooltip: { callbacks: { label: function(ctx) {
@@ -5908,7 +5908,7 @@ function renderBrandingStatusDonut() {
       }]
     },
     options: {
-      responsive: true, cutout: '55%',
+      responsive: true, maintainAspectRatio: false, cutout: '55%',
       plugins: {
         legend: { position: 'bottom', labels: { font: { family: 'Sarabun', size: 12 }, padding: 12 } },
         tooltip: { callbacks: { label: function(ctx) {
@@ -5944,7 +5944,7 @@ function renderHRSayPipelineChart() {
       datasets: [{ data: data, backgroundColor: bgColors, borderWidth: 0, borderRadius: 4 }]
     },
     options: {
-      responsive: true, indexAxis: 'y',
+      responsive: true, maintainAspectRatio: false, indexAxis: 'y',
       plugins: { legend: { display: false } },
       scales: {
         x: { ticks: { font: { family: 'Sarabun' } }, title: { display: true, text: 'จำนวนเจ้า', font: { family: 'Sarabun', size: 12 } } },
