@@ -1854,6 +1854,31 @@
         </span>
       </div>
 
+      <!-- CC Summary -->
+      <div id="health-cc-summary" style="background:white; border-radius:12px; box-shadow:0 1px 3px rgba(0,0,0,0.08); margin-bottom:12px; overflow:hidden; font-family:'Sarabun',sans-serif;">
+        <div style="padding:12px 16px 8px; font-weight:700; font-size:13px; color:#374151; border-bottom:1px solid #f1f5f9;">👤 สรุปตาม CC</div>
+        <div style="overflow-x:auto;">
+          <table style="width:100%; border-collapse:collapse; font-size:12px;">
+            <thead>
+              <tr style="background:#f8fafc; color:#6b7280; font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em;">
+                <th style="padding:8px 12px; text-align:left; border-bottom:1px solid #f1f5f9; white-space:nowrap;">CC</th>
+                <th style="padding:8px 12px; text-align:right; border-bottom:1px solid #f1f5f9; white-space:nowrap;">บริษัท</th>
+                <th style="padding:8px 12px; text-align:right; border-bottom:1px solid #f1f5f9; white-space:nowrap;">มูลค่ารวม</th>
+                <th style="padding:8px 12px; text-align:center; border-bottom:1px solid #f1f5f9; white-space:nowrap;">🔴 Emg</th>
+                <th style="padding:8px 12px; text-align:center; border-bottom:1px solid #f1f5f9; white-space:nowrap;">🟠 Crit</th>
+                <th style="padding:8px 12px; text-align:center; border-bottom:1px solid #f1f5f9; white-space:nowrap;">🟡 High</th>
+                <th style="padding:8px 12px; text-align:center; border-bottom:1px solid #f1f5f9; white-space:nowrap;">🟤 At Risk</th>
+                <th style="padding:8px 12px; text-align:center; border-bottom:1px solid #f1f5f9; white-space:nowrap;">⚪ Watch</th>
+                <th style="padding:8px 12px; text-align:center; border-bottom:1px solid #f1f5f9; white-space:nowrap;">🟢 Healthy</th>
+                <th style="padding:8px 12px; text-align:right; border-bottom:1px solid #f1f5f9; white-space:nowrap;">Avg Score</th>
+                <th style="padding:8px 12px; text-align:right; border-bottom:1px solid #f1f5f9; white-space:nowrap;">% High+</th>
+              </tr>
+            </thead>
+            <tbody id="health-cc-summary-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
       <!-- Risk Breakdown Summary Table -->
       <div id="health-risk-breakdown" style="background:white; border-radius:12px; box-shadow:0 1px 3px rgba(0,0,0,0.08); margin-bottom:12px; overflow:hidden; font-family:'Sarabun',sans-serif;">
         <div style="padding:12px 16px 8px; font-weight:700; font-size:13px; color:#374151; border-bottom:1px solid #f1f5f9;">📊 สรุปตาม Risk Level</div>
@@ -5145,6 +5170,7 @@ function initializeHealth() {
   if (_hfsC) _hfsC.textContent = healthFilteredData.length.toLocaleString() + ' รายการ';
   if (_hfsV) _hfsV.textContent = '฿' + (_sv >= 1000000 ? (_sv/1000000).toFixed(2) + 'M' : (_sv/1000).toFixed(0) + 'K');
   if (_hfsT) _hfsT.textContent = healthData.length.toLocaleString() + ' รายการ';
+  renderHealthCCSummary(healthFilteredData);
   renderHealthRiskBreakdown(healthFilteredData);
 }
 
@@ -5438,6 +5464,67 @@ function renderHealthCCRiskChart() {
   });
 }
 
+function renderHealthCCSummary(data) {
+  const tbody = document.getElementById('health-cc-summary-tbody');
+  if (!tbody) return;
+
+  const riskLevels = ['Emergency','Critical','High Risk','At Risk','Watch','Healthy'];
+  const fmtVal = v => v >= 1000000 ? '฿' + (v/1000000).toFixed(2) + 'M' : v >= 1000 ? '฿' + (v/1000).toFixed(0) + 'K' : '฿' + v;
+
+  // Group by CC
+  const ccMap = {};
+  data.forEach(d => {
+    const cc = d.cc || '—';
+    if (!ccMap[cc]) ccMap[cc] = { count:0, value:0, scoreSum:0, risk:{} };
+    ccMap[cc].count++;
+    ccMap[cc].value += d.price || 0;
+    ccMap[cc].scoreSum += d.health_score || 0;
+    ccMap[cc].risk[d.risk] = (ccMap[cc].risk[d.risk] || 0) + 1;
+  });
+
+  // Sort CCs by total value desc
+  const ccs = Object.keys(ccMap).sort((a,b) => ccMap[b].value - ccMap[a].value);
+  const totalCount = data.length;
+  const totalValue = data.reduce((s,d) => s + (d.price||0), 0);
+
+  const riskCell = (cc, risk, color) => {
+    const n = ccMap[cc].risk[risk] || 0;
+    if (n === 0) return `<td style="padding:7px 12px; text-align:center; color:#d1d5db;">—</td>`;
+    return `<td style="padding:7px 12px; text-align:center; font-weight:700; color:${color};">${n}</td>`;
+  };
+
+  tbody.innerHTML = ccs.map(cc => {
+    const g = ccMap[cc];
+    const avgScore = g.count > 0 ? (g.scoreSum / g.count).toFixed(1) : '—';
+    const highPlus = (g.risk['Emergency']||0) + (g.risk['Critical']||0) + (g.risk['High Risk']||0);
+    const highPct  = g.count > 0 ? (highPlus / g.count * 100).toFixed(0) : 0;
+    const scoreColor = avgScore >= 8 ? '#22c55e' : avgScore >= 6 ? '#eab308' : avgScore >= 4 ? '#f97316' : '#dc2626';
+    const highPctColor = highPct >= 30 ? '#dc2626' : highPct >= 15 ? '#f97316' : '#22c55e';
+    return `
+    <tr style="border-bottom:1px solid #f8fafc;">
+      <td style="padding:7px 12px; font-weight:700; color:#1f2937; white-space:nowrap;">${cc}</td>
+      <td style="padding:7px 12px; text-align:right; font-weight:600;">${g.count}</td>
+      <td style="padding:7px 12px; text-align:right; font-weight:600; color:#059669;">${fmtVal(g.value)}</td>
+      ${riskCell(cc,'Emergency','#7c3aed')}
+      ${riskCell(cc,'Critical','#dc2626')}
+      ${riskCell(cc,'High Risk','#f97316')}
+      ${riskCell(cc,'At Risk','#d97706')}
+      ${riskCell(cc,'Watch','#6b7280')}
+      ${riskCell(cc,'Healthy','#22c55e')}
+      <td style="padding:7px 12px; text-align:right; font-weight:700; color:${scoreColor};">${avgScore}</td>
+      <td style="padding:7px 12px; text-align:right; font-weight:700; color:${highPctColor};">${highPct}%</td>
+    </tr>`;
+  }).join('') + `
+    <tr style="background:#f8fafc; font-weight:700; border-top:2px solid #e5e7eb; font-size:12px;">
+      <td style="padding:7px 12px; color:#374151;">รวม</td>
+      <td style="padding:7px 12px; text-align:right;">${totalCount}</td>
+      <td style="padding:7px 12px; text-align:right; color:#059669;">${fmtVal(totalValue)}</td>
+      <td colspan="6" style="padding:7px 12px; text-align:center; color:#9ca3af; font-size:11px;"></td>
+      <td style="padding:7px 12px; text-align:right; color:#6b7280;">${totalCount > 0 ? (data.reduce((s,d)=>s+(d.health_score||0),0)/totalCount).toFixed(1) : '—'}</td>
+      <td style="padding:7px 12px;"></td>
+    </tr>`;
+}
+
 function renderHealthRiskBreakdown(data) {
   const tbody = document.getElementById('health-risk-breakdown-tbody');
   if (!tbody) return;
@@ -5618,6 +5705,7 @@ function applyHealthFilters() {
   if (hfsValue) hfsValue.textContent = '฿' + (filteredValue >= 1000000 ? (filteredValue/1000000).toFixed(2) + 'M' : (filteredValue/1000).toFixed(0) + 'K');
   if (hfsTotal) hfsTotal.textContent = totalAll.toLocaleString() + ' รายการ';
   if (hfsReset) hfsReset.style.display = isFiltered ? 'block' : 'none';
+  renderHealthCCSummary(healthFilteredData);
   renderHealthRiskBreakdown(healthFilteredData);
 }
 
