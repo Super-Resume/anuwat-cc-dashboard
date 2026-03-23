@@ -1796,18 +1796,41 @@
           </select>
         </div>
 
+        <!-- Segment filter -->
+        <div>
+          <label>Segment</label>
+          <div class="ms-wrapper" id="hms-segment">
+            <div class="ms-toggle" onclick="toggleMS('hms-segment')" id="hms-segment-toggle"><span class="ms-label" id="hms-segment-label">All</span><span class="ms-arrow">▾</span></div>
+            <div class="ms-dropdown" id="hms-segment-dropdown">
+              <div class="ms-select-all" onclick="selectAllMSHealth('hms-segment')">☑ เลือก/ล้างทั้งหมด</div>
+              <hr class="ms-divider">
+              <label class="ms-item"><input type="checkbox" value="1 Greeting" onchange="updateMSLabel('hms-segment');applyHealthFilters()"><span style="color:#166534;font-weight:600;">1 Greeting</span></label>
+              <label class="ms-item"><input type="checkbox" value="2 BeforeHalfway" onchange="updateMSLabel('hms-segment');applyHealthFilters()"><span style="color:#1e40af;font-weight:600;">2 BeforeHalfway</span></label>
+              <label class="ms-item"><input type="checkbox" value="3 Halfway / 40%<=Job<59%" onchange="updateMSLabel('hms-segment');applyHealthFilters()"><span style="color:#854d0e;font-weight:600;">3 Halfway</span></label>
+              <label class="ms-item"><input type="checkbox" value="4 BeforeSSD2-3m" onchange="updateMSLabel('hms-segment');applyHealthFilters()"><span style="color:#9a3412;font-weight:600;">4 BeforeSSD2-3m</span></label>
+              <label class="ms-item"><input type="checkbox" value="5 BeforeSSD1m / 60%<=Job<70%" onchange="updateMSLabel('hms-segment');applyHealthFilters()"><span style="color:#991b1b;font-weight:600;">5 BeforeSSD1m</span></label>
+              <label class="ms-item"><input type="checkbox" value="6 SSD / 70%<=Job<99%" onchange="updateMSLabel('hms-segment');applyHealthFilters()"><span style="color:#7f1d1d;font-weight:600;">6 SSD</span></label>
+              <label class="ms-item"><input type="checkbox" value="7 Expired / Job=100%" onchange="updateMSLabel('hms-segment');applyHealthFilters()"><span style="color:#1f2937;font-weight:600;">7 Expired</span></label>
+              <label class="ms-item"><input type="checkbox" value="8 Uncategorized" onchange="updateMSLabel('hms-segment');applyHealthFilters()"><span style="color:#6b7280;font-weight:600;">8 Uncategorized</span></label>
+              <label class="ms-item"><input type="checkbox" value="9 PkgNotYetStart" onchange="updateMSLabel('hms-segment');applyHealthFilters()"><span style="color:#6d28d9;font-weight:600;">9 PkgNotYetStart</span></label>
+            </div>
+          </div>
+        </div>
         <!-- Service Bookmark filter -->
         <div>
           <label>Service Bookmark</label>
-          <select id="health-filter-bookmark" onchange="applyHealthFilters()"
-            style="width:100%;padding:8px;border:1px solid #d1d5db;border-radius:6px;font-size:13px;font-family:'Sarabun',sans-serif;">
-            <option value="">ทั้งหมด</option>
-            <option value="has">🔖 มี Bookmark</option>
-            <option value="none">— ไม่มี Bookmark</option>
-            <option value="1to2">1–2 ครั้ง</option>
-            <option value="3to5">3–5 ครั้ง</option>
-            <option value="6up">6+ ครั้ง</option>
-          </select>
+          <div class="ms-wrapper" id="hms-bookmark">
+            <div class="ms-toggle" onclick="toggleMS('hms-bookmark')" id="hms-bookmark-toggle"><span class="ms-label" id="hms-bookmark-label">All</span><span class="ms-arrow">▾</span></div>
+            <div class="ms-dropdown" id="hms-bookmark-dropdown">
+              <div class="ms-select-all" onclick="selectAllMSHealth('hms-bookmark')">☑ เลือก/ล้างทั้งหมด</div>
+              <hr class="ms-divider">
+              <label class="ms-item"><input type="checkbox" value="has" onchange="updateMSLabel('hms-bookmark');applyHealthFilters()">🔖 มี Bookmark</label>
+              <label class="ms-item"><input type="checkbox" value="none" onchange="updateMSLabel('hms-bookmark');applyHealthFilters()">— ไม่มี Bookmark</label>
+              <label class="ms-item"><input type="checkbox" value="1to2" onchange="updateMSLabel('hms-bookmark');applyHealthFilters()">1–2 ครั้ง</label>
+              <label class="ms-item"><input type="checkbox" value="3to5" onchange="updateMSLabel('hms-bookmark');applyHealthFilters()">3–5 ครั้ง</label>
+              <label class="ms-item"><input type="checkbox" value="6up" onchange="updateMSLabel('hms-bookmark');applyHealthFilters()">6+ ครั้ง</label>
+            </div>
+          </div>
         </div>
         <!-- Search -->
         <div>
@@ -5469,10 +5492,12 @@ function resetHealthFilters() {
   ['health-search','health-filter-price-min','health-filter-price-max'].forEach(function(id) {
     var el = document.getElementById(id); if (el) el.value = '';
   });
-  ['health-filter-last-cc','health-filter-bookmark'].forEach(function(id) {
-    var el = document.getElementById(id);
-    if (el) el.value = '';
+  ['hms-segment','hms-bookmark'].forEach(function(id) {
+    document.querySelectorAll('#' + id + ' input[type=checkbox]').forEach(function(cb) { cb.checked = false; });
+    updateMSLabel(id);
   });
+  var lastCCEl = document.getElementById('health-filter-last-cc');
+  if (lastCCEl) lastCCEl.value = '';
   applyHealthFilters();
 }
 
@@ -5490,7 +5515,8 @@ function applyHealthFilters() {
   const priceMin = priceMinEl && priceMinEl.value !== '' ? parseFloat(priceMinEl.value) : null;
   const priceMax = priceMaxEl && priceMaxEl.value !== '' ? parseFloat(priceMaxEl.value) : null;
   const searchFilter = (document.getElementById('health-search') || {}).value ? document.getElementById('health-search').value.toLowerCase() : '';
-  const bookmarkFilter = (document.getElementById('health-filter-bookmark') || {}).value || '';
+  const segmentVals  = getHMS('hms-segment');
+  const bookmarkVals = getHMS('hms-bookmark');
 
   const _riskOrder = { 'Emergency': 0, 'Critical': 1, 'High Risk': 2, 'At Risk': 3, 'Watch': 4, 'Healthy': 5 };
 
@@ -5519,13 +5545,21 @@ function applyHealthFilters() {
       }
     }
     if (searchFilter && !d.company.toLowerCase().includes(searchFilter)) return false;
-    if (bookmarkFilter) {
+    if (segmentVals.length) {
+      const seg = calcSegment(d);
+      if (!segmentVals.includes(seg)) return false;
+    }
+    if (bookmarkVals.length) {
       const bm = d.bookmark_count || 0;
-      if (bookmarkFilter === 'has'   && bm === 0)  return false;
-      if (bookmarkFilter === 'none'  && bm >   0)  return false;
-      if (bookmarkFilter === '1to2'  && !(bm >= 1 && bm <= 2)) return false;
-      if (bookmarkFilter === '3to5'  && !(bm >= 3 && bm <= 5)) return false;
-      if (bookmarkFilter === '6up'   && bm < 6)    return false;
+      const bmMatch = bookmarkVals.some(v => {
+        if (v === 'has')   return bm > 0;
+        if (v === 'none')  return bm === 0;
+        if (v === '1to2')  return bm >= 1 && bm <= 2;
+        if (v === '3to5')  return bm >= 3 && bm <= 5;
+        if (v === '6up')   return bm >= 6;
+        return false;
+      });
+      if (!bmMatch) return false;
     }
     if (usageVals.length) {
       const isUnlimited = d.job_quota === 99999 || d.job_quota === 0;
