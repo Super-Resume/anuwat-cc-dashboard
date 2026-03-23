@@ -1588,6 +1588,26 @@
         .risk-high { background: #f97316; }
         .risk-medium { background: #eab308; color: #1f2937; }
         .risk-low { background: #22c55e; }
+        /* New 6-level weighted risk system */
+        .risk-healthy   { background: #22c55e; }
+        .risk-watch     { background: #6b7280; }
+        .risk-at-risk   { background: #d97706; }
+        .risk-high-risk { background: #f97316; }
+        /* .risk-critical already defined above */
+        .risk-emergency { background: #7c3aed; }
+        /* Risk flag tooltip */
+        .risk-flag-wrap { position: relative; display: inline-block; }
+        .risk-flag-wrap .risk-flag-tip {
+          visibility: hidden; opacity: 0;
+          position: absolute; left: 0; top: calc(100% + 6px); z-index: 999;
+          background: #1e293b; color: #f1f5f9;
+          font-size: 11px; font-weight: 400; line-height: 1.6;
+          padding: 7px 11px; border-radius: 8px;
+          white-space: nowrap; pointer-events: none;
+          box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+          transition: opacity 0.15s ease;
+        }
+        .risk-flag-wrap:hover .risk-flag-tip { visibility: visible; opacity: 1; }
         .score-bar { width: 60px; height: 8px; background: #e5e7eb; border-radius: 4px; display: inline-block; vertical-align: middle; margin-right: 6px; }
         .score-fill { height: 100%; border-radius: 4px; }
         .usage-zero { color: #ef4444; font-weight: 700; }
@@ -1656,10 +1676,12 @@
             <div class="ms-dropdown" id="hms-risk-dropdown">
               <div class="ms-select-all" onclick="selectAllMSHealth('hms-risk')">☑ เลือก/ล้างทั้งหมด</div>
               <hr class="ms-divider">
+              <label class="ms-item"><input type="checkbox" value="Emergency" onchange="updateMSLabel('hms-risk');applyHealthFilters()"><span style="color:#7c3aed;font-weight:700;">● Emergency</span></label>
               <label class="ms-item"><input type="checkbox" value="Critical" onchange="updateMSLabel('hms-risk');applyHealthFilters()"><span style="color:#dc2626;font-weight:700;">● Critical</span></label>
-              <label class="ms-item"><input type="checkbox" value="High" onchange="updateMSLabel('hms-risk');applyHealthFilters()"><span style="color:#f97316;font-weight:700;">● High</span></label>
-              <label class="ms-item"><input type="checkbox" value="Medium" onchange="updateMSLabel('hms-risk');applyHealthFilters()"><span style="color:#eab308;font-weight:700;">● Medium</span></label>
-              <label class="ms-item"><input type="checkbox" value="Low" onchange="updateMSLabel('hms-risk');applyHealthFilters()"><span style="color:#22c55e;font-weight:700;">● Low</span></label>
+              <label class="ms-item"><input type="checkbox" value="High Risk" onchange="updateMSLabel('hms-risk');applyHealthFilters()"><span style="color:#f97316;font-weight:700;">● High Risk</span></label>
+              <label class="ms-item"><input type="checkbox" value="At Risk" onchange="updateMSLabel('hms-risk');applyHealthFilters()"><span style="color:#d97706;font-weight:700;">● At Risk</span></label>
+              <label class="ms-item"><input type="checkbox" value="Watch" onchange="updateMSLabel('hms-risk');applyHealthFilters()"><span style="color:#6b7280;font-weight:700;">● Watch</span></label>
+              <label class="ms-item"><input type="checkbox" value="Healthy" onchange="updateMSLabel('hms-risk');applyHealthFilters()"><span style="color:#22c55e;font-weight:700;">● Healthy</span></label>
             </div>
           </div>
         </div>
@@ -1747,10 +1769,71 @@
             </div>
           </div>
         </div>
+        <!-- Value / Price filter -->
+        <div>
+          <label>มูลค่าสัญญา (บาท)</label>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <input type="number" id="health-filter-price-min" placeholder="Min" min="0" step="10000"
+              oninput="applyHealthFilters()"
+              style="width:50%;padding:8px;border:1px solid #d1d5db;border-radius:6px;font-size:13px;font-family:'Sarabun',sans-serif;">
+            <span style="color:#9ca3af;font-size:12px;">–</span>
+            <input type="number" id="health-filter-price-max" placeholder="Max" min="0" step="10000"
+              oninput="applyHealthFilters()"
+              style="width:50%;padding:8px;border:1px solid #d1d5db;border-radius:6px;font-size:13px;font-family:'Sarabun',sans-serif;">
+          </div>
+        </div>
+        <!-- Last CC Feedback filter -->
+        <div>
+          <label>Last Feedback CC</label>
+          <select id="health-filter-last-cc" onchange="applyHealthFilters()"
+            style="width:100%;padding:8px;border:1px solid #d1d5db;border-radius:6px;font-size:13px;font-family:'Sarabun',sans-serif;">
+            <option value="">ทั้งหมด</option>
+            <option value="none">ไม่มีข้อมูลเลย</option>
+            <option value="gt90">ไม่ได้ติดต่อ > 90 วัน</option>
+            <option value="gt60">ไม่ได้ติดต่อ > 60 วัน</option>
+            <option value="gt30">ไม่ได้ติดต่อ > 30 วัน</option>
+            <option value="lte30">ติดต่อล่าสุด ≤ 30 วัน</option>
+          </select>
+        </div>
         <!-- Search -->
         <div>
           <label>ค้นหาบริษัท</label>
           <input type="text" id="health-search" placeholder="ชื่อบริษัท..." onkeyup="applyHealthFilters()" style="width:100%;padding:8px;border:1px solid #d1d5db;border-radius:6px;font-size:13px;font-family:'Sarabun',sans-serif;">
+        </div>
+      </div>
+
+      <!-- Filter Summary Bar -->
+      <div id="health-filter-summary" style="display:flex; align-items:center; gap:16px; padding:10px 16px; background:white; border-radius:10px; box-shadow:0 1px 3px rgba(0,0,0,0.08); margin-bottom:12px; font-family:'Sarabun',sans-serif; font-size:13px; flex-wrap:wrap;">
+        <span style="color:#6b7280;">📋 แสดงผล:</span>
+        <span id="hfs-count" style="font-weight:700; color:#1f2937; font-size:15px;">–</span>
+        <span style="color:#d1d5db;">|</span>
+        <span style="color:#6b7280;">มูลค่ารวม:</span>
+        <span id="hfs-value" style="font-weight:700; color:#059669; font-size:15px;">–</span>
+        <span style="color:#d1d5db;">|</span>
+        <span style="color:#6b7280;">จากทั้งหมด</span>
+        <span id="hfs-total" style="font-weight:600; color:#6b7280;">–</span>
+        <span id="hfs-reset-wrap" style="margin-left:auto; display:none;">
+          <button onclick="resetHealthFilters()" style="padding:4px 12px; background:#f1f5f9; border:1px solid #e2e8f0; border-radius:6px; cursor:pointer; font-family:'Sarabun',sans-serif; font-size:12px; color:#475569;">✕ ล้าง filter</button>
+        </span>
+      </div>
+
+      <!-- Risk Breakdown Summary Table -->
+      <div id="health-risk-breakdown" style="background:white; border-radius:12px; box-shadow:0 1px 3px rgba(0,0,0,0.08); margin-bottom:12px; overflow:hidden; font-family:'Sarabun',sans-serif;">
+        <div style="padding:12px 16px 8px; font-weight:700; font-size:13px; color:#374151; border-bottom:1px solid #f1f5f9;">📊 สรุปตาม Risk Level</div>
+        <div style="overflow-x:auto;">
+          <table style="width:100%; border-collapse:collapse; font-size:13px;">
+            <thead>
+              <tr style="background:#f8fafc; color:#6b7280; font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em;">
+                <th style="padding:8px 16px; text-align:left; border-bottom:1px solid #f1f5f9;">Risk Level</th>
+                <th style="padding:8px 16px; text-align:right; border-bottom:1px solid #f1f5f9;">จำนวนบริษัท</th>
+                <th style="padding:8px 16px; text-align:right; border-bottom:1px solid #f1f5f9;">%</th>
+                <th style="padding:8px 16px; text-align:right; border-bottom:1px solid #f1f5f9;">มูลค่ารวม</th>
+                <th style="padding:8px 16px; text-align:right; border-bottom:1px solid #f1f5f9;">% มูลค่า</th>
+                <th style="padding:8px 16px; text-align:right; border-bottom:1px solid #f1f5f9;">เฉลี่ย/บริษัท</th>
+              </tr>
+            </thead>
+            <tbody id="health-risk-breakdown-tbody"></tbody>
+          </table>
         </div>
       </div>
 
@@ -1783,6 +1866,7 @@
               <th style="text-align:center;">Branding</th>
               <th style="text-align:center;">HRSay Potential</th>
               <th class="h-sortable" data-hcol="yousay_score" onclick="setHealthSort('yousay_score')" style="cursor:pointer;user-select:none;text-align:center;">Yousay <span id="hsort-yousay_score">↕</span></th>
+              <th class="h-sortable" data-hcol="bookmark_count" onclick="setHealthSort('bookmark_count')" style="cursor:pointer;user-select:none;text-align:center;">Service<br>Bookmark <span id="hsort-bookmark_count">↕</span></th>
               <th style="text-align:center;">Action</th>
             </tr>
           </thead>
@@ -4917,7 +5001,86 @@ let healthCurrentPage = 1;
 const healthPageSize = 30;
 let healthCharts = {};
 
+// Bookmark data: company → total positions bookmarked
+const bookmarkMap = {"บริษัท เอ้าท์ไซด์ อิน จำกัด": 1, "บริษัท อีเกิ้ล รีพับลิค จำกัด": 2, "บริษัท โพลีเคม พรีเมียร์ จำกัด": 2, "บริษัท เพซี่ มีเดีย จำกัด": 1, "บริษัท จัสเทล เน็ทเวิร์ค จำกัด": 1, "YAMATO UNYU (THAILAND) CO.,LTD": 1, "Window Asia Public Company Limited": 3, "WE-EF LIGHTING CO.,LTD": 1, "Vnet Capital Co., Ltd.": 2, "Vichai Trading (1983) Co., Ltd.": 1, "UD Trucks Corporation (Thailand) Co., Ltd.": 1, "U.R. CHEMICAL COMPANY LIMITED": 2, "Tsubaco KTE Co., Ltd.": 1, "Tropicana Oil Co., Ltd.": 3, "TRC Construction Public Company Limited": 2, "Tozzhin International Corporation Co.,Ltd": 1, "TOPTIER IT MANPOWER COMPANY LIMITED(": 1, "TOA-Chugoku Paints Co.,Ltd.": 1, "TOA-Chugoku Paints Co.": 2, "TOA Paint (Thailand) Co.,Ltd.": 1, "Tirawat Air Compressors Co., Ltd.": 1, "The Royal Bangkok Sports Club": 2, "Thai Preserved Food Co.,Ltd.": 1, "Thai Garment Export Co., Ltd. (นนทบุรี)": 8, "Tectitan Marketing (Thailand) Co.,Ltd.": 1, "Taurus Manufacturing Co.,Ltd.": 2, "Taikisha (Thailand) Co., Ltd.": 1, "SUMIRIKO EASTERN RUBBER (THAILAND) LTD.": 2, "Sumipol Corporation Limited": 1, "STONEHENGE INTER PUBLIC COMPANY LIMITED": 2, "SPCG Public Company Limited": 3, "Sitthichon & Associates Co., Ltd.": 2, "Sinohydro (Thailand) Co.,Ltd. SEPCO III": 1, "Sino-Pacific Trading (Thailand) Co., Ltd.": 3, "Siam Sindhorn Co.,Ltd.": 1, "Siam Retail Development Co., Ltd": 3, "Siam Pharmaceutical Co., Ltd.": 1, "Sermsang Power Corporation PLC.": 3, "Septillion Co., Ltd": 3, "Seafresh Industry Public Company Limited": 2, "Sarin Property Co.,Ltd.-Land And Resort Co., Ltd.": 2, "Sanet Manpower Co., Ltd.": 1, "Sandee Rice Co., Ltd": 1, "S.K. Polymer Co., Ltd.": 2, "ROGERS BANGKOK CO., LTD.": 1, "Riverplus Co.,Ltd": 2, "Ricoh Manufacturing (Thailand) Limited.": 1, "Richmond Co.,Ltd.": 3, "Reignwood Holding Co., Ltd.": 1, "Regal Jewelry Manufacture Co., Ltd.": 2, "Readyplanet Public Company Limited": 6, "Quasar Medical (Thailand) Co., Ltd.": 1, "Quality FlexPack Co.,Ltd.": 6, "Processing Technology (Thailand) Co., Ltd.": 1, "Prink Creation Co.,Ltd.": 1, "Precision Tooling Services Co., Ltd.": 1, "Precise Corporation Public Company Limited": 1, "Power Matic Co., Ltd.": 4, "Pneumax Co.,Ltd": 1, "Petro Instruments Corp., Ltd.": 1, "Patar Lab (2517) Co., Ltd.": 3, "Pacific Internet (Thailand) Limited": 2, "One Real Estate Co.,Ltd.": 1, "Nutrix Public Company Limited": 1, "NSK Bearings (Thailand) Co., Ltd.": 1, "NS-Siam United Steel Co., Ltd": 1, "NORTH EAST RUBBER CO., LTD. (": 1, "NORTH EAST RUBBER CO., LTD.": 2, "Nippon Express NEC Logistics (Thailand) Co., Ltd.": 2, "NIPA Technology Co.,Ltd.": 3, "NICE GROUP HOLDING CORP CO.,LTD.": 1, "National Science and Technology Development Agency(NSTDA/สวทช.)(": 1, "Nanmeebook Co.,Ltd": 1, "N.S.L. CONSTRUCTION CO.,LTD.": 1, "Motul (Thailand) Co., Ltd.": 1, "MOTIF Group": 1, "Mobile Connect Co., Ltd.": 2, "Mitsubishi Turbocharger Asia Co., Ltd.": 2, "Mitsubishi Corporation LT (Thailand) Co., Ltd.": 1, "MINTH ASIA PACIFIC CO., LTD.": 24, "Merlin Entertainments Co., Ltd. (Siam Ocean World Bangkok Co.,Ltd)": 1, "Merchant Partners Securities Public Company Limited": 1, "Menam Stainless Wire Public Co., Ltd": 1, "Meditop Co.,Ltd": 2, "Material World Co.,Ltd.": 1, "Material Automation (Thailand) Co., Ltd.": 4, "Marketing Intelligent Group Co.,Ltd.": 1, "Maha Chemicals (Thailand) Co.,Ltd.": 1, "Maersk Logistics & Services (Thailand) Company Limited": 3, "Mae-Ruay Snack Food Factory Co.,Ltd": 7, "M Concrete Co.,Ltd.": 1, "Louis Adhesive Tapes Co., Ltd.": 1, "Lee Machinery Co., Ltd": 2, "Lalin Property Public Co., Ltd.": 1, "Laemthong Corporation Group": 2, "L.P.N. Development PCL.": 2, "KT GLOBAL SERVICES CO., LTD.": 1, "KPT1993 Co., Ltd.": 1, "KCE Group of Companies (KCE Technology Company Limited)": 2, "Karat Enterprise (Thailand) Co.,Ltd.": 2, "Kanit Engineering Corp.,Ltd.": 1, "Jaikao Corporation Co.,Ltd.": 2, "Inventec Electronics (Thailand) Company Limited": 1, "Internet Thailand Public Company Limited": 5, "Inoue Rubber (Thailand) Public Co.,Ltd (IRC)": 1, "INET Managed Services Co.,Ltd.": 1, "Iida - Seven Suns Co.,Ltd": 1, "I.M.E. Revolution Co., Ltd.": 2, "HUA SENG HONG GREAT FOODS PLUS CO., LTD.": 3, "Hishield Gadgets Co.,Ltd.": 2, "Hatari Electric Co.,Ltd. /Wanavit Manufacturing Co., Ltd.": 2, "Greenwing Co., Ltd.": 2, "Global Venture Solutions Co., Ltd.": 5, "Fun Language International (Thailand) Ltd.": 1, "Focus Media Thailand Co.,Ltd.": 1, "FLINKONE COMPANY LIMITED": 2, "Feltech Manufacturing Co.,Ltd": 3, "Enerflex (Thailand) Co.,Ltd.": 1, "Electrical and Electronics Institute": 3, "ECCO (Thailand) Co., Ltd": 4, "Double Pine Co., Ltd.": 1, "Delta Elmechs Co., Ltd.": 1, "Deliveree (Thailand) Limited": 1, "DELI E-COMMERCE (THAILAND) CO., LTD.": 2, "CS INTERNATIONAL CO., LTD": 1, "Crest Nanosolution (Thailand) Co.,Ltd": 1, "CP Axtra Public Company Limited (Lotus's)": 1, "Comp Trading Company Limited.": 2, "CITYS SPARK GROUP CO.,LTD.": 1, "City Realty Co.,Ltd.": 3, "CIMC Wetrans (Thailand) Co.,Ltd": 1, "Chumporn Palm Oil Industry Public Company Limited": 1, "Charoensin Asset Co.,Ltd.": 3, "Charoen Pokphand Produce Company Limited": 3, "CGS International Securities (Thailand) Co., Ltd.": 1, "Central Retail Corporation Public Company Limited": 2, "C.S. STEEL PRODUCT CO.,LTD.": 2, "bTaskee (Thailand) Co., Ltd.": 2, "Bridgestone Asia Pacific (Thailand) Co., Ltd.": 1, "Brain Thai Enterprise Co.,Ltd": 3, "Boot Room Co.,Ltd.": 4, "Boncafe (Thailand) Ltd.": 1, "BKF Aerospace Co.,Ltd": 1, "Bio-Active Co., Ltd": 2, "Bernina (Thailand) Co., Ltd.": 1, "Bangkok Smartcard System Company Limited (BSS)": 1, "Bangkok Ranch Public Company Limited": 5, "Bangkok Metro Networks Limited": 1, "Bangkok Kraft Production": 1, "Bangkok Commercial Asset Management Company Limited": 1, "Bangkok Cable Co., Ltd.": 4, "Bangkok Bank Public Company Limited": 3, "BAN NA LIN TIP CO.,LTD.": 2, "Auto Bliss Co., Ltd.": 1, "ASL SECURITIES CO., LTD.": 1, "Asian Engineering Consultants Corp., Ltd.": 6, "Archetype Construction Consultants (Thailand) Limited": 4, "Ally Global Management (Thailand) Co.,Ltd.": 1, "Aktio (Thailand) Co., Ltd.": 2, "Advice IT Infinite PCL": 2, "ADVANCED MATERIALS CORPORATION LTD.": 2, "Advanced Composite System Ltd.": 1, "ACH Management Co., Ltd": 1, "ABLE MEDICAL CO., LTD. (มหาสารคาม)": 1, "A-HOST Co.,Ltd.": 3, "A TECH TEXTILE CO.,LTD.": 2, "3C Group (Cosmic Concord Corp., Ltd.)": 1};
+
+// ─── Weighted Score Calculator for Customer Health Tab ───────────────────────
+// Spec: 8 flags → raw pts → level 1-5 + Value Boost
+// Levels: 0=Healthy, 1=Watch(1-2), 2=At Risk(3-4), 3=High Risk(5-6), 4=Critical(7-9), 5=Emergency(10+)
+function calcHealthWeightedScore(h) {
+  var pts = 0;
+  var flags = [];
+  var today = new Date();
+
+  // 1. ไม่ Happy → 4 pts
+  if (h.happy_flag === 'ไม่ Happy') {
+    pts += 4; flags.push('ไม่ Happy');
+  }
+
+  // 2. 0% Job Usage → 3 pts (has quota, not unlimited)
+  if ((h.job_quota || 0) > 0 && h.job_quota !== 99999 && (h.usage_pct || 0) === 0) {
+    pts += 3; flags.push('0% Job Usage');
+  }
+
+  // 3. Low Apps (avg_apply_direct < 25) → 3 pts
+  if (typeof h.avg_apply_direct === 'number' && h.avg_apply_direct >= 0 && h.avg_apply_direct < 25) {
+    pts += 3; flags.push('Low Apply <25');
+  }
+
+  // 4. Hiring Freeze → 2 pts
+  var freezeKw = 'Freeze คน /ไม่มีรับ';
+  if ((h.pain_point || '').indexOf(freezeKw) >= 0 || (h.cc_pain || '').indexOf(freezeKw) >= 0) {
+    pts += 2; flags.push('Hiring Freeze');
+  }
+
+  // 5. No CC Contact 90d+ → 2 pts
+  var lastContact = h.last_fb_cc || h.last_call_cc || '';
+  if (lastContact) {
+    var daysSince = Math.floor((today - new Date(lastContact)) / 86400000);
+    if (daysSince >= 90) { pts += 2; flags.push('No CC ' + daysSince + 'd'); }
+  } else {
+    pts += 2; flags.push('No CC Contact');
+  }
+
+  // 6. Low Job Usage <20% (not 0%) → 2 pts
+  if ((h.job_quota || 0) > 0 && h.job_quota !== 99999 && (h.usage_pct || 0) > 0 && (h.usage_pct || 0) < 20) {
+    pts += 2; flags.push('Low Usage <20%');
+  }
+
+  // 7. Low Search <20% → 3 pts
+  if ((h.search_quota || 0) > 0 && (h.search_pct || 0) < 20) {
+    pts += 3; flags.push('Low Search <20%');
+  }
+
+  // 8. No Login 30d+ (active_user = 0) → 3 pts
+  if (h.active_user === 0) {
+    pts += 3; flags.push('No Login 30d+');
+  }
+
+  // Map pts → level 0-5
+  var level = pts <= 0 ? 0 : pts <= 2 ? 1 : pts <= 4 ? 2 : pts <= 6 ? 3 : pts <= 9 ? 4 : 5;
+
+  // Value Boost: price >= 300K AND pts >= 3 → +1 level (capped at 5, only if already risky)
+  if ((h.price || 0) >= 300000 && pts >= 3 && level > 0) {
+    level = Math.min(level + 1, 5);
+  }
+
+  var riskLabels = ['Healthy', 'Watch', 'At Risk', 'High Risk', 'Critical', 'Emergency'];
+  return { risk_pts: pts, risk_flags: flags, health_score: level, risk: riskLabels[level] };
+}
+// ─────────────────────────────────────────────────────────────────────────────
+
 function initializeHealth() {
+  // Recalculate weighted risk scores + bake bookmark_count for all health records
+  healthData.forEach(function(d) {
+    var ws = calcHealthWeightedScore(d);
+    d.risk_pts     = ws.risk_pts;
+    d.risk_flags   = ws.risk_flags;
+    d.health_score = ws.health_score;
+    d.risk         = ws.risk;
+    d.bookmark_count = (typeof bookmarkMap !== 'undefined' && bookmarkMap[d.company]) ? bookmarkMap[d.company] : 0;
+  });
+
   healthInitialized = true;
   populateHealthFilters();
   renderHealthKPIs();
@@ -4928,14 +5091,23 @@ function initializeHealth() {
   renderBrandingStatusDonut();
   renderHRSayPipelineChart();
   renderBrandingKPIs();
-  const riskOrder = { 'Critical': 0, 'High': 1, 'Medium': 2, 'Low': 3 };
+  const riskOrder = { 'Emergency': 0, 'Critical': 1, 'High Risk': 2, 'At Risk': 3, 'Watch': 4, 'Healthy': 5 };
   healthFilteredData = healthData.slice().sort((a, b) => {
-    const rd = (riskOrder[a.risk] ?? 4) - (riskOrder[b.risk] ?? 4);
-    return rd !== 0 ? rd : a.health_score - b.health_score;
+    const rd = (riskOrder[a.risk] ?? 6) - (riskOrder[b.risk] ?? 6);
+    return rd !== 0 ? rd : b.health_score - a.health_score;
   });
   healthCurrentPage = 1;
   renderHealthTable();
   renderHealthPagination();
+  // Init summary bar with full dataset
+  const _sv = healthFilteredData.reduce((s, d) => s + (d.price || 0), 0);
+  const _hfsC = document.getElementById('hfs-count');
+  const _hfsV = document.getElementById('hfs-value');
+  const _hfsT = document.getElementById('hfs-total');
+  if (_hfsC) _hfsC.textContent = healthFilteredData.length.toLocaleString() + ' รายการ';
+  if (_hfsV) _hfsV.textContent = '฿' + (_sv >= 1000000 ? (_sv/1000000).toFixed(2) + 'M' : (_sv/1000).toFixed(0) + 'K');
+  if (_hfsT) _hfsT.textContent = healthData.length.toLocaleString() + ' รายการ';
+  renderHealthRiskBreakdown(healthFilteredData);
 }
 
 // Health tab multi-select helper (calls applyHealthFilters instead of applyFilters)
@@ -4994,11 +5166,18 @@ function renderHealthKPIs() {
   if (!container) return;
 
   const total = healthData.length;
-  const avgScore = (healthData.reduce((s, d) => s + d.health_score, 0) / total).toFixed(0);
-  const critical = healthData.filter(d => d.risk === 'Critical').length;
-  const high = healthData.filter(d => d.risk === 'High').length;
+  // New 6-level counts
+  const emergency = healthData.filter(d => d.risk === 'Emergency').length;
+  const critical   = healthData.filter(d => d.risk === 'Critical').length;
+  const highRisk   = healthData.filter(d => d.risk === 'High Risk').length;
+  const atRisk     = healthData.filter(d => d.risk === 'At Risk').length;
+  const watch      = healthData.filter(d => d.risk === 'Watch').length;
+  const healthy    = healthData.filter(d => d.risk === 'Healthy').length;
+  const dangerCount = emergency + critical + highRisk; // level 3-5
+
+  const avgPts = (healthData.reduce((s, d) => s + (d.risk_pts || 0), 0) / total).toFixed(1);
   const zeroUsage = healthData.filter(d => d.job_quota > 0 && d.job_quota !== 99999 && d.usage_pct === 0).length;
-  const noPost3m = healthData.filter(d => d.job_quota > 0 && d.db3m === 0).length;
+  const noPost3m  = healthData.filter(d => d.job_quota > 0 && d.db3m === 0).length;
   const applyDirectData = healthData.filter(d => d.avg_apply_direct > 0);
   const avgApplyDirect = applyDirectData.length > 0
     ? (applyDirectData.reduce((s, d) => s + d.avg_apply_direct, 0) / applyDirectData.length).toFixed(1)
@@ -5009,15 +5188,22 @@ function renderHealthKPIs() {
     <div class="health-kpi-card">
       <div class="health-kpi-label">ลูกค้าทั้งหมด</div>
       <div class="health-kpi-value" style="color: #1f2937;">${total.toLocaleString()}</div>
+      <div style="font-size: 11px; color: #6b7280; margin-top:4px;">Healthy: ${healthy} &nbsp;|&nbsp; Watch: ${watch} &nbsp;|&nbsp; At Risk: ${atRisk}</div>
     </div>
-    <div class="health-kpi-card">
-      <div class="health-kpi-label">Health Score เฉลี่ย</div>
-      <div class="health-kpi-value" style="color: ${avgScore >= 8 ? '#22c55e' : avgScore >= 6 ? '#f59e0b' : '#ef4444'};">${avgScore}/10</div>
+    <div class="health-kpi-card" style="border-left: 4px solid #7c3aed;">
+      <div class="health-kpi-label">🚨 Emergency</div>
+      <div class="health-kpi-value" style="color: #7c3aed;">${emergency}</div>
+      <div style="font-size: 12px; color: #6b7280;">${(emergency / total * 100).toFixed(1)}% ของทั้งหมด</div>
     </div>
-    <div class="health-kpi-card">
-      <div class="health-kpi-label">Critical + High Risk</div>
-      <div class="health-kpi-value" style="color: #ef4444;">${critical + high}</div>
-      <div style="font-size: 12px; color: #6b7280;">${((critical + high) / total * 100).toFixed(1)}% ของทั้งหมด</div>
+    <div class="health-kpi-card" style="border-left: 4px solid #dc2626;">
+      <div class="health-kpi-label">🔴 Critical</div>
+      <div class="health-kpi-value" style="color: #dc2626;">${critical}</div>
+      <div style="font-size: 12px; color: #6b7280;">${(critical / total * 100).toFixed(1)}% ของทั้งหมด</div>
+    </div>
+    <div class="health-kpi-card" style="border-left: 4px solid #f97316;">
+      <div class="health-kpi-label">🟠 High Risk + สูงขึ้น</div>
+      <div class="health-kpi-value" style="color: #f97316;">${dangerCount}</div>
+      <div style="font-size: 12px; color: #6b7280;">Emergency + Critical + High Risk</div>
     </div>
     <div class="health-kpi-card">
       <div class="health-kpi-label">ไม่ใช้ Job เลย</div>
@@ -5025,9 +5211,9 @@ function renderHealthKPIs() {
       <div style="font-size: 12px; color: #6b7280;">มี Quota แต่ไม่ใช้</div>
     </div>
     <div class="health-kpi-card">
-      <div class="health-kpi-label">ไม่โพสต์งาน 3 เดือน</div>
-      <div class="health-kpi-value" style="color: #f97316;">${noPost3m}</div>
-      <div style="font-size: 12px; color: #6b7280;">${((noPost3m) / total * 100).toFixed(1)}% ของทั้งหมด</div>
+      <div class="health-kpi-label">ค่าเฉลี่ย Risk Points</div>
+      <div class="health-kpi-value" style="color: ${avgPts >= 5 ? '#dc2626' : avgPts >= 3 ? '#f97316' : '#22c55e'};">${avgPts} pts</div>
+      <div style="font-size: 12px; color: #6b7280;">avg across all customers</div>
     </div>
     <div class="health-kpi-card">
       <div class="health-kpi-label">ค่าเฉลี่ย Apply Direct / ตำแหน่ง</div>
@@ -5042,16 +5228,19 @@ function renderHealthRiskDonut() {
   if (!ctx) return;
   if (healthCharts.riskDonut) healthCharts.riskDonut.destroy();
 
-  const counts = { Critical: 0, High: 0, Medium: 0, Low: 0 };
-  healthData.forEach(d => counts[d.risk]++);
+  const levels = ['Emergency', 'Critical', 'High Risk', 'At Risk', 'Watch', 'Healthy'];
+  const colors = ['#7c3aed', '#dc2626', '#f97316', '#d97706', '#6b7280', '#22c55e'];
+  const counts = {};
+  levels.forEach(l => counts[l] = 0);
+  healthData.forEach(d => { if (counts[d.risk] !== undefined) counts[d.risk]++; });
 
   healthCharts.riskDonut = new Chart(ctx, {
     type: 'doughnut',
     data: {
-      labels: ['Critical', 'High', 'Medium', 'Low'],
+      labels: levels,
       datasets: [{
-        data: [counts.Critical, counts.High, counts.Medium, counts.Low],
-        backgroundColor: ['#dc2626', '#f97316', '#eab308', '#22c55e'],
+        data: levels.map(l => counts[l]),
+        backgroundColor: colors,
         borderWidth: 2, borderColor: '#fff'
       }]
     },
@@ -5073,16 +5262,15 @@ function renderHealthScoreHistogram() {
   if (!ctx) return;
   if (healthCharts.histogram) healthCharts.histogram.destroy();
 
-  // Score is on a 0-10 scale; one bin per integer value 1-10
-  const bins = [0,0,0,0,0,0,0,0,0,0]; // index 0 = score 1, index 9 = score 10
+  // Score is on a 0-5 scale (new weighted system)
+  const bins = [0,0,0,0,0,0]; // index 0=Healthy(0), 1=Watch, 2=At Risk, 3=High Risk, 4=Critical, 5=Emergency
   healthData.forEach(d => {
-    const idx = Math.min(Math.max(Math.round(d.health_score) - 1, 0), 9);
+    const idx = Math.min(Math.max(d.health_score || 0, 0), 5);
     bins[idx]++;
   });
 
-  const labels = ['1','2','3','4','5','6','7','8','9','10'];
-  // Critical(1-3) = red, High(4-5) = orange, Medium(6-7) = yellow, Low(8-10) = green
-  const colors = ['#dc2626','#dc2626','#dc2626','#f97316','#f97316','#eab308','#eab308','#22c55e','#22c55e','#22c55e'];
+  const labels = ['Healthy','Watch','At Risk','High Risk','Critical','Emergency'];
+  const colors = ['#22c55e','#6b7280','#d97706','#f97316','#dc2626','#7c3aed'];
 
   healthCharts.histogram = new Chart(ctx, {
     type: 'bar',
@@ -5141,8 +5329,8 @@ function renderHealthCCRiskChart() {
   if (healthCharts.ccRisk) healthCharts.ccRisk.destroy();
 
   const ccNames = Array.from(new Set(healthData.map(d => d.cc).filter(Boolean))).sort();
-  const risks = ['Critical', 'High', 'Medium', 'Low'];
-  const riskColors = ['#dc2626', '#f97316', '#eab308', '#22c55e'];
+  const risks = ['Emergency', 'Critical', 'High Risk', 'At Risk', 'Watch'];
+  const riskColors = ['#7c3aed', '#dc2626', '#f97316', '#d97706', '#6b7280'];
 
   const datasets = risks.map((risk, i) => ({
     label: risk,
@@ -5164,6 +5352,67 @@ function renderHealthCCRiskChart() {
   });
 }
 
+function renderHealthRiskBreakdown(data) {
+  const tbody = document.getElementById('health-risk-breakdown-tbody');
+  if (!tbody) return;
+
+  const levels = ['Emergency', 'Critical', 'High Risk', 'At Risk', 'Watch', 'Healthy'];
+  const colors = { 'Emergency':'#7c3aed','Critical':'#dc2626','High Risk':'#f97316','At Risk':'#d97706','Watch':'#6b7280','Healthy':'#22c55e' };
+  const bgColors = { 'Emergency':'#f5f3ff','Critical':'#fef2f2','High Risk':'#fff7ed','At Risk':'#fffbeb','Watch':'#f9fafb','Healthy':'#f0fdf4' };
+
+  const totalCount = data.length;
+  const totalValue = data.reduce((s, d) => s + (d.price || 0), 0);
+
+  const rows = levels.map(level => {
+    const group = data.filter(d => d.risk === level);
+    const count = group.length;
+    const value = group.reduce((s, d) => s + (d.price || 0), 0);
+    return { level, count, value };
+  }).filter(r => r.count > 0); // hide levels with 0
+
+  const fmtVal = v => v >= 1000000 ? '฿' + (v/1000000).toFixed(2) + 'M' : '฿' + (v/1000).toFixed(0) + 'K';
+
+  tbody.innerHTML = rows.map(r => `
+    <tr style="border-bottom:1px solid #f8fafc;">
+      <td style="padding:9px 16px;">
+        <span style="display:inline-block; padding:3px 10px; border-radius:10px; font-size:11px; font-weight:700;
+          color:${colors[r.level]}; background:${bgColors[r.level]};">${r.level}</span>
+      </td>
+      <td style="padding:9px 16px; text-align:right; font-weight:700; color:#1f2937;">${r.count.toLocaleString()}</td>
+      <td style="padding:9px 16px; text-align:right; color:#6b7280;">${totalCount > 0 ? (r.count/totalCount*100).toFixed(1) : 0}%</td>
+      <td style="padding:9px 16px; text-align:right; font-weight:700; color:${colors[r.level]};">${fmtVal(r.value)}</td>
+      <td style="padding:9px 16px; text-align:right; color:#6b7280;">${totalValue > 0 ? (r.value/totalValue*100).toFixed(1) : 0}%</td>
+      <td style="padding:9px 16px; text-align:right; color:#6b7280;">${r.count > 0 ? fmtVal(Math.round(r.value/r.count)) : '-'}</td>
+    </tr>
+  `).join('') + `
+    <tr style="background:#f8fafc; font-weight:700; border-top:2px solid #e5e7eb;">
+      <td style="padding:9px 16px; color:#374151;">รวมทั้งหมด</td>
+      <td style="padding:9px 16px; text-align:right; color:#1f2937;">${totalCount.toLocaleString()}</td>
+      <td style="padding:9px 16px; text-align:right; color:#6b7280;">100%</td>
+      <td style="padding:9px 16px; text-align:right; color:#059669;">${fmtVal(totalValue)}</td>
+      <td style="padding:9px 16px; text-align:right; color:#6b7280;">100%</td>
+      <td style="padding:9px 16px; text-align:right; color:#6b7280;">${totalCount > 0 ? fmtVal(Math.round(totalValue/totalCount)) : '-'}</td>
+    </tr>
+  `;
+}
+
+function resetHealthFilters() {
+  // Clear all multi-select checkboxes
+  ['hms-risk','hms-cc','hms-ae','hms-grade','hms-usage','hms-branding','hms-happy'].forEach(function(id) {
+    document.querySelectorAll('#' + id + ' input[type=checkbox]').forEach(function(cb) { cb.checked = false; });
+    updateMSLabel(id);
+  });
+  // Clear text + number inputs
+  ['health-search','health-filter-price-min','health-filter-price-max'].forEach(function(id) {
+    var el = document.getElementById(id); if (el) el.value = '';
+  });
+  ['health-filter-last-cc'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  applyHealthFilters();
+}
+
 function applyHealthFilters() {
   const riskVals     = getHMS('hms-risk');
   const ccVals       = getHMS('hms-cc');
@@ -5172,9 +5421,14 @@ function applyHealthFilters() {
   const usageVals    = getHMS('hms-usage');
   const brandingVals = getHMS('hms-branding');
   const happyVals    = getHMS('hms-happy');
+  const lastCCFilter = (document.getElementById('health-filter-last-cc') || {}).value || '';
+  const priceMinEl = document.getElementById('health-filter-price-min');
+  const priceMaxEl = document.getElementById('health-filter-price-max');
+  const priceMin = priceMinEl && priceMinEl.value !== '' ? parseFloat(priceMinEl.value) : null;
+  const priceMax = priceMaxEl && priceMaxEl.value !== '' ? parseFloat(priceMaxEl.value) : null;
   const searchFilter = (document.getElementById('health-search') || {}).value ? document.getElementById('health-search').value.toLowerCase() : '';
 
-  const _riskOrder = { 'Critical': 0, 'High': 1, 'Medium': 2, 'Low': 3 };
+  const _riskOrder = { 'Emergency': 0, 'Critical': 1, 'High Risk': 2, 'At Risk': 3, 'Watch': 4, 'Healthy': 5 };
 
   healthFilteredData = healthData.filter(d => {
     if (riskVals.length && !riskVals.includes(d.risk)) return false;
@@ -5183,6 +5437,23 @@ function applyHealthFilters() {
     if (gradeVals.length && !gradeVals.includes(d.grade)) return false;
     if (brandingVals.length && !brandingVals.includes(d.branding_status)) return false;
     if (happyVals.length && !happyVals.includes(d.happy_flag || 'ยังไม่รู้')) return false;
+    if (priceMin !== null && (d.price || 0) < priceMin) return false;
+    if (priceMax !== null && (d.price || 0) > priceMax) return false;
+    if (lastCCFilter) {
+      const lastContact = d.last_fb_cc || d.last_call_cc || '';
+      if (lastCCFilter === 'none') {
+        if (lastContact) return false;
+      } else {
+        if (!lastContact) { if (lastCCFilter !== 'gt90' && lastCCFilter !== 'gt60' && lastCCFilter !== 'gt30') return false; }
+        else {
+          const days = Math.floor((new Date() - new Date(lastContact)) / 86400000);
+          if (lastCCFilter === 'gt90'  && !(days > 90))  return false;
+          if (lastCCFilter === 'gt60'  && !(days > 60))  return false;
+          if (lastCCFilter === 'gt30'  && !(days > 30))  return false;
+          if (lastCCFilter === 'lte30' && !(days <= 30)) return false;
+        }
+      }
+    }
     if (searchFilter && !d.company.toLowerCase().includes(searchFilter)) return false;
     if (usageVals.length) {
       const isUnlimited = d.job_quota === 99999 || d.job_quota === 0;
@@ -5204,9 +5475,9 @@ function applyHealthFilters() {
     var va, vb;
     const col = healthSortCol;
     if (col === 'risk') {
-      va = _riskOrder[a.risk] ?? 4;
-      vb = _riskOrder[b.risk] ?? 4;
-    } else if (['health_score','price','job_quota','job_usage','usage_pct','db1m','db3m','search_pct','yousay_score','avg_apply_direct','est_remain','avg_month_usage','kangpla_step'].includes(col)) {
+      va = _riskOrder[a.risk] ?? 6;
+      vb = _riskOrder[b.risk] ?? 6;
+    } else if (['health_score','risk_pts','price','job_quota','job_usage','usage_pct','db1m','db3m','search_pct','yousay_score','avg_apply_direct','est_remain','avg_month_usage','kangpla_step','bookmark_count'].includes(col)) {
       va = a[col] || 0; vb = b[col] || 0;
     } else {
       va = (a[col] || '').toString().toLowerCase();
@@ -5214,12 +5485,12 @@ function applyHealthFilters() {
     }
     if (va < vb) return -healthSortDir;
     if (va > vb) return  healthSortDir;
-    // secondary sort: risk asc, then score asc
+    // secondary sort: risk desc (Emergency first), then pts desc
     if (col !== 'risk') {
-      const rd = (_riskOrder[a.risk] ?? 4) - (_riskOrder[b.risk] ?? 4);
+      const rd = (_riskOrder[a.risk] ?? 6) - (_riskOrder[b.risk] ?? 6);
       if (rd !== 0) return rd;
     }
-    return a.health_score - b.health_score;
+    return (b.risk_pts || 0) - (a.risk_pts || 0);
   });
 
   healthCurrentPage = 1;
@@ -5227,6 +5498,21 @@ function applyHealthFilters() {
   renderHealthPagination();
   var hcEl = document.getElementById('health-export-count');
   if (hcEl) hcEl.textContent = '(' + healthFilteredData.length + ' รายการ)';
+
+  // Update filter summary bar
+  const totalAll = healthData.length;
+  const filteredCount = healthFilteredData.length;
+  const filteredValue = healthFilteredData.reduce((s, d) => s + (d.price || 0), 0);
+  const isFiltered = filteredCount !== totalAll;
+  const hfsCount = document.getElementById('hfs-count');
+  const hfsValue = document.getElementById('hfs-value');
+  const hfsTotal = document.getElementById('hfs-total');
+  const hfsReset = document.getElementById('hfs-reset-wrap');
+  if (hfsCount) hfsCount.textContent = filteredCount.toLocaleString() + ' รายการ';
+  if (hfsValue) hfsValue.textContent = '฿' + (filteredValue >= 1000000 ? (filteredValue/1000000).toFixed(2) + 'M' : (filteredValue/1000).toFixed(0) + 'K');
+  if (hfsTotal) hfsTotal.textContent = totalAll.toLocaleString() + ' รายการ';
+  if (hfsReset) hfsReset.style.display = isFiltered ? 'block' : 'none';
+  renderHealthRiskBreakdown(healthFilteredData);
 }
 
 function renderHealthTable() {
@@ -5239,8 +5525,18 @@ function renderHealthTable() {
   const pageData = healthFilteredData.slice(start, end);
 
   pageData.forEach((d, i) => {
-    const riskClass = 'risk-' + d.risk.toLowerCase();
-    const scoreColor = d.health_score >= 8 ? '#22c55e' : d.health_score >= 6 ? '#eab308' : d.health_score >= 4 ? '#f97316' : '#dc2626';
+    const riskClass = 'risk-' + (d.risk || 'healthy').toLowerCase().replace(/\s+/g, '-');
+    const scoreColorMap = { 'Emergency':'#7c3aed','Critical':'#dc2626','High Risk':'#f97316','At Risk':'#d97706','Watch':'#6b7280','Healthy':'#22c55e' };
+    const scoreColor = scoreColorMap[d.risk] || '#6b7280';
+    const riskFlagLines = (d.risk_flags && d.risk_flags.length)
+      ? d.risk_flags.map(f => '• ' + f).join('<br>')
+      : '';
+    const riskFlagsHtml = riskFlagLines
+      ? `<span class="risk-flag-wrap">
+           <span class="risk-badge ${riskClass}" style="cursor:default;">${d.risk}</span>
+           <span class="risk-flag-tip">${riskFlagLines}</span>
+         </span>`
+      : `<span class="risk-badge ${riskClass}">${d.risk}</span>`;
     const isUnlimited = d.job_quota === 99999;
     const usageColor = isUnlimited ? '#6b7280' : d.usage_pct === 0 ? '#ef4444' : d.usage_pct < 30 ? '#f97316' : d.usage_pct < 70 ? '#eab308' : '#22c55e';
 
@@ -5263,10 +5559,11 @@ function renderHealthTable() {
     const row = document.createElement('tr');
     row.innerHTML = `
       <td style="color:#9ca3af;">${start + i + 1}</td>
-      <td><span class="risk-badge ${riskClass}">${d.risk}</span></td>
+      <td>${riskFlagsHtml}</td>
       <td>
-        <span class="score-bar"><span class="score-fill" style="width:${d.health_score * 10}%; background:${scoreColor};"></span></span>
-        <span style="font-weight:600; font-size:12px; color:${scoreColor};">${d.health_score}/10</span>
+        <span class="score-bar"><span class="score-fill" style="width:${(d.health_score || 0) * 20}%; background:${scoreColor};"></span></span>
+        <span style="font-weight:600; font-size:12px; color:${scoreColor};">${d.health_score}/5</span>
+        <span style="font-size:10px; color:#9ca3af; margin-left:4px;">(${d.risk_pts || 0}pts)</span>
       </td>
       <td><a href="${d.link}" target="_blank" style="color:#0ea5e9; text-decoration:none; font-weight:500;">${d.company.length > 35 ? d.company.substring(0, 35) + '...' : d.company}</a></td>
       <td>${d.cc}</td>
@@ -5295,6 +5592,11 @@ function renderHealthTable() {
         d.hrsay_potential === 'received' ? '#22c55e' : d.hrsay_potential === 'interesting' ? '#f59e0b' : d.hrsay_potential === 'failed' ? '#ef4444' : '#9ca3af'
       }; font-weight:600;">${d.hrsay_potential || '-'}</td>
       <td style="text-align:center; font-size:12px;">${d.yousay_score > 0 ? '⭐' + d.yousay_score : '-'}</td>
+      <td style="text-align:center;">${(function(){
+        const bm = (typeof bookmarkMap !== 'undefined' && bookmarkMap[d.company]) ? bookmarkMap[d.company] : 0;
+        if (!bm) return '<span style="color:#d1d5db;">-</span>';
+        return '<span style="display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#dbeafe;color:#1d4ed8;">🔖 ' + bm + '</span>';
+      })()}</td>
       <td style="text-align:center;"><button class="fb-btn fb-btn-sm" data-src="health" data-link="${d.link || ''}">อัพเดต</button></td>
     `;
     row.setAttribute('data-link', d.link || '');
@@ -5341,12 +5643,14 @@ function exportHealthCSV() {
   var data = healthFilteredData;
   if (data.length === 0) { alert('ไม่มีข้อมูลให้ Export'); return; }
   var BOM = '\uFEFF';
-  var headers = ['#','Risk','Health Score','บริษัท','Link','CC','AE','Grade','มูลค่า','Pkg End','Est.Remain (เดือน)','Job Quota','Job Used','Usage%','Avg Mo.Usage','Post 1M','Post 3M','Search%','Avg Apply Direct','Step ก้างปลา','Happy Flag','Branding','HRSay Potential','Yousay','Pain Point'];
+  var headers = ['#','Risk','Risk Points','Risk Flags','Health Score (1-5)','บริษัท','Link','CC','AE','Grade','มูลค่า','Pkg End','Est.Remain (เดือน)','Job Quota','Job Used','Usage%','Avg Mo.Usage','Post 1M','Post 3M','Search%','Avg Apply Direct','Step ก้างปลา','Happy Flag','Branding','HRSay Potential','Yousay','Service Bookmark','Pain Point'];
   var csvRows = [headers.join(',')];
   data.forEach(function(d, i) {
     var row = [
       i + 1,
       d.risk || '',
+      d.risk_pts || 0,
+      '"' + ((d.risk_flags || []).join(', ')).replace(/"/g, '""') + '"',
       d.health_score || 0,
       '"' + (d.company || '').replace(/"/g, '""') + '"',
       d.link || '',
@@ -5369,6 +5673,7 @@ function exportHealthCSV() {
       d.branding_status || '',
       d.hrsay_potential || '',
       d.yousay_score > 0 ? d.yousay_score : '',
+      d.bookmark_count || 0,
       '"' + (d.pain_point || '').replace(/"/g, '""') + '"'
     ];
     csvRows.push(row.join(','));
