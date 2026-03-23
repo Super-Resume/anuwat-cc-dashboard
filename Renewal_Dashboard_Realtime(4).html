@@ -5519,7 +5519,12 @@ function renderHealthCCSummary(data) {
       <td style="padding:7px 12px; color:#374151;">รวม</td>
       <td style="padding:7px 12px; text-align:right;">${totalCount}</td>
       <td style="padding:7px 12px; text-align:right; color:#059669;">${fmtVal(totalValue)}</td>
-      <td colspan="6" style="padding:7px 12px; text-align:center; color:#9ca3af; font-size:11px;"></td>
+      <td style="padding:7px 12px; text-align:center; font-weight:700; color:#7c3aed;">${data.filter(d=>d.risk==='Emergency').length||'—'}</td>
+      <td style="padding:7px 12px; text-align:center; font-weight:700; color:#dc2626;">${data.filter(d=>d.risk==='Critical').length||'—'}</td>
+      <td style="padding:7px 12px; text-align:center; font-weight:700; color:#f97316;">${data.filter(d=>d.risk==='High Risk').length||'—'}</td>
+      <td style="padding:7px 12px; text-align:center; font-weight:700; color:#d97706;">${data.filter(d=>d.risk==='At Risk').length||'—'}</td>
+      <td style="padding:7px 12px; text-align:center; font-weight:700; color:#6b7280;">${data.filter(d=>d.risk==='Watch').length||'—'}</td>
+      <td style="padding:7px 12px; text-align:center; font-weight:700; color:#22c55e;">${data.filter(d=>d.risk==='Healthy').length||'—'}</td>
       <td style="padding:7px 12px; text-align:right; color:#6b7280;">${totalCount > 0 ? (data.reduce((s,d)=>s+(d.health_score||0),0)/totalCount).toFixed(1) : '—'}</td>
       <td style="padding:7px 12px;"></td>
     </tr>`;
