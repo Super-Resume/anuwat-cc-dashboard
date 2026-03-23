@@ -5347,6 +5347,7 @@ function renderHealthRiskDonut() {
   healthData.forEach(d => { if (counts[d.risk] !== undefined) counts[d.risk]++; });
 
   healthCharts.riskDonut = new Chart(ctx, {
+    plugins: [ChartDataLabels],
     type: 'doughnut',
     data: {
       labels: levels,
@@ -5363,7 +5364,16 @@ function renderHealthRiskDonut() {
         tooltip: { callbacks: { label: function(ctx) {
           const total = ctx.dataset.data.reduce((a,b) => a+b, 0);
           return ctx.label + ': ' + ctx.parsed + ' (' + ((ctx.parsed/total)*100).toFixed(1) + '%)';
-        }}}
+        }}},
+        datalabels: {
+          color: '#fff',
+          font: { family: 'Sarabun', size: 11, weight: '700' },
+          formatter: function(value, ctx) {
+            if (value === 0) return '';
+            const total = ctx.dataset.data.reduce((a,b) => a+b, 0);
+            return value + '\n(' + (value/total*100).toFixed(1) + '%)';
+          }
+        }
       }
     }
   });
@@ -5385,6 +5395,7 @@ function renderHealthScoreHistogram() {
   const colors = ['#22c55e','#6b7280','#d97706','#f97316','#dc2626','#7c3aed'];
 
   healthCharts.histogram = new Chart(ctx, {
+    plugins: [ChartDataLabels],
     type: 'bar',
     data: {
       labels: labels,
@@ -5392,11 +5403,19 @@ function renderHealthScoreHistogram() {
     },
     options: {
       responsive: true,
-      plugins: { legend: { display: false } },
+      plugins: {
+        legend: { display: false },
+        datalabels: {
+          anchor: 'end', align: 'end',
+          color: '#374151', font: { family: 'Sarabun', size: 11, weight: '700' },
+          formatter: v => v > 0 ? v : ''
+        }
+      },
       scales: {
         x: { grid: { display: false }, ticks: { font: { family: 'Sarabun', size: 11 } } },
         y: { ticks: { font: { family: 'Sarabun' } }, title: { display: true, text: 'จำนวนลูกค้า', font: { family: 'Sarabun', size: 12 } } }
-      }
+      },
+      layout: { padding: { top: 20 } }
     }
   });
 }
@@ -5419,6 +5438,7 @@ function renderHealthUsageChart() {
   });
 
   healthCharts.usage = new Chart(ctx, {
+    plugins: [ChartDataLabels],
     type: 'bar',
     data: {
       labels: Object.keys(groups),
@@ -5426,11 +5446,19 @@ function renderHealthUsageChart() {
     },
     options: {
       responsive: true,
-      plugins: { legend: { display: false } },
+      plugins: {
+        legend: { display: false },
+        datalabels: {
+          anchor: 'end', align: 'end',
+          color: '#374151', font: { family: 'Sarabun', size: 11, weight: '700' },
+          formatter: v => v > 0 ? v : ''
+        }
+      },
       scales: {
         x: { grid: { display: false }, ticks: { font: { family: 'Sarabun', size: 11 } } },
         y: { ticks: { font: { family: 'Sarabun' } }, title: { display: true, text: 'จำนวนลูกค้า', font: { family: 'Sarabun', size: 12 } } }
-      }
+      },
+      layout: { padding: { top: 20 } }
     }
   });
 }
@@ -5451,11 +5479,19 @@ function renderHealthCCRiskChart() {
   }));
 
   healthCharts.ccRisk = new Chart(ctx, {
+    plugins: [ChartDataLabels],
     type: 'bar',
     data: { labels: ccNames, datasets: datasets },
     options: {
       responsive: true,
-      plugins: { legend: { position: 'bottom', labels: { font: { family: 'Sarabun', size: 12 }, padding: 12 } } },
+      plugins: {
+        legend: { position: 'bottom', labels: { font: { family: 'Sarabun', size: 12 }, padding: 12 } },
+        datalabels: {
+          anchor: 'center', align: 'center',
+          color: '#fff', font: { family: 'Sarabun', size: 10, weight: '700' },
+          formatter: v => v > 0 ? v : ''
+        }
+      },
       scales: {
         x: { stacked: true, grid: { display: false }, ticks: { font: { family: 'Sarabun', size: 12, weight: '600' } } },
         y: { stacked: true, ticks: { font: { family: 'Sarabun' } } }
@@ -5903,6 +5939,7 @@ function renderBrandingStatusDonut() {
   healthData.forEach(d => counts[d.branding_status]++);
 
   new Chart(ctx, {
+    plugins: [ChartDataLabels],
     type: 'doughnut',
     data: {
       labels: ['Premium (Gold/Platinum)', 'Active (Silver/Basic)', 'Free Only', 'ไม่มี Branding'],
@@ -5919,7 +5956,16 @@ function renderBrandingStatusDonut() {
         tooltip: { callbacks: { label: function(ctx) {
           const total = ctx.dataset.data.reduce((a,b) => a+b, 0);
           return ctx.label + ': ' + ctx.parsed + ' (' + ((ctx.parsed/total)*100).toFixed(1) + '%)';
-        }}}
+        }}},
+        datalabels: {
+          color: '#fff',
+          font: { family: 'Sarabun', size: 11, weight: '700' },
+          formatter: function(value, ctx) {
+            if (value === 0) return '';
+            const total = ctx.dataset.data.reduce((a,b) => a+b, 0);
+            return value + '\n(' + (value/total*100).toFixed(1) + '%)';
+          }
+        }
       }
     }
   });
@@ -5943,6 +5989,7 @@ function renderHRSayPipelineChart() {
   const bgColors = labels.map(k => colors[order.indexOf(k)]);
 
   new Chart(ctx, {
+    plugins: [ChartDataLabels],
     type: 'bar',
     data: {
       labels: labels,
@@ -5950,11 +5997,19 @@ function renderHRSayPipelineChart() {
     },
     options: {
       responsive: true, maintainAspectRatio: false, indexAxis: 'y',
-      plugins: { legend: { display: false } },
+      plugins: {
+        legend: { display: false },
+        datalabels: {
+          anchor: 'end', align: 'right',
+          color: '#374151', font: { family: 'Sarabun', size: 11, weight: '700' },
+          formatter: v => v > 0 ? v : ''
+        }
+      },
       scales: {
         x: { ticks: { font: { family: 'Sarabun' } }, title: { display: true, text: 'จำนวนเจ้า', font: { family: 'Sarabun', size: 12 } } },
         y: { grid: { display: false }, ticks: { font: { family: 'Sarabun', size: 11 } } }
-      }
+      },
+      layout: { padding: { right: 30 } }
     }
   });
 }
