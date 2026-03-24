@@ -4149,8 +4149,8 @@ function renderAETable(data) {
         current_value: filteredData.reduce((sum, d) => sum + d.current_value, 0),
         new_com: filteredData.reduce((sum, d) => sum + (d.new_com || 0), 0),
         new_value: filteredData.reduce((sum, d) => sum + (d.new_value || 0), 0),
-        total_com: filteredData.reduce((sum, d) => sum + d.total_com, 0),
-        total_value: filteredData.reduce((sum, d) => sum + d.total_value, 0)
+        total_com: filteredData.reduce((sum, d) => sum + (d.new_com || 0) + d.current_com, 0),
+        total_value: filteredData.reduce((sum, d) => sum + (d.new_value || 0) + d.current_value, 0)
     };
 
     let html = `
@@ -4179,8 +4179,8 @@ function renderAETable(data) {
                 <td>${formatCurrency(row.current_value)}</td>
                 <td style="color:${(row.new_com||0)>0?'#2563eb':'#9ca3af'};">${row.new_com || 0}</td>
                 <td style="color:${(row.new_value||0)>0?'#2563eb':'#9ca3af'};">${(row.new_value||0)>0?formatCurrency(row.new_value):0}</td>
-                <td>${row.total_com}</td>
-                <td>${formatCurrency(row.total_value)}</td>
+                <td>${(row.new_com || 0) + row.current_com}</td>
+                <td>${formatCurrency((row.new_value || 0) + row.current_value)}</td>
             </tr>
         `;
     });
