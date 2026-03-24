@@ -4147,6 +4147,8 @@ function renderAETable(data) {
     const teamTotals = {
         current_com: filteredData.reduce((sum, d) => sum + d.current_com, 0),
         current_value: filteredData.reduce((sum, d) => sum + d.current_value, 0),
+        new_com: filteredData.reduce((sum, d) => sum + (d.new_com || 0), 0),
+        new_value: filteredData.reduce((sum, d) => sum + (d.new_value || 0), 0),
         total_com: filteredData.reduce((sum, d) => sum + d.total_com, 0),
         total_value: filteredData.reduce((sum, d) => sum + d.total_value, 0)
     };
@@ -4159,6 +4161,8 @@ function renderAETable(data) {
                     <th>AE</th>
                     <th>จำนวนเจ้า(Current)</th>
                     <th>มูลค่า Current</th>
+                    <th>จำนวนเจ้า(New)</th>
+                    <th>มูลค่า New</th>
                     <th>จำนวน Total</th>
                     <th>มูลค่า Total</th>
                 </tr>
@@ -4173,6 +4177,8 @@ function renderAETable(data) {
                 <td>${row.ae}</td>
                 <td>${row.current_com}</td>
                 <td>${formatCurrency(row.current_value)}</td>
+                <td style="color:${(row.new_com||0)>0?'#2563eb':'#9ca3af'};">${row.new_com || 0}</td>
+                <td style="color:${(row.new_value||0)>0?'#2563eb':'#9ca3af'};">${(row.new_value||0)>0?formatCurrency(row.new_value):0}</td>
                 <td>${row.total_com}</td>
                 <td>${formatCurrency(row.total_value)}</td>
             </tr>
@@ -4186,6 +4192,8 @@ function renderAETable(data) {
             <td><strong>ทีมรวม</strong></td>
             <td><strong>${teamTotals.current_com}</strong></td>
             <td><strong>${formatCurrency(teamTotals.current_value)}</strong></td>
+            <td><strong style="color:#2563eb;">${teamTotals.new_com}</strong></td>
+            <td><strong style="color:#2563eb;">${formatCurrency(teamTotals.new_value)}</strong></td>
             <td><strong>${teamTotals.total_com}</strong></td>
             <td><strong>${formatCurrency(teamTotals.total_value)}</strong></td>
         </tr>
