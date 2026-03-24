@@ -865,6 +865,7 @@
         <button class="tab-btn" onclick="switchTab(8, this)">📊 Overview Performance</button>
         <button class="tab-btn" onclick="switchTab(9, this)">🚨 Urgent Cases</button>
         <button class="tab-btn" onclick="switchTab(10, this)">📦 Customer Breakdown</button>
+        <button class="tab-btn" onclick="switchTab(11, this)">📅 SSD Pipeline</button>
     <button onclick="switchTab(7, this)" style="background:#059669; color:white; border-bottom-color:#059669;">📋 Activity Log</button>
     </div>
 
@@ -2564,6 +2565,164 @@
       <div id="uc-body"></div>
     </div>
 
+    <!-- TAB 11: SSD Pipeline -->
+    <div id="tab-11" class="tab-content" style="display:none; padding:24px; background:#f7f8fa; font-family:'Sarabun',sans-serif;">
+
+      <!-- Header -->
+      <div style="margin-bottom:20px;">
+        <div style="font-size:22px; font-weight:900; color:#111827;">📅 SSD Pipeline Forecast</div>
+        <div style="font-size:13px; color:#6b7280; margin-top:4px;">
+          SSD = เจ้าที่หมดอายุใน ±2 เดือนของเดือนเป้าหมาย <b>หรือ</b> ใช้ Job ≥ 70% — แสดง 6 เดือนข้างหน้า
+        </div>
+      </div>
+
+      <!-- Month Selector -->
+      <div id="ssd-month-bar" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:24px;"></div>
+
+      <!-- KPI Summary Cards -->
+      <div id="ssd-kpi-row" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:16px; margin-bottom:24px;"></div>
+
+      <!-- CC Breakdown -->
+      <div id="ssd-cc-row" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin-bottom:28px;"></div>
+
+      <!-- Risk Distribution Bar -->
+      <div id="ssd-risk-bar" style="background:white; border-radius:10px; padding:14px 18px; margin-bottom:16px; box-shadow:0 1px 4px rgba(0,0,0,0.07);"></div>
+
+      <!-- Filter Bar -->
+      <div style="background:white; border-radius:10px; padding:14px 18px; margin-bottom:14px; box-shadow:0 1px 4px rgba(0,0,0,0.07);">
+        <div style="font-size:12px; font-weight:700; color:#374151; margin-bottom:10px;">🔍 Filter</div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+          <div style="display:flex;flex-direction:column;gap:3px;">
+            <label style="font-size:11px;color:#6b7280;font-weight:600;">CC</label>
+            <select id="ssd-f-cc" onchange="window._ssdApplyFilters()" style="padding:5px 8px;border:1px solid #d1d5db;border-radius:6px;font-size:12px;font-family:'Sarabun',sans-serif;min-width:100px;"><option value="">ทั้งหมด</option></select>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:3px;">
+            <label style="font-size:11px;color:#6b7280;font-weight:600;">AE</label>
+            <select id="ssd-f-ae" onchange="window._ssdApplyFilters()" style="padding:5px 8px;border:1px solid #d1d5db;border-radius:6px;font-size:12px;font-family:'Sarabun',sans-serif;min-width:100px;"><option value="">ทั้งหมด</option></select>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:3px;">
+            <label style="font-size:11px;color:#6b7280;font-weight:600;">Grade</label>
+            <select id="ssd-f-grade" onchange="window._ssdApplyFilters()" style="padding:5px 8px;border:1px solid #d1d5db;border-radius:6px;font-size:12px;font-family:'Sarabun',sans-serif;min-width:80px;">
+              <option value="">ทั้งหมด</option>
+              <option value="A">A</option>
+              <option value="B">B</option>
+              <option value="C">C</option>
+              <option value="D">D</option>
+            </select>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:3px;">
+            <label style="font-size:11px;color:#6b7280;font-weight:600;">Price</label>
+            <select id="ssd-f-price" onchange="window._ssdApplyFilters()" style="padding:5px 8px;border:1px solid #d1d5db;border-radius:6px;font-size:12px;font-family:'Sarabun',sans-serif;min-width:110px;">
+              <option value="">ทั้งหมด</option>
+              <option value="300k+">≥ 300K</option>
+              <option value="100k-299k">100K – 299K</option>
+              <option value="50k-99k">50K – 99K</option>
+              <option value="lt50k">&lt; 50K</option>
+            </select>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:3px;">
+            <label style="font-size:11px;color:#6b7280;font-weight:600;">Expire Month</label>
+            <select id="ssd-f-expire" onchange="window._ssdApplyFilters()" style="padding:5px 8px;border:1px solid #d1d5db;border-radius:6px;font-size:12px;font-family:'Sarabun',sans-serif;min-width:110px;"><option value="">ทั้งหมด</option></select>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:3px;">
+            <label style="font-size:11px;color:#6b7280;font-weight:600;">Job %</label>
+            <select id="ssd-f-job" onchange="window._ssdApplyFilters()" style="padding:5px 8px;border:1px solid #d1d5db;border-radius:6px;font-size:12px;font-family:'Sarabun',sans-serif;min-width:110px;">
+              <option value="">ทั้งหมด</option>
+              <option value="0">0%</option>
+              <option value="lt30">1–29%</option>
+              <option value="30-69">30–69%</option>
+              <option value="70+">≥ 70%</option>
+              <option value="unlim">Unlimited (∞)</option>
+            </select>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:3px;">
+            <label style="font-size:11px;color:#6b7280;font-weight:600;">SSD Type</label>
+            <select id="ssd-f-type" onchange="window._ssdApplyFilters()" style="padding:5px 8px;border:1px solid #d1d5db;border-radius:6px;font-size:12px;font-family:'Sarabun',sans-serif;min-width:110px;">
+              <option value="">ทั้งหมด</option>
+              <option value="expire">📆 Expire</option>
+              <option value="job">⚡ Job≥70%</option>
+              <option value="both">🔗 Both</option>
+            </select>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:3px;">
+            <label style="font-size:11px;color:#6b7280;font-weight:600;">Happy Flag</label>
+            <select id="ssd-f-happy" onchange="window._ssdApplyFilters()" style="padding:5px 8px;border:1px solid #d1d5db;border-radius:6px;font-size:12px;font-family:'Sarabun',sans-serif;min-width:120px;">
+              <option value="">ทั้งหมด</option>
+              <option value="Happy ต่อแน่">😊 Happy ต่อแน่</option>
+              <option value="50/50">😐 50/50</option>
+              <option value="ไม่ Happy">😟 ไม่ Happy</option>
+              <option value="ยังไม่รู้">❓ ยังไม่รู้</option>
+            </select>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:3px;">
+            <label style="font-size:11px;color:#6b7280;font-weight:600;">Risk Level</label>
+            <select id="ssd-f-risk" onchange="window._ssdApplyFilters()" style="padding:5px 8px;border:1px solid #d1d5db;border-radius:6px;font-size:12px;font-family:'Sarabun',sans-serif;min-width:120px;">
+              <option value="">ทั้งหมด</option>
+              <option value="Emergency">🔴 Emergency</option>
+              <option value="Critical">🚨 Critical</option>
+              <option value="High Risk">⚠️ High Risk</option>
+              <option value="At Risk">🟡 At Risk</option>
+              <option value="Watch">👀 Watch</option>
+              <option value="Healthy">✅ Healthy</option>
+            </select>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:3px;justify-content:flex-end;">
+            <label style="font-size:11px;color:transparent;">_</label>
+            <button onclick="window._ssdResetFilters()" style="padding:5px 14px;background:#f3f4f6;border:1px solid #d1d5db;border-radius:6px;font-size:12px;font-family:'Sarabun',sans-serif;cursor:pointer;font-weight:600;color:#374151;">↺ Reset</button>
+          </div>
+        </div>
+        <div id="ssd-filter-count" style="margin-top:10px;"></div>
+      </div>
+
+      <!-- CC × Risk Summary Table -->
+      <div id="ssd-summary-table" style="margin-bottom:16px;"></div>
+
+      <!-- SSD Type Legend -->
+      <div style="display:flex; gap:16px; margin-bottom:12px; font-size:12px; align-items:center; flex-wrap:wrap;">
+        <span style="background:#dbeafe; color:#1e40af; padding:3px 10px; border-radius:12px; font-weight:700;">📆 Expire Window</span>
+        <span style="background:#fef3c7; color:#92400e; padding:3px 10px; border-radius:12px; font-weight:700;">⚡ Job ≥70%</span>
+        <span style="background:#dcfce7; color:#166534; padding:3px 10px; border-radius:12px; font-weight:700;">🔗 Both</span>
+        <span style="color:#6b7280; margin-left:auto;">* เฉพาะ renewal_status = NONE | เรียงตาม Risk สูง→ต่ำ | hover badge เพื่อดู Risk Flags</span>
+      </div>
+
+      <!-- Customer Table -->
+      <div style="overflow-x:auto; background:white; border-radius:10px; box-shadow:0 1px 4px rgba(0,0,0,0.08);">
+        <table id="ssd-table" style="border-collapse:collapse; font-size:13px; min-width:1400px; width:100%;">
+          <colgroup>
+            <col style="width:40px;">       <!-- # -->
+            <col style="width:260px;">      <!-- Company -->
+            <col style="width:100px;">      <!-- CC -->
+            <col style="width:100px;">      <!-- AE -->
+            <col style="width:70px;">       <!-- Grade -->
+            <col style="width:110px;">      <!-- Price -->
+            <col style="width:110px;">      <!-- Expire Month -->
+            <col style="width:70px;">       <!-- Job % -->
+            <col style="width:110px;">      <!-- SSD Type -->
+            <col style="width:130px;">      <!-- Happy Flag -->
+            <col style="width:130px;">      <!-- Risk Level -->
+          </colgroup>
+          <thead>
+            <tr style="background:#1a3a5f; color:white;">
+              <th style="padding:10px 12px; text-align:left; white-space:nowrap;">#</th>
+              <th style="padding:10px 12px; text-align:left; white-space:nowrap;">Company</th>
+              <th style="padding:10px 12px; text-align:center; white-space:nowrap;">CC</th>
+              <th style="padding:10px 12px; text-align:center; white-space:nowrap;">AE</th>
+              <th style="padding:10px 12px; text-align:center; white-space:nowrap;">Grade</th>
+              <th style="padding:10px 12px; text-align:right; white-space:nowrap;">Price (฿)</th>
+              <th style="padding:10px 12px; text-align:center; white-space:nowrap;">Expire Month</th>
+              <th style="padding:10px 12px; text-align:center; white-space:nowrap;">Job %</th>
+              <th style="padding:10px 12px; text-align:center; white-space:nowrap;">SSD Type</th>
+              <th style="padding:10px 12px; text-align:center; white-space:nowrap;">Happy Flag</th>
+              <th style="padding:10px 12px; text-align:center; white-space:nowrap;">Risk Level</th>
+            </tr>
+          </thead>
+          <tbody id="ssd-tbody"></tbody>
+        </table>
+      </div>
+      <div id="ssd-empty" style="display:none; text-align:center; padding:40px; color:#9ca3af; font-size:15px;">ไม่มีข้อมูล SSD สำหรับเดือนนี้</div>
+
+    </div>
+
     <!-- TAB 10: Customer Breakdown -->
     <div id="tab-10" class="tab-content" style="display:none; padding:20px; background:#f7f8fa; font-family:'Sarabun',sans-serif;">
       <div style="margin-bottom:20px;">
@@ -2803,6 +2962,7 @@
             if (tabNum === 8 && !window._ovBuilt) buildOverviewTables();
             if (tabNum === 9) buildUrgentCases();
             if (tabNum === 10) buildCustomerBreakdown();
+            if (tabNum === 11) buildSSDPipeline();
         }
 
         // Stub functions removed - real implementations below
@@ -9909,6 +10069,537 @@ function buildRevenueRisk() {
              + '</div>';
     }).join('');
 }
+
+// ============================================================
+//  SSD PIPELINE TAB (Tab 11)
+// ============================================================
+(function() {
+
+  var SSD_MONTHS_AHEAD = 6;
+  var _ssdSelectedMonth = null;
+  var _ssdAllRows = [];   // full unfiltered rows for the selected month
+  var _ssdHMap   = {};    // health map for the selected month
+
+  // Risk config: label → { bg, color, emoji }
+  var RISK_CFG = {
+    'Emergency': { bg:'#ede9fe', color:'#7c3aed', emoji:'🔴' },
+    'Critical':  { bg:'#fee2e2', color:'#dc2626', emoji:'🚨' },
+    'High Risk': { bg:'#ffedd5', color:'#ea580c', emoji:'⚠️' },
+    'At Risk':   { bg:'#fef3c7', color:'#d97706', emoji:'🟡' },
+    'Watch':     { bg:'#f3f4f6', color:'#6b7280', emoji:'👀' },
+    'Healthy':   { bg:'#dcfce7', color:'#16a34a', emoji:'✅' },
+  };
+  var RISK_ORDER = { 'Emergency':5, 'Critical':4, 'High Risk':3, 'At Risk':2, 'Watch':1, 'Healthy':0 };
+
+  // Build healthData lookup map (link → risk)
+  function buildHealthMap() {
+    var map = {};
+    if (typeof healthData === 'undefined') return map;
+    healthData.forEach(function(h) {
+      if (!h.link) return;
+      var ws = (typeof calcHealthWeightedScore === 'function')
+        ? calcHealthWeightedScore(h)
+        : { risk: 'Watch', risk_flags: [] };
+      // Store risk + job data (used as fallback when Tab 1 hasn't enriched ccData yet)
+      map[h.link] = {
+        risk:      ws.risk,
+        flags:     ws.risk_flags || [],
+        job_quota: h.job_quota  || 0,
+        job_usage: h.job_usage  || 0,
+        usage_pct: h.usage_pct  || 0,
+      };
+    });
+    return map;
+  }
+
+  // Get effective job_quota / job_usage for a ccData row
+  // (Tab 1 enriches ccData with health data — if not yet loaded, fall back to hMap)
+  function jobStats(r, hMap) {
+    var quota = (r.job_quota != null && r.job_quota > 0) ? r.job_quota
+              : ((hMap[r.link] || {}).job_quota || 0);
+    var usage = (r.job_usage != null && r.job_usage > 0) ? r.job_usage
+              : ((hMap[r.link] || {}).job_usage || 0);
+    return { quota: quota, usage: usage };
+  }
+
+  function ssdMonthList() {
+    var list = [];
+    var d = new Date(TODAY.getFullYear(), TODAY.getMonth() + 1, 1);
+    for (var i = 0; i < SSD_MONTHS_AHEAD; i++) {
+      var y = d.getFullYear();
+      var m = String(d.getMonth() + 1).padStart(2, '0');
+      list.push(y + '-' + m);
+      d.setMonth(d.getMonth() + 1);
+    }
+    return list;
+  }
+
+  function fmtMonthLabel(ym) {
+    var parts = ym.split('-');
+    var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    return months[parseInt(parts[1]) - 1] + ' ' + parts[0];
+  }
+
+  function addMonths(ym, n) {
+    var p = ym.split('-');
+    var d = new Date(parseInt(p[0]), parseInt(p[1]) - 1 + n, 1);
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+  }
+
+  function fmtVal(v) {
+    if (v >= 1000000) return '฿' + (v / 1000000).toFixed(2) + 'M';
+    if (v >= 1000)    return '฿' + (v / 1000).toFixed(0) + 'K';
+    return '฿' + v;
+  }
+
+  function getSSDRows(targetMonth, hMap) {
+    if (typeof ccData === 'undefined') return [];
+    hMap = hMap || {};
+    var lo = addMonths(targetMonth, -2);
+    var hi = addMonths(targetMonth, +2);
+    return ccData.filter(function(r) {
+      if (r.renewal_status === 'RENEWED') return false;
+      var inExpireWindow = r.expire_month && r.expire_month >= lo && r.expire_month <= hi;
+      var js    = jobStats(r, hMap);
+      var jobPct = (js.quota > 0 && js.quota !== 99999) ? (js.usage / js.quota * 100) : 0;
+      return inExpireWindow || jobPct >= 70;
+    });
+  }
+
+  function ssdType(r, targetMonth, hMap) {
+    hMap = hMap || {};
+    var lo = addMonths(targetMonth, -2);
+    var hi = addMonths(targetMonth, +2);
+    var inExpire = r.expire_month && r.expire_month >= lo && r.expire_month <= hi;
+    var js    = jobStats(r, hMap);
+    var jobPct = (js.quota > 0 && js.quota !== 99999) ? (js.usage / js.quota * 100) : 0;
+    if (inExpire && jobPct >= 70) return 'both';
+    if (jobPct >= 70) return 'job';
+    return 'expire';
+  }
+
+  function renderSSDMonthBar(months, activeMonth) {
+    var bar = document.getElementById('ssd-month-bar');
+    if (!bar) return;
+    bar.innerHTML = months.map(function(m) {
+      var active = m === activeMonth
+        ? 'background:#1a3a5f;color:white;border-color:#1a3a5f;font-weight:700;'
+        : 'background:white;color:#374151;border-color:#d1d5db;';
+      return '<button onclick="window._ssdSelectMonth(\'' + m + '\')" style="padding:8px 18px;border:2px solid;border-radius:20px;cursor:pointer;font-family:\'Sarabun\',sans-serif;font-size:14px;transition:all .2s;' + active + '">'
+           + fmtMonthLabel(m) + '</button>';
+    }).join('');
+  }
+
+  function renderSSDKPI(rows, targetMonth, hMap) {
+    var el = document.getElementById('ssd-kpi-row');
+    if (!el) return;
+    var totalVal   = rows.reduce(function(s, r){ return s + (r.price || 0); }, 0);
+    var expireRows = rows.filter(function(r){ return ssdType(r, targetMonth, hMap) !== 'job'; });
+    var jobRows    = rows.filter(function(r){ return ssdType(r, targetMonth, hMap) !== 'expire'; });
+
+    // Risk distribution
+    var riskCount = { Emergency:0, Critical:0, 'High Risk':0, 'At Risk':0, Watch:0, Healthy:0 };
+    rows.forEach(function(r) {
+      var risk = (hMap[r.link] || {}).risk || 'Watch';
+      if (riskCount[risk] !== undefined) riskCount[risk]++;
+    });
+    var highRiskTotal = riskCount['Emergency'] + riskCount['Critical'] + riskCount['High Risk'];
+
+    var kpiCards = [
+      { label:'เจ้าที่ใน SSD',       val: rows.length,       unit:'ราย', bg:'#eff6ff', bdr:'#bfdbfe', col:'#1e40af', emoji:'👥' },
+      { label:'มูลค่ารวม',           val: fmtVal(totalVal),  unit:'',    bg:'#f0fdf4', bdr:'#bbf7d0', col:'#166534', emoji:'💰' },
+      { label:'Expire Window (±2m)', val: expireRows.length, unit:'ราย', bg:'#dbeafe', bdr:'#93c5fd', col:'#1d4ed8', emoji:'📆' },
+      { label:'Job ≥ 70%',          val: jobRows.length,    unit:'ราย', bg:'#fef3c7', bdr:'#fcd34d', col:'#92400e', emoji:'⚡' },
+      { label:'Risk สูง (Crit+)',   val: highRiskTotal,     unit:'ราย', bg:'#fff1f2', bdr:'#fecaca', col:'#dc2626', emoji:'🚨' },
+    ];
+    el.innerHTML = kpiCards.map(function(c) {
+      return '<div style="background:' + c.bg + ';border:1.5px solid ' + c.bdr + ';border-radius:12px;padding:18px 20px;box-shadow:0 2px 6px rgba(0,0,0,.06);">'
+           + '<div style="font-size:12px;font-weight:700;color:' + c.col + ';margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px;">' + c.emoji + ' ' + c.label + '</div>'
+           + '<div style="font-size:28px;font-weight:800;color:' + c.col + ';">' + c.val + ' <span style="font-size:14px;font-weight:500;">' + c.unit + '</span></div>'
+           + '</div>';
+    }).join('');
+
+    // Risk breakdown bar
+    var riskBar = document.getElementById('ssd-risk-bar');
+    if (riskBar && rows.length > 0) {
+      var riskOrder = ['Emergency','Critical','High Risk','At Risk','Watch','Healthy'];
+      var riskBadges = riskOrder.map(function(lv) {
+        if (!riskCount[lv]) return '';
+        var cfg = RISK_CFG[lv] || { bg:'#f3f4f6', color:'#6b7280', emoji:'•' };
+        return '<span style="background:' + cfg.bg + ';color:' + cfg.color + ';padding:4px 12px;border-radius:12px;font-size:12px;font-weight:700;border:1px solid ' + cfg.color + '33;">'
+             + cfg.emoji + ' ' + lv + ' <b>' + riskCount[lv] + '</b></span>';
+      }).join('');
+      riskBar.innerHTML = '<div style="font-size:12px;font-weight:700;color:#374151;margin-bottom:8px;">Risk Distribution ของ SSD เดือนนี้</div>'
+                        + '<div style="display:flex;gap:8px;flex-wrap:wrap;">' + riskBadges + '</div>';
+    }
+  }
+
+  function renderSSDCC(rows, hMap) {
+    var el = document.getElementById('ssd-cc-row');
+    if (!el) return;
+    var ccMap = {};
+    rows.forEach(function(r) {
+      var cc = r.cc || 'Unknown';
+      if (!ccMap[cc]) ccMap[cc] = { count:0, value:0, emergency:0, critical:0, highRisk:0 };
+      ccMap[cc].count++;
+      ccMap[cc].value += (r.price || 0);
+      var risk = (hMap[r.link] || {}).risk || 'Watch';
+      if (risk === 'Emergency') ccMap[cc].emergency++;
+      else if (risk === 'Critical') ccMap[cc].critical++;
+      else if (risk === 'High Risk') ccMap[cc].highRisk++;
+    });
+    var ccs = Object.keys(ccMap).sort();
+    if (!ccs.length) { el.innerHTML = ''; return; }
+    var palette = ['#dbeafe','#fef3c7','#dcfce7','#fce7f3','#ede9fe','#ffedd5'];
+    var borderP = ['#93c5fd','#fcd34d','#86efac','#f9a8d4','#c4b5fd','#fdba74'];
+    var colP    = ['#1e40af','#92400e','#166534','#9d174d','#5b21b6','#9a3412'];
+    el.innerHTML = '<div style="font-size:14px;font-weight:700;color:#374151;margin-bottom:8px;grid-column:1/-1;">แยกตาม CC</div>'
+      + ccs.map(function(cc, i) {
+        var idx = i % palette.length;
+        var danger = ccMap[cc].emergency + ccMap[cc].critical + ccMap[cc].highRisk;
+        var dangerBadge = danger > 0
+          ? '<div style="margin-top:6px;font-size:11px;color:#dc2626;font-weight:700;">🚨 Risk สูง ' + danger + ' ราย</div>'
+          : '<div style="margin-top:6px;font-size:11px;color:#16a34a;font-weight:600;">✅ ไม่มี High Risk</div>';
+        return '<div style="background:' + palette[idx] + ';border:1.5px solid ' + borderP[idx] + ';border-radius:12px;padding:16px 18px;box-shadow:0 2px 4px rgba(0,0,0,.05);">'
+             + '<div style="font-size:13px;font-weight:800;color:' + colP[idx] + ';margin-bottom:8px;">👤 ' + cc + '</div>'
+             + '<div style="font-size:22px;font-weight:800;color:' + colP[idx] + ';">' + ccMap[cc].count + ' <span style="font-size:12px;font-weight:500;">ราย</span></div>'
+             + '<div style="font-size:12px;color:#6b7280;margin-top:4px;">' + fmtVal(ccMap[cc].value) + '</div>'
+             + dangerBadge
+             + '</div>';
+      }).join('');
+  }
+
+  function renderSSDTable(rows, targetMonth, hMap) {
+    var tbody = document.getElementById('ssd-tbody');
+    var empty = document.getElementById('ssd-empty');
+    var tbl   = document.getElementById('ssd-table');
+    if (!tbody) return;
+    if (!rows.length) {
+      tbody.innerHTML = '';
+      if (tbl)   tbl.style.display   = 'none';
+      if (empty) empty.style.display = 'block';
+      return;
+    }
+    if (tbl)   tbl.style.display   = 'table';
+    if (empty) empty.style.display = 'none';
+
+    // Sort by risk desc then price desc
+    var sorted = rows.slice().sort(function(a, b) {
+      var ra = (hMap[a.link] || {}).risk || 'Watch';
+      var rb = (hMap[b.link] || {}).risk || 'Watch';
+      var rd = (RISK_ORDER[rb] || 0) - (RISK_ORDER[ra] || 0);
+      return rd !== 0 ? rd : (b.price || 0) - (a.price || 0);
+    });
+
+    tbody.innerHTML = sorted.map(function(r, i) {
+      var js       = jobStats(r, hMap);   // use hMap fallback if Tab1 not yet loaded
+      var jobQuota = js.quota;
+      var jobUsage = js.usage;
+      var jobPct   = (jobQuota > 0 && jobQuota !== 99999) ? (jobUsage / jobQuota * 100).toFixed(0) : '-';
+      var isUnlim  = jobQuota === 99999;
+      var jobStr   = isUnlim ? '∞' : (jobPct !== '-' ? jobPct + '%' : '-');
+      var jobColor = (!isUnlim && parseInt(jobPct) >= 70) ? '#dc2626' : (!isUnlim && parseInt(jobPct) >= 50) ? '#d97706' : '#374151';
+
+      var type = ssdType(r, targetMonth, hMap);
+      var typeBadge = type === 'both'
+        ? '<span style="background:#dcfce7;color:#166534;padding:2px 9px;border-radius:10px;font-size:11px;font-weight:700;">🔗 Both</span>'
+        : type === 'job'
+        ? '<span style="background:#fef3c7;color:#92400e;padding:2px 9px;border-radius:10px;font-size:11px;font-weight:700;">⚡ Job≥70%</span>'
+        : '<span style="background:#dbeafe;color:#1e40af;padding:2px 9px;border-radius:10px;font-size:11px;font-weight:700;">📆 Expire</span>';
+
+      // Risk Level badge
+      var riskInfo = hMap[r.link] || { risk: 'Watch', flags: [] };
+      var riskLabel = riskInfo.risk || 'Watch';
+      var rcfg = RISK_CFG[riskLabel] || { bg:'#f3f4f6', color:'#6b7280', emoji:'•' };
+      var tooltip = (riskInfo.flags && riskInfo.flags.length)
+        ? ' title="' + riskInfo.flags.join(', ') + '"' : '';
+      var riskBadge = '<span' + tooltip + ' style="background:' + rcfg.bg + ';color:' + rcfg.color
+        + ';padding:3px 10px;border-radius:10px;font-size:11px;font-weight:700;border:1px solid ' + rcfg.color + '44;cursor:default;">'
+        + rcfg.emoji + ' ' + riskLabel + '</span>';
+
+      // Happy Flag badge
+      var happyVal = (r.cc_happy_flag || '').trim() || 'ยังไม่รู้';
+      var HAPPY_CFG = {
+        'Happy ต่อแน่': { bg:'#dcfce7', color:'#16a34a', emoji:'😊' },
+        '50/50':        { bg:'#fef9c3', color:'#ca8a04', emoji:'😐' },
+        'ไม่ Happy':    { bg:'#fee2e2', color:'#dc2626', emoji:'😟' },
+        'ยังไม่รู้':    { bg:'#f3f4f6', color:'#6b7280', emoji:'❓' },
+      };
+      var hcfg = HAPPY_CFG[happyVal] || HAPPY_CFG['ยังไม่รู้'];
+      var happyBadge = '<span style="background:' + hcfg.bg + ';color:' + hcfg.color
+        + ';padding:3px 10px;border-radius:10px;font-size:11px;font-weight:700;border:1px solid ' + hcfg.color + '44;">'
+        + hcfg.emoji + ' ' + happyVal + '</span>';
+
+      var gradeColors = { 'A':'#166534','B':'#1d4ed8','C':'#92400e','D':'#dc2626' };
+      var gradeC = gradeColors[r.grade] || '#374151';
+      var rowBg = i % 2 === 0 ? 'white' : '#f9fafb';
+      var td = 'padding:9px 14px;border-bottom:1px solid #f3f4f6;';
+      return '<tr style="background:' + rowBg + ';" onmouseover="this.style.background=\'#eff6ff\'" onmouseout="this.style.background=\'' + rowBg + '\'">'
+           + '<td style="' + td + 'color:#9ca3af;font-size:12px;">' + (i + 1) + '</td>'
+           + '<td style="' + td + 'font-weight:600;">'
+           + (r.link
+               ? '<a href="' + r.link + '" target="_blank" style="color:#1d4ed8;text-decoration:none;font-weight:700;" onmouseover="this.style.textDecoration=\'underline\'" onmouseout="this.style.textDecoration=\'none\'">' + (r.company || '-') + ' 🔗</a>'
+               : '<span style="color:#111827;">' + (r.company || '-') + '</span>')
+           + '</td>'
+           + '<td style="' + td + 'text-align:center;">' + (r.cc || '-') + '</td>'
+           + '<td style="' + td + 'text-align:center;">' + (r.ae || '-') + '</td>'
+           + '<td style="' + td + 'text-align:center;font-weight:700;color:' + gradeC + ';">' + (r.grade || '-') + '</td>'
+           + '<td style="' + td + 'text-align:right;font-weight:700;">' + (r.price ? r.price.toLocaleString() : '-') + '</td>'
+           + '<td style="' + td + 'text-align:center;">' + (r.expire_month || '-') + '</td>'
+           + '<td style="' + td + 'text-align:center;font-weight:700;color:' + jobColor + ';">' + jobStr + '</td>'
+           + '<td style="' + td + 'text-align:center;white-space:nowrap;">' + typeBadge + '</td>'
+           + '<td style="' + td + 'text-align:center;white-space:nowrap;">' + happyBadge + '</td>'
+           + '<td style="' + td + 'text-align:center;white-space:nowrap;">' + riskBadge + '</td>'
+           + '</tr>';
+    }).join('');
+  }
+
+  // ── Populate dynamic filter options ───────────────────────
+  function populateFilters(rows) {
+    // CC
+    var ccSel = document.getElementById('ssd-f-cc');
+    if (ccSel) {
+      var ccs = [...new Set(rows.map(function(r){ return r.cc || ''; }).filter(Boolean))].sort();
+      ccSel.innerHTML = '<option value="">ทั้งหมด</option>'
+        + ccs.map(function(v){ return '<option value="'+v+'">'+v+'</option>'; }).join('');
+    }
+    // AE
+    var aeSel = document.getElementById('ssd-f-ae');
+    if (aeSel) {
+      var aes = [...new Set(rows.map(function(r){ return r.ae || ''; }).filter(Boolean))].sort();
+      aeSel.innerHTML = '<option value="">ทั้งหมด</option>'
+        + aes.map(function(v){ return '<option value="'+v+'">'+v+'</option>'; }).join('');
+    }
+    // Expire Month
+    var expSel = document.getElementById('ssd-f-expire');
+    if (expSel) {
+      var exps = [...new Set(rows.map(function(r){ return r.expire_month || ''; }).filter(Boolean))].sort();
+      expSel.innerHTML = '<option value="">ทั้งหมด</option>'
+        + exps.map(function(v){ return '<option value="'+v+'">'+v+'</option>'; }).join('');
+    }
+  }
+
+  // ── Apply current filter values ────────────────────────────
+  window._ssdApplyFilters = function() {
+    var fCC     = (document.getElementById('ssd-f-cc')     || {}).value || '';
+    var fAE     = (document.getElementById('ssd-f-ae')     || {}).value || '';
+    var fGrade  = (document.getElementById('ssd-f-grade')  || {}).value || '';
+    var fPrice  = (document.getElementById('ssd-f-price')  || {}).value || '';
+    var fExpire = (document.getElementById('ssd-f-expire') || {}).value || '';
+    var fJob    = (document.getElementById('ssd-f-job')    || {}).value || '';
+    var fType   = (document.getElementById('ssd-f-type')   || {}).value || '';
+    var fHappy  = (document.getElementById('ssd-f-happy')  || {}).value || '';
+    var fRisk   = (document.getElementById('ssd-f-risk')   || {}).value || '';
+
+    var filtered = _ssdAllRows.filter(function(r) {
+      // CC
+      if (fCC && (r.cc || '') !== fCC) return false;
+      // AE
+      if (fAE && (r.ae || '') !== fAE) return false;
+      // Grade
+      if (fGrade && (r.grade || '') !== fGrade) return false;
+      // Expire Month
+      if (fExpire && (r.expire_month || '') !== fExpire) return false;
+      // Price
+      var p = r.price || 0;
+      if (fPrice === '300k+'      && p < 300000) return false;
+      if (fPrice === '100k-299k'  && (p < 100000 || p >= 300000)) return false;
+      if (fPrice === '50k-99k'    && (p < 50000  || p >= 100000)) return false;
+      if (fPrice === 'lt50k'      && p >= 50000) return false;
+      // Job % — use hMap fallback
+      var _js = jobStats(r, _ssdHMap);
+      var jq = _js.quota;
+      var ju = _js.usage;
+      var jp = (jq > 0 && jq !== 99999) ? (ju / jq * 100) : (jq === 99999 ? -1 : 0);
+      if (fJob === '0'    && !(jq > 0 && jq !== 99999 && jp === 0)) return false;
+      if (fJob === 'lt30' && !(jp > 0 && jp < 30)) return false;
+      if (fJob === '30-69'&& !(jp >= 30 && jp < 70)) return false;
+      if (fJob === '70+'  && !(jp >= 70)) return false;
+      if (fJob === 'unlim'&& jq !== 99999) return false;
+      // SSD Type
+      if (fType && ssdType(r, _ssdSelectedMonth, _ssdHMap) !== fType) return false;
+      // Happy Flag
+      var happy = (r.cc_happy_flag || '').trim() || 'ยังไม่รู้';
+      if (fHappy && happy !== fHappy) return false;
+      // Risk Level
+      var risk = (_ssdHMap[r.link] || {}).risk || 'Watch';
+      if (fRisk && risk !== fRisk) return false;
+      return true;
+    });
+
+    // Update count label
+    var cnt = document.getElementById('ssd-filter-count');
+    if (cnt) {
+      var isFiltered = filtered.length < _ssdAllRows.length;
+      cnt.innerHTML = isFiltered
+        ? '<span style="display:inline-flex;align-items:center;gap:8px;background:#eff6ff;border:1.5px solid #bfdbfe;border-radius:8px;padding:5px 14px;font-size:13px;font-weight:700;color:#1e40af;">🔍 แสดง <span style="font-size:18px;color:#1d4ed8;">' + filtered.length + '</span> จาก <span style="font-size:15px;color:#64748b;">' + _ssdAllRows.length + '</span> รายการ</span>'
+        : '<span style="display:inline-flex;align-items:center;gap:8px;background:#f0fdf4;border:1.5px solid #bbf7d0;border-radius:8px;padding:5px 14px;font-size:13px;font-weight:700;color:#15803d;">✅ แสดงทั้งหมด <span style="font-size:18px;color:#16a34a;">' + _ssdAllRows.length + '</span> รายการ</span>';
+    }
+    renderSSDSummary(filtered, _ssdHMap);
+    renderSSDTable(filtered, _ssdSelectedMonth, _ssdHMap);
+  };
+
+  // ── CC × Risk Summary Table ───────────────────────────────
+  // ── CC × Risk Summary Table (supports CC / AE dimension) ──
+  var _ssdSummaryDim = 'cc';   // 'cc' or 'ae'
+  var _ssdSummaryRows = [];
+  var _ssdSummaryHMap = {};
+
+  var RISKS = ['Emergency','Critical','High Risk','At Risk','Watch','Healthy'];
+  var RISK_COLOR = {
+    'Emergency': { bg:'#ede9fe', col:'#7c3aed' },
+    'Critical':  { bg:'#fee2e2', col:'#dc2626' },
+    'High Risk': { bg:'#ffedd5', col:'#ea580c' },
+    'At Risk':   { bg:'#fef3c7', col:'#d97706' },
+    'Watch':     { bg:'#f3f4f6', col:'#6b7280' },
+    'Healthy':   { bg:'#dcfce7', col:'#16a34a' },
+  };
+
+  window._ssdSwitchSummaryDim = function(dim) {
+    _ssdSummaryDim = dim;
+    _renderSummaryInner(_ssdSummaryRows, _ssdSummaryHMap);
+  };
+
+  function fmtV(v) {
+    if (v >= 1000000) return '฿' + (v/1000000).toFixed(2) + 'M';
+    if (v >= 1000)    return '฿' + (v/1000).toFixed(0) + 'K';
+    return '฿' + v;
+  }
+
+  function _renderSummaryInner(rows, hMap) {
+    var el = document.getElementById('ssd-summary-table');
+    if (!el) return;
+
+    var dim    = _ssdSummaryDim;
+    var isCC   = dim === 'cc';
+    var label  = isCC ? 'CC' : 'AE';
+    var icon   = isCC ? '👤' : '🤝';
+
+    // Tab buttons
+    var tabBar = '<div style="display:flex;gap:0;margin-bottom:12px;border-radius:8px;overflow:hidden;border:1.5px solid #e5e7eb;width:fit-content;">'
+      + ['cc','ae'].map(function(d) {
+          var active = d === dim;
+          var lbl    = d === 'cc' ? '👤 CC View' : '🤝 AE View';
+          var style  = active
+            ? 'padding:7px 20px;font-size:13px;font-weight:700;cursor:pointer;border:none;font-family:\'Sarabun\',sans-serif;background:#1a3a5f;color:white;'
+            : 'padding:7px 20px;font-size:13px;font-weight:600;cursor:pointer;border:none;font-family:\'Sarabun\',sans-serif;background:#f9fafb;color:#6b7280;';
+          return '<button onclick="window._ssdSwitchSummaryDim(\'' + d + '\')" style="' + style + '">' + lbl + '</button>';
+        }).join('<div style="width:1px;background:#e5e7eb;"></div>')
+      + '</div>';
+
+    // Build groupKey → { value, risk counts }
+    var groupMap = {};
+    var totalVal = 0, totalRisk = {};
+    RISKS.forEach(function(rv){ totalRisk[rv] = 0; });
+
+    rows.forEach(function(r) {
+      var key  = (isCC ? r.cc : r.ae) || 'Unknown';
+      var risk = (hMap[r.link] || {}).risk || 'Watch';
+      var val  = r.price || 0;
+      if (!groupMap[key]) {
+        groupMap[key] = { value: 0 };
+        RISKS.forEach(function(rv){ groupMap[key][rv] = 0; });
+      }
+      groupMap[key].value += val;
+      groupMap[key][risk]  = (groupMap[key][risk] || 0) + 1;
+      totalVal             += val;
+      totalRisk[risk]      = (totalRisk[risk] || 0) + 1;
+    });
+
+    var keys = Object.keys(groupMap).sort();
+
+    // Header
+    var thead = '<thead><tr style="background:#1a3a5f;color:white;">'
+      + '<th style="padding:9px 14px;text-align:left;white-space:nowrap;font-weight:700;">' + label + '</th>'
+      + '<th style="padding:9px 14px;text-align:right;white-space:nowrap;font-weight:700;">💰 Value</th>'
+      + '<th style="padding:9px 14px;text-align:center;white-space:nowrap;font-weight:700;">รวม</th>'
+      + RISKS.map(function(rv){
+          var c = RISK_COLOR[rv];
+          return '<th style="padding:9px 10px;text-align:center;white-space:nowrap;background:' + c.bg + ';color:' + c.col + ';">' + rv + '</th>';
+        }).join('')
+      + '</tr></thead>';
+
+    // Body rows
+    var tbody = '<tbody>'
+      + keys.map(function(key, i) {
+          var d   = groupMap[key];
+          var tot = RISKS.reduce(function(s, rv){ return s + (d[rv]||0); }, 0);
+          var bg  = i % 2 === 0 ? 'white' : '#f9fafb';
+          var hover = 'onmouseover="this.querySelectorAll(\'td\').forEach(function(t){t.style.filter=\'brightness(0.94)\'})" onmouseout="this.querySelectorAll(\'td\').forEach(function(t){t.style.filter=\'\'})"';
+          return '<tr ' + hover + '>'
+            + '<td style="padding:8px 14px;font-weight:700;color:#1a3a5f;background:' + bg + ';border-bottom:1px solid #f0f0f0;white-space:nowrap;">' + icon + ' ' + key + '</td>'
+            + '<td style="padding:8px 14px;text-align:right;font-weight:700;color:#166534;background:' + bg + ';border-bottom:1px solid #f0f0f0;white-space:nowrap;">' + fmtV(d.value) + '</td>'
+            + '<td style="padding:8px 12px;text-align:center;font-weight:800;color:#374151;background:' + bg + ';border-bottom:1px solid #f0f0f0;">' + tot + '</td>'
+            + RISKS.map(function(rv){
+                var cnt = d[rv] || 0;
+                var c   = RISK_COLOR[rv];
+                return cnt > 0
+                  ? '<td style="padding:8px 12px;text-align:center;background:' + c.bg + ';color:' + c.col + ';font-weight:800;border-bottom:1px solid #f0f0f0;white-space:nowrap;">' + cnt + '</td>'
+                  : '<td style="padding:8px 12px;text-align:center;color:#d1d5db;border-bottom:1px solid #f0f0f0;background:' + bg + ';">—</td>';
+              }).join('')
+            + '</tr>';
+        }).join('')
+      // Total row
+      + '<tr style="background:#1a3a5f;color:white;">'
+      + '<td style="padding:9px 14px;font-weight:800;">รวมทั้งหมด</td>'
+      + '<td style="padding:9px 14px;text-align:right;font-weight:800;color:#86efac;">' + fmtV(totalVal) + '</td>'
+      + '<td style="padding:9px 12px;text-align:center;font-weight:800;">' + rows.length + '</td>'
+      + RISKS.map(function(rv){
+          var c = RISK_COLOR[rv];
+          return totalRisk[rv] > 0
+            ? '<td style="padding:9px 10px;text-align:center;font-weight:800;background:' + c.bg + ';color:' + c.col + ';">' + totalRisk[rv] + '</td>'
+            : '<td style="padding:9px 10px;text-align:center;color:#64748b;">—</td>';
+        }).join('')
+      + '</tr>'
+      + '</tbody>';
+
+    el.innerHTML = tabBar
+      + '<div style="overflow-x:auto;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,0.08);">'
+      + '<table style="border-collapse:collapse;font-size:13px;min-width:700px;width:100%;">'
+      + thead + tbody
+      + '</table></div>';
+  }
+
+  function renderSSDSummary(rows, hMap) {
+    var el = document.getElementById('ssd-summary-table');
+    if (!el) return;
+    if (!rows.length) { el.innerHTML = ''; return; }
+    _ssdSummaryRows = rows;
+    _ssdSummaryHMap = hMap;
+    _renderSummaryInner(rows, hMap);
+  }
+
+  // ── Reset all filters ──────────────────────────────────────
+  window._ssdResetFilters = function() {
+    ['ssd-f-cc','ssd-f-ae','ssd-f-grade','ssd-f-price','ssd-f-expire',
+     'ssd-f-job','ssd-f-type','ssd-f-happy','ssd-f-risk'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+    window._ssdApplyFilters();
+  };
+
+  window._ssdSelectMonth = function(month) {
+    _ssdSelectedMonth = month;
+    var months = ssdMonthList();
+    renderSSDMonthBar(months, month);
+    _ssdHMap    = buildHealthMap();          // build FIRST so getSSDRows can use job fallback
+    _ssdAllRows = getSSDRows(month, _ssdHMap);
+    populateFilters(_ssdAllRows);
+    window._ssdResetFilters();   // reset filters & render table
+    renderSSDKPI(_ssdAllRows, month, _ssdHMap);
+    renderSSDCC(_ssdAllRows, _ssdHMap);
+  };
+
+  window.buildSSDPipeline = function() {
+    var months = ssdMonthList();
+    if (!_ssdSelectedMonth || months.indexOf(_ssdSelectedMonth) === -1) {
+      _ssdSelectedMonth = months[0];
+    }
+    window._ssdSelectMonth(_ssdSelectedMonth);
+  };
+
+})();
 
 </script>
 
