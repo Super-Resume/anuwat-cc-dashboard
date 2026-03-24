@@ -3668,8 +3668,10 @@
                     ${(function(){
                         var latest = (typeof fbGetLatestLog === 'function') ? fbGetLatestLog(row.company) : null;
                         var note = (latest && latest.note) || '';
-                        var noteCell = note
-                            ? '<span style="font-size:11px;color:#374151;">' + note + '</span>'
+                        var at   = (latest && latest.at)   || '';
+                        var noteCell = (note || at)
+                            ? (at ? '<div style="font-size:10px;color:#6b7280;font-weight:600;margin-bottom:3px;">🕐 ' + at + '</div>' : '')
+                              + (note ? '<span style="font-size:11px;color:#374151;">' + note + '</span>' : '')
                             : '<span style="color:#d1d5db;font-size:11px;">-</span>';
                         return '<td style="min-width:160px;max-width:220px;white-space:normal;word-break:break-word;vertical-align:top;padding:6px 8px;">' + noteCell + '</td>';
                     })()}
@@ -6060,8 +6062,10 @@ function renderHealthTable() {
       ${(function(){
         var latest = (typeof fbGetLatestLog === 'function') ? fbGetLatestLog(d.company) : null;
         var note = (latest && latest.note) || '';
-        var noteCell = note
-            ? '<span style="font-size:11px;color:#374151;">' + note + '</span>'
+        var at   = (latest && latest.at)   || '';
+        var noteCell = (note || at)
+            ? (at ? '<div style="font-size:10px;color:#6b7280;font-weight:600;margin-bottom:3px;">🕐 ' + at + '</div>' : '')
+              + (note ? '<span style="font-size:11px;color:#374151;">' + note + '</span>' : '')
             : '<span style="color:#d1d5db;font-size:11px;">-</span>';
         return '<td style="min-width:160px;max-width:220px;white-space:normal;word-break:break-word;vertical-align:middle;padding:6px 8px;">' + noteCell + '</td>';
       })()}
