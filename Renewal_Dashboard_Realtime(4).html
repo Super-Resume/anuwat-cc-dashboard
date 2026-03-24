@@ -3065,7 +3065,7 @@
         function calculateSegment(row) {
             var today = TODAY;
 
-            // Use pkg_end (full date from healthData) or fall back to last day of expire_month
+            // Use pkg_end (full date) or fall back to last day of expire_month
             var pkgEnd = null;
             if (row.pkg_end) {
                 pkgEnd = new Date(row.pkg_end);
@@ -3077,45 +3077,49 @@
             var jobUsage = (row.job_usage != null) ? row.job_usage : 0;
             var jobPct   = (jobQuota > 0) ? (jobUsage / jobQuota) * 100 : 0;
 
-            // Approximate pkg_start as pkg_end minus 12 months (standard 1-year contract)
+            // Use pkg_start if available, otherwise approximate from pkgEnd - 12 months
             var pkgStart = null;
-            if (pkgEnd) {
+            if (row.pkg_start) {
+                pkgStart = new Date(row.pkg_start);
+            } else if (pkgEnd) {
                 pkgStart = new Date(pkgEnd.getFullYear() - 1, pkgEnd.getMonth(), 1);
             }
 
-            // Helpers: first day of month N months from today, last day of that month
+            // Base = date_trunc('month', current_date) = first day of current month
+            // fd(n) = first day of month n months from base = add_months(fd(0), n)
+            // ld(n) = last  day of month n months from base
             function fd(n) { return new Date(today.getFullYear(), today.getMonth() + n, 1); }
             function ld(n) { return new Date(today.getFullYear(), today.getMonth() + n + 1, 0); }
 
-            // Segment 7: Expired OR Job >= 100%
-            if ((pkgEnd && pkgEnd <= today) || jobPct >= 100)
+            // Seg 7: pkgEnd <= fd(-2)  OR  job% >= 100
+            if ((pkgEnd && pkgEnd <= fd(-2)) || jobPct >= 100)
                 return { label: '7 Expired/Job=100%', cls: 'seg-7' };
 
-            // Segment 6: pkg_end within today–+2m OR Job 70–99%
-            if ((pkgEnd && pkgEnd >= today && pkgEnd <= ld(2)) || (jobPct >= 70 && jobPct < 100))
+            // Seg 6: pkgEnd BETWEEN fd(-2) AND ld(2)  OR  job% 70–99%
+            if ((pkgEnd && pkgEnd >= fd(-2) && pkgEnd <= ld(2)) || (jobPct >= 70 && jobPct < 100))
                 return { label: '6 SSD/70%≤Job<99%', cls: 'seg-6' };
 
-            // Segment 5: pkg_end in month +3 OR Job 60–69%
+            // Seg 5: pkgEnd in month +3  OR  job% 60–69%
             if ((pkgEnd && pkgEnd >= fd(3) && pkgEnd <= ld(3)) || (jobPct >= 60 && jobPct < 70))
                 return { label: '5 BeforeSSD1m/60%≤Job<70%', cls: 'seg-5' };
 
-            // Segment 3: pkg_end in month +6 OR Job 40–59%
+            // Seg 3: pkgEnd in month +6  OR  job% 40–59%
             if ((pkgEnd && pkgEnd >= fd(6) && pkgEnd <= ld(6)) || (jobPct >= 40 && jobPct < 60))
                 return { label: '3 Halfway/40%≤Job<59%', cls: 'seg-3' };
 
-            // Segment 1: pkg_start in last month up to today (Greeting)
-            if (pkgStart && pkgStart >= fd(-1) && pkgStart <= today)
+            // Seg 1: pkgStart in [fd(-1), fd(0)]  (started last month or on 1st of this month)
+            if (pkgStart && pkgStart >= fd(-1) && pkgStart <= fd(0))
                 return { label: '1 Greeting', cls: 'seg-1' };
 
-            // Segment 9: pkg_start in the future
-            if (pkgStart && pkgStart > today)
+            // Seg 9: pkgStart > fd(0)  (package has not started yet)
+            if (pkgStart && pkgStart > fd(0))
                 return { label: '9 PkgNotYetStart', cls: 'seg-9' };
 
-            // Segment 4: pkg_end in month +4 to +5
+            // Seg 4: pkgEnd in month +4 to +5
             if (pkgEnd && pkgEnd >= fd(4) && pkgEnd <= ld(5))
                 return { label: '4 BeforeSSD2-3m', cls: 'seg-4' };
 
-            // Segment 2: pkg_end in month +7 to +10
+            // Seg 2: pkgEnd in month +7 to +10
             if (pkgEnd && pkgEnd >= fd(7) && pkgEnd <= ld(10))
                 return { label: '2 BeforeHalfway', cls: 'seg-2' };
 
@@ -5360,42 +5364,34 @@ function calcSegment(d) {
   var usage    = d.job_usage  || 0;
   var jobPct   = quota > 0 ? (usage / quota) * 100 : 0;
 
-  function addMonths(dt, n) {
-    var r = new Date(dt); r.setMonth(r.getMonth() + n); return r;
-  }
-  function firstOfMonth(dt) {
-    return new Date(dt.getFullYear(), dt.getMonth(), 1);
-  }
-  function lastOfMonth(dt) {
-    return new Date(dt.getFullYear(), dt.getMonth() + 1, 0);
-  }
+  // Base = date_trunc('month', current_date) = first day of current month
+  // fd(n) = first day of month n months from base, ld(n) = last day
+  function fd(n) { return new Date(today.getFullYear(), today.getMonth() + n, 1); }
+  function ld(n) { return new Date(today.getFullYear(), today.getMonth() + n + 1, 0); }
 
-  var end2  = lastOfMonth(addMonths(today, 2));
-  var beg3  = firstOfMonth(addMonths(today, 3));
-  var end3  = lastOfMonth(addMonths(today, 3));
-  var beg4  = firstOfMonth(addMonths(today, 4));
-  var end5  = lastOfMonth(addMonths(today, 5));
-  var beg6  = firstOfMonth(addMonths(today, 6));
-  var end6  = lastOfMonth(addMonths(today, 6));
-  var beg7  = firstOfMonth(addMonths(today, 7));
-  var end10 = lastOfMonth(addMonths(today, 10));
-  var beg_1 = firstOfMonth(addMonths(today, -1));
-
-  if ((pkgEnd && pkgEnd <= today) || jobPct >= 100)
+  // Seg 7: pkgEnd <= fd(-2)  OR  job% >= 100
+  if ((pkgEnd && pkgEnd <= fd(-2)) || jobPct >= 100)
     return '7 Expired / Job=100%';
-  if ((pkgEnd && pkgEnd >= today && pkgEnd <= end2) || (jobPct >= 70 && jobPct < 100))
+  // Seg 6: pkgEnd BETWEEN fd(-2) AND ld(2)  OR  job% 70–99%
+  if ((pkgEnd && pkgEnd >= fd(-2) && pkgEnd <= ld(2)) || (jobPct >= 70 && jobPct < 100))
     return '6 SSD / 70%<=Job<99%';
-  if ((pkgEnd && pkgEnd >= beg3 && pkgEnd <= end3) || (jobPct >= 60 && jobPct < 70))
+  // Seg 5: pkgEnd in month +3  OR  job% 60–69%
+  if ((pkgEnd && pkgEnd >= fd(3) && pkgEnd <= ld(3)) || (jobPct >= 60 && jobPct < 70))
     return '5 BeforeSSD1m / 60%<=Job<70%';
-  if ((pkgEnd && pkgEnd >= beg6 && pkgEnd <= end6) || (jobPct >= 40 && jobPct < 60))
+  // Seg 3: pkgEnd in month +6  OR  job% 40–59%
+  if ((pkgEnd && pkgEnd >= fd(6) && pkgEnd <= ld(6)) || (jobPct >= 40 && jobPct < 60))
     return '3 Halfway / 40%<=Job<59%';
-  if (pkgStart && pkgStart >= beg_1 && pkgStart <= today)
+  // Seg 1: pkgStart in [fd(-1), fd(0)]  (started last month or on 1st of this month)
+  if (pkgStart && pkgStart >= fd(-1) && pkgStart <= fd(0))
     return '1 Greeting';
-  if (pkgStart && pkgStart > today)
+  // Seg 9: pkgStart > fd(0)  (package has not started yet)
+  if (pkgStart && pkgStart > fd(0))
     return '9 PkgNotYetStart';
-  if (pkgEnd && pkgEnd >= beg4 && pkgEnd <= end5)
+  // Seg 4: pkgEnd in month +4 to +5
+  if (pkgEnd && pkgEnd >= fd(4) && pkgEnd <= ld(5))
     return '4 BeforeSSD2-3m';
-  if (pkgEnd && pkgEnd >= beg7 && pkgEnd <= end10)
+  // Seg 2: pkgEnd in month +7 to +10
+  if (pkgEnd && pkgEnd >= fd(7) && pkgEnd <= ld(10))
     return '2 BeforeHalfway';
   return '8 Uncategorized';
 }
