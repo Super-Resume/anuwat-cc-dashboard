@@ -10079,6 +10079,9 @@ function buildRevenueRisk() {
   var _ssdSelectedMonth = null;
   var _ssdAllRows = [];   // full unfiltered rows for the selected month
   var _ssdHMap   = {};    // health map for the selected month
+  var _ssdCurrentRows = [];   // last filtered rows (used for re-sort)
+  var _ssdSortCol = 'risk';   // active sort column key
+  var _ssdSortDir = 'desc';   // 'asc' | 'desc'
 
   // Risk config: label → { bg, color, emoji }
   var RISK_CFG = {
@@ -10269,6 +10272,94 @@ function buildRevenueRisk() {
       }).join('');
   }
 
+  // ── Sortable table helpers ─────────────────────────────────
+  var SSD_SORT_COLS = [
+    { col: null,       label: '#',            align: 'left'   },
+    { col: 'company',  label: 'Company',       align: 'left'   },
+    { col: 'cc',       label: 'CC',            align: 'center' },
+    { col: 'ae',       label: 'AE',            align: 'center' },
+    { col: 'grade',    label: 'Grade',         align: 'center' },
+    { col: 'price',    label: 'Price (฿)',     align: 'right'  },
+    { col: 'expire',   label: 'Expire Month',  align: 'center' },
+    { col: 'job',      label: 'Job %',         align: 'center' },
+    { col: 'ssd_type', label: 'SSD Type',      align: 'center' },
+    { col: 'happy',    label: 'Happy Flag',    align: 'center' },
+    { col: 'risk',     label: 'Risk Level',    align: 'center' },
+  ];
+  var GRADE_ORDER_S = { 'A':1,'B':2,'C':3,'D':4 };
+  var SSD_TYPE_ORDER = { 'both':0,'job':1,'expire':2 };
+  var HAPPY_ORDER   = { 'ไม่ Happy':0,'50/50':1,'ยังไม่รู้':2,'Happy ต่อแน่':3 };
+
+  function _ssdSortRows(rows, targetMonth, hMap) {
+    var col  = _ssdSortCol;
+    var mult = _ssdSortDir === 'asc' ? 1 : -1;
+    return rows.slice().sort(function(a, b) {
+      var va, vb, diff;
+      switch(col) {
+        case 'company':
+          return mult * (a.company||'').toLowerCase().localeCompare((b.company||'').toLowerCase());
+        case 'cc':
+          return mult * (a.cc||'').toLowerCase().localeCompare((b.cc||'').toLowerCase());
+        case 'ae':
+          return mult * (a.ae||'').toLowerCase().localeCompare((b.ae||'').toLowerCase());
+        case 'grade':
+          va = GRADE_ORDER_S[a.grade] || 99;
+          vb = GRADE_ORDER_S[b.grade] || 99;
+          return mult * (va - vb);
+        case 'price':
+          return mult * ((a.price||0) - (b.price||0));
+        case 'expire':
+          return mult * (a.expire_month||'').localeCompare(b.expire_month||'');
+        case 'job':
+          var jsa = jobStats(a, hMap), jsb = jobStats(b, hMap);
+          va = (jsa.quota>0&&jsa.quota!==99999) ? jsa.usage/jsa.quota*100 : -1;
+          vb = (jsb.quota>0&&jsb.quota!==99999) ? jsb.usage/jsb.quota*100 : -1;
+          return mult * (va - vb);
+        case 'ssd_type':
+          va = SSD_TYPE_ORDER[ssdType(a, targetMonth, hMap)];
+          vb = SSD_TYPE_ORDER[ssdType(b, targetMonth, hMap)];
+          return mult * ((va==null?2:va) - (vb==null?2:vb));
+        case 'happy':
+          var hka = ((a.cc_happy_flag||'').trim())||'ยังไม่รู้';
+          var hkb = ((b.cc_happy_flag||'').trim())||'ยังไม่รู้';
+          va = HAPPY_ORDER[hka]; vb = HAPPY_ORDER[hkb];
+          return mult * ((va==null?2:va) - (vb==null?2:vb));
+        case 'risk':
+          var ra = (hMap[a.link]||{}).risk||'Watch';
+          var rb = (hMap[b.link]||{}).risk||'Watch';
+          diff = mult * ((RISK_ORDER[ra]||0) - (RISK_ORDER[rb]||0));
+          return diff !== 0 ? diff : (b.price||0) - (a.price||0);
+        default:   // no sort col – keep original order
+          return 0;
+      }
+    });
+  }
+
+  function _buildSSDThead() {
+    return '<tr style="background:#1a3a5f;color:white;user-select:none;">'
+      + SSD_SORT_COLS.map(function(sc) {
+          var isActive = sc.col && sc.col === _ssdSortCol;
+          var arrow    = isActive ? (_ssdSortDir === 'asc' ? ' ▲' : ' ▼') : (sc.col ? ' <span style="opacity:0.35;font-size:10px;">⇅</span>' : '');
+          var cursor   = sc.col ? 'cursor:pointer;' : '';
+          var hover    = sc.col ? ' onmouseover="this.style.background=\'#243f6e\'" onmouseout="this.style.background=\'\'"' : '';
+          var onclick  = sc.col ? ' onclick="window._ssdSortBy(\'' + sc.col + '\')"' : '';
+          var align    = 'text-align:' + sc.align + ';';
+          var active   = isActive ? 'background:#0f2a4a;' : '';
+          return '<th style="padding:10px 12px;white-space:nowrap;' + align + cursor + active + '"' + onclick + hover + '>' + sc.label + arrow + '</th>';
+        }).join('')
+      + '</tr>';
+  }
+
+  window._ssdSortBy = function(col) {
+    if (_ssdSortCol === col) {
+      _ssdSortDir = _ssdSortDir === 'asc' ? 'desc' : 'asc';
+    } else {
+      _ssdSortCol = col;
+      _ssdSortDir = (col === 'price' || col === 'risk' || col === 'job') ? 'desc' : 'asc';
+    }
+    renderSSDTable(_ssdCurrentRows, _ssdSelectedMonth, _ssdHMap);
+  };
+
   function renderSSDTable(rows, targetMonth, hMap) {
     var tbody = document.getElementById('ssd-tbody');
     var empty = document.getElementById('ssd-empty');
@@ -10283,13 +10374,12 @@ function buildRevenueRisk() {
     if (tbl)   tbl.style.display   = 'table';
     if (empty) empty.style.display = 'none';
 
-    // Sort by risk desc then price desc
-    var sorted = rows.slice().sort(function(a, b) {
-      var ra = (hMap[a.link] || {}).risk || 'Watch';
-      var rb = (hMap[b.link] || {}).risk || 'Watch';
-      var rd = (RISK_ORDER[rb] || 0) - (RISK_ORDER[ra] || 0);
-      return rd !== 0 ? rd : (b.price || 0) - (a.price || 0);
-    });
+    // Update thead with sort indicators
+    var thead = tbl ? tbl.querySelector('thead') : null;
+    if (thead) thead.innerHTML = _buildSSDThead();
+
+    // Sort rows per active sort column
+    var sorted = _ssdSortRows(rows, targetMonth, hMap);
 
     tbody.innerHTML = sorted.map(function(r, i) {
       var js       = jobStats(r, hMap);   // use hMap fallback if Tab1 not yet loaded
@@ -10435,6 +10525,7 @@ function buildRevenueRisk() {
         ? '<span style="display:inline-flex;align-items:center;gap:8px;background:#eff6ff;border:1.5px solid #bfdbfe;border-radius:8px;padding:5px 14px;font-size:13px;font-weight:700;color:#1e40af;">🔍 แสดง <span style="font-size:18px;color:#1d4ed8;">' + filtered.length + '</span> จาก <span style="font-size:15px;color:#64748b;">' + _ssdAllRows.length + '</span> รายการ</span>'
         : '<span style="display:inline-flex;align-items:center;gap:8px;background:#f0fdf4;border:1.5px solid #bbf7d0;border-radius:8px;padding:5px 14px;font-size:13px;font-weight:700;color:#15803d;">✅ แสดงทั้งหมด <span style="font-size:18px;color:#16a34a;">' + _ssdAllRows.length + '</span> รายการ</span>';
     }
+    _ssdCurrentRows = filtered;
     renderSSDSummary(filtered, _ssdHMap);
     renderSSDTable(filtered, _ssdSelectedMonth, _ssdHMap);
   };
