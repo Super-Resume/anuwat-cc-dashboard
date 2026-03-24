@@ -1981,6 +1981,7 @@
               <th class="h-sortable" data-hcol="segment" onclick="setHealthSort('segment')" style="cursor:pointer;user-select:none;text-align:center;">Segment <span id="hsort-segment">↕</span></th>
               <th class="h-sortable" data-hcol="bookmark_count" onclick="setHealthSort('bookmark_count')" style="cursor:pointer;user-select:none;text-align:center;">Service<br>Bookmark <span id="hsort-bookmark_count">↕</span></th>
               <th style="text-align:center;">Action</th>
+              <th style="min-width:160px;">Note</th>
             </tr>
           </thead>
           <tbody id="health-table-tbody"></tbody>
@@ -6056,10 +6057,20 @@ function renderHealthTable() {
         return '<span style="display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#dbeafe;color:#1d4ed8;">🔖 ' + bm + '</span>';
       })()}</td>
       <td style="text-align:center;"><button class="fb-btn fb-btn-sm" data-src="health" data-link="${d.link || ''}">อัพเดต</button></td>
+      ${(function(){
+        var latest = (typeof fbGetLatestLog === 'function') ? fbGetLatestLog(d.company) : null;
+        var note = (latest && latest.note) || '';
+        var noteCell = note
+            ? '<span style="font-size:11px;color:#374151;">' + note + '</span>'
+            : '<span style="color:#d1d5db;font-size:11px;">-</span>';
+        return '<td style="min-width:160px;max-width:220px;white-space:normal;word-break:break-word;vertical-align:middle;padding:6px 8px;">' + noteCell + '</td>';
+      })()}
     `;
     row.setAttribute('data-link', d.link || '');
     tbody.appendChild(row);
   });
+  // Re-apply saved badges after every render
+  if (typeof fbRemarkAllRows === 'function') fbRemarkAllRows();
 }
 
 function renderHealthPagination() {
