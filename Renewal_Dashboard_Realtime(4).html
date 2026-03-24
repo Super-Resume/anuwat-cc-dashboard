@@ -2588,91 +2588,8 @@
       <!-- Risk Distribution Bar -->
       <div id="ssd-risk-bar" style="background:white; border-radius:10px; padding:14px 18px; margin-bottom:16px; box-shadow:0 1px 4px rgba(0,0,0,0.07);"></div>
 
-      <!-- Filter Bar -->
-      <div style="background:white; border-radius:10px; padding:14px 18px; margin-bottom:14px; box-shadow:0 1px 4px rgba(0,0,0,0.07);">
-        <div style="font-size:12px; font-weight:700; color:#374151; margin-bottom:10px;">🔍 Filter</div>
-        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
-          <div style="display:flex;flex-direction:column;gap:3px;">
-            <label style="font-size:11px;color:#6b7280;font-weight:600;">CC</label>
-            <select id="ssd-f-cc" onchange="window._ssdApplyFilters()" style="padding:5px 8px;border:1px solid #d1d5db;border-radius:6px;font-size:12px;font-family:'Sarabun',sans-serif;min-width:100px;"><option value="">ทั้งหมด</option></select>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:3px;">
-            <label style="font-size:11px;color:#6b7280;font-weight:600;">AE</label>
-            <select id="ssd-f-ae" onchange="window._ssdApplyFilters()" style="padding:5px 8px;border:1px solid #d1d5db;border-radius:6px;font-size:12px;font-family:'Sarabun',sans-serif;min-width:100px;"><option value="">ทั้งหมด</option></select>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:3px;">
-            <label style="font-size:11px;color:#6b7280;font-weight:600;">Grade</label>
-            <select id="ssd-f-grade" onchange="window._ssdApplyFilters()" style="padding:5px 8px;border:1px solid #d1d5db;border-radius:6px;font-size:12px;font-family:'Sarabun',sans-serif;min-width:80px;">
-              <option value="">ทั้งหมด</option>
-              <option value="A">A</option>
-              <option value="B">B</option>
-              <option value="C">C</option>
-              <option value="D">D</option>
-            </select>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:3px;">
-            <label style="font-size:11px;color:#6b7280;font-weight:600;">Price</label>
-            <select id="ssd-f-price" onchange="window._ssdApplyFilters()" style="padding:5px 8px;border:1px solid #d1d5db;border-radius:6px;font-size:12px;font-family:'Sarabun',sans-serif;min-width:110px;">
-              <option value="">ทั้งหมด</option>
-              <option value="300k+">≥ 300K</option>
-              <option value="100k-299k">100K – 299K</option>
-              <option value="50k-99k">50K – 99K</option>
-              <option value="lt50k">&lt; 50K</option>
-            </select>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:3px;">
-            <label style="font-size:11px;color:#6b7280;font-weight:600;">Expire Month</label>
-            <select id="ssd-f-expire" onchange="window._ssdApplyFilters()" style="padding:5px 8px;border:1px solid #d1d5db;border-radius:6px;font-size:12px;font-family:'Sarabun',sans-serif;min-width:110px;"><option value="">ทั้งหมด</option></select>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:3px;">
-            <label style="font-size:11px;color:#6b7280;font-weight:600;">Job %</label>
-            <select id="ssd-f-job" onchange="window._ssdApplyFilters()" style="padding:5px 8px;border:1px solid #d1d5db;border-radius:6px;font-size:12px;font-family:'Sarabun',sans-serif;min-width:110px;">
-              <option value="">ทั้งหมด</option>
-              <option value="0">0%</option>
-              <option value="lt30">1–29%</option>
-              <option value="30-69">30–69%</option>
-              <option value="70+">≥ 70%</option>
-              <option value="unlim">Unlimited (∞)</option>
-            </select>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:3px;">
-            <label style="font-size:11px;color:#6b7280;font-weight:600;">SSD Type</label>
-            <select id="ssd-f-type" onchange="window._ssdApplyFilters()" style="padding:5px 8px;border:1px solid #d1d5db;border-radius:6px;font-size:12px;font-family:'Sarabun',sans-serif;min-width:110px;">
-              <option value="">ทั้งหมด</option>
-              <option value="expire">📆 Expire</option>
-              <option value="job">⚡ Job≥70%</option>
-              <option value="both">🔗 Both</option>
-            </select>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:3px;">
-            <label style="font-size:11px;color:#6b7280;font-weight:600;">Happy Flag</label>
-            <select id="ssd-f-happy" onchange="window._ssdApplyFilters()" style="padding:5px 8px;border:1px solid #d1d5db;border-radius:6px;font-size:12px;font-family:'Sarabun',sans-serif;min-width:120px;">
-              <option value="">ทั้งหมด</option>
-              <option value="Happy ต่อแน่">😊 Happy ต่อแน่</option>
-              <option value="50/50">😐 50/50</option>
-              <option value="ไม่ Happy">😟 ไม่ Happy</option>
-              <option value="ยังไม่รู้">❓ ยังไม่รู้</option>
-            </select>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:3px;">
-            <label style="font-size:11px;color:#6b7280;font-weight:600;">Risk Level</label>
-            <select id="ssd-f-risk" onchange="window._ssdApplyFilters()" style="padding:5px 8px;border:1px solid #d1d5db;border-radius:6px;font-size:12px;font-family:'Sarabun',sans-serif;min-width:120px;">
-              <option value="">ทั้งหมด</option>
-              <option value="Emergency">🔴 Emergency</option>
-              <option value="Critical">🚨 Critical</option>
-              <option value="High Risk">⚠️ High Risk</option>
-              <option value="At Risk">🟡 At Risk</option>
-              <option value="Watch">👀 Watch</option>
-              <option value="Healthy">✅ Healthy</option>
-            </select>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:3px;justify-content:flex-end;">
-            <label style="font-size:11px;color:transparent;">_</label>
-            <button onclick="window._ssdResetFilters()" style="padding:5px 14px;background:#f3f4f6;border:1px solid #d1d5db;border-radius:6px;font-size:12px;font-family:'Sarabun',sans-serif;cursor:pointer;font-weight:600;color:#374151;">↺ Reset</button>
-          </div>
-        </div>
-        <div id="ssd-filter-count" style="margin-top:10px;"></div>
-      </div>
+      <!-- Filter Bar (built dynamically by populateFilters) -->
+      <div id="ssd-filter-bar" style="background:white; border-radius:10px; padding:14px 18px; margin-bottom:14px; box-shadow:0 1px 4px rgba(0,0,0,0.07);"></div>
 
       <!-- CC × Risk Summary Table -->
       <div id="ssd-summary-table" style="margin-bottom:16px;"></div>
@@ -10082,6 +9999,29 @@ function buildRevenueRisk() {
   var _ssdCurrentRows = [];   // last filtered rows (used for re-sort)
   var _ssdSortCol = 'risk';   // active sort column key
   var _ssdSortDir = 'desc';   // 'asc' | 'desc'
+  // Multi-select filter state: key → array of selected values (empty = no filter)
+  var _ssdFilters = { cc:[], ae:[], grade:[], price:[], expire:[], job:[], type:[], happy:[], risk:[] };
+  var _ssdFilterOpts = {};    // key → [[val, displayLabel], ...] — set by populateFilters
+
+  var SSD_STATIC_OPTS = {
+    grade:  [['A','A'],['B','B'],['C','C'],['D','D']],
+    price:  [['300k+','≥ 300K'],['100k-299k','100K–299K'],['50k-99k','50K–99K'],['lt50k','< 50K']],
+    job:    [['0','0%'],['lt30','1–29%'],['30-69','30–69%'],['70+','≥ 70%'],['unlim','∞ Unlimited']],
+    type:   [['expire','📆 Expire'],['job','⚡ Job≥70%'],['both','🔗 Both']],
+    happy:  [['Happy ต่อแน่','😊 Happy ต่อแน่'],['50/50','😐 50/50'],['ไม่ Happy','😟 ไม่ Happy'],['ยังไม่รู้','❓ ยังไม่รู้']],
+    risk:   [['Emergency','🔴 Emergency'],['Critical','🚨 Critical'],['High Risk','⚠️ High Risk'],['At Risk','🟡 At Risk'],['Watch','👀 Watch'],['Healthy','✅ Healthy']],
+  };
+  var SSD_FILTER_DEFS = [
+    { key:'cc',     label:'CC',           dynamic:true,  minWidth:'110px' },
+    { key:'ae',     label:'AE',           dynamic:true,  minWidth:'110px' },
+    { key:'grade',  label:'Grade',        dynamic:false, minWidth:'90px'  },
+    { key:'price',  label:'Price',        dynamic:false, minWidth:'120px' },
+    { key:'expire', label:'Expire Month', dynamic:true,  minWidth:'120px' },
+    { key:'job',    label:'Job %',        dynamic:false, minWidth:'110px' },
+    { key:'type',   label:'SSD Type',     dynamic:false, minWidth:'110px' },
+    { key:'happy',  label:'Happy Flag',   dynamic:false, minWidth:'130px' },
+    { key:'risk',   label:'Risk Level',   dynamic:false, minWidth:'130px' },
+  ];
 
   // Risk config: label → { bg, color, emoji }
   var RISK_CFG = {
@@ -10444,76 +10384,207 @@ function buildRevenueRisk() {
     }).join('');
   }
 
-  // ── Populate dynamic filter options ───────────────────────
+  // ── Populate multi-select filter bar ──────────────────────
   function populateFilters(rows) {
-    // CC
-    var ccSel = document.getElementById('ssd-f-cc');
-    if (ccSel) {
-      var ccs = [...new Set(rows.map(function(r){ return r.cc || ''; }).filter(Boolean))].sort();
-      ccSel.innerHTML = '<option value="">ทั้งหมด</option>'
-        + ccs.map(function(v){ return '<option value="'+v+'">'+v+'</option>'; }).join('');
+    var bar = document.getElementById('ssd-filter-bar');
+    if (!bar) return;
+    // Build dynamic opts
+    var dynOpts = {
+      cc:     Array.from(new Set(rows.map(function(r){ return r.cc||''; }).filter(Boolean))).sort().map(function(v){ return [v,v]; }),
+      ae:     Array.from(new Set(rows.map(function(r){ return r.ae||''; }).filter(Boolean))).sort().map(function(v){ return [v,v]; }),
+      expire: Array.from(new Set(rows.map(function(r){ return r.expire_month||''; }).filter(Boolean))).sort().map(function(v){ return [v,v]; }),
+    };
+    // Store opts for later use
+    SSD_FILTER_DEFS.forEach(function(def) {
+      _ssdFilterOpts[def.key] = def.dynamic ? (dynOpts[def.key]||[]) : (SSD_STATIC_OPTS[def.key]||[]);
+    });
+    // Build HTML
+    var html = '<div style="font-size:12px;font-weight:700;color:#374151;margin-bottom:10px;">🔍 Filter</div>'
+      + '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;">';
+    SSD_FILTER_DEFS.forEach(function(def) {
+      html += _buildFilterDropdown(def.key, def.label, def.minWidth);
+    });
+    html += '<div style="display:flex;flex-direction:column;gap:3px;">'
+      + '<label style="font-size:11px;color:transparent;">_</label>'
+      + '<button onclick="window._ssdResetFilters()" style="padding:5px 14px;background:#f3f4f6;border:1px solid #d1d5db;border-radius:6px;font-size:12px;font-family:\'Sarabun\',sans-serif;cursor:pointer;font-weight:600;color:#374151;">↺ Reset</button>'
+      + '</div>';
+    html += '</div><div id="ssd-filter-count" style="margin-top:10px;"></div>';
+    bar.innerHTML = html;
+  }
+
+  function _buildFilterDropdown(key, label, minWidth) {
+    var opts     = _ssdFilterOpts[key] || [];
+    var selected = _ssdFilters[key]    || [];
+    var hasActive = selected.length > 0;
+    var btnLabel  = _ssdFilterBtnLabel(key);
+    var panelHTML = _buildPanelHTML(key);
+    return '<div style="display:flex;flex-direction:column;gap:3px;position:relative;" id="ssd-wrap-'+key+'">'
+      + '<label style="font-size:11px;color:#6b7280;font-weight:600;">' + label + '</label>'
+      + '<button id="ssd-btn-'+key+'" onclick="window._ssdToggleDropdown(\''+key+'\')"'
+      + ' style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:5px 9px;'
+      + 'border:1.5px solid '+(hasActive?'#3b82f6':'#d1d5db')+';border-radius:6px;font-size:12px;'
+      + 'font-family:\'Sarabun\',sans-serif;min-width:'+minWidth+';background:'+(hasActive?'#eff6ff':'white')+';'
+      + 'color:'+(hasActive?'#1d4ed8':'#374151')+';cursor:pointer;font-weight:'+(hasActive?'700':'400')+';white-space:nowrap;">'
+      + '<span id="ssd-flabel-'+key+'">'+btnLabel+'</span>'
+      + '<span style="font-size:10px;opacity:0.5;margin-left:2px;">▾</span>'
+      + '</button>'
+      + '<div id="ssd-fpanel-'+key+'" style="display:none;position:absolute;top:calc(100% + 4px);left:0;z-index:1500;'
+      + 'background:white;border:1.5px solid #e5e7eb;border-radius:8px;'
+      + 'box-shadow:0 6px 20px rgba(0,0,0,0.13);min-width:180px;max-height:280px;overflow-y:auto;padding:4px 0;">'
+      + panelHTML
+      + '</div>'
+      + '</div>';
+  }
+
+  function _buildPanelHTML(key) {
+    var opts     = _ssdFilterOpts[key] || [];
+    var selected = _ssdFilters[key]    || [];
+    var safeKey  = key.replace(/'/g,"\\'");
+    var html = '<div style="padding:5px 10px 5px;border-bottom:1px solid #f0f0f0;display:flex;gap:10px;align-items:center;">'
+      + '<button onclick="window._ssdSelectAllFilter(\''+safeKey+'\')" style="font-size:11px;color:#3b82f6;background:none;border:none;cursor:pointer;font-family:\'Sarabun\',sans-serif;padding:2px 0;font-weight:600;">เลือกทั้งหมด</button>'
+      + '<span style="color:#d1d5db;font-size:10px;">|</span>'
+      + '<button onclick="window._ssdClearOneFilter(\''+safeKey+'\')" style="font-size:11px;color:#9ca3af;background:none;border:none;cursor:pointer;font-family:\'Sarabun\',sans-serif;padding:2px 0;">ล้าง</button>'
+      + '</div>';
+    opts.forEach(function(opt) {
+      var val     = opt[0];
+      var lbl     = opt[1];
+      var checked = selected.indexOf(val) >= 0;
+      var safeVal = val.replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+      html += '<label onclick="window._ssdToggleFilterVal(\''+safeKey+'\',\''+safeVal+'\')" '
+        + 'style="display:flex;align-items:center;gap:8px;padding:6px 12px;cursor:pointer;'
+        + 'font-size:12px;font-family:\'Sarabun\',sans-serif;'
+        + (checked ? 'background:#eff6ff;color:#1d4ed8;font-weight:700;' : 'color:#374151;')
+        + '" onmouseover="if(!this.dataset.chk)this.style.background=\'#f9fafb\'" '
+        + 'onmouseout="this.style.background=\''+(checked?'#eff6ff':'')+'\'">'
+        + '<input type="checkbox" '+(checked?'checked':'')+' onclick="event.preventDefault()" '
+        + 'style="accent-color:#3b82f6;pointer-events:none;">'
+        + lbl
+        + '</label>';
+    });
+    return html;
+  }
+
+  function _ssdFilterBtnLabel(key) {
+    var opts     = _ssdFilterOpts[key] || [];
+    var selected = _ssdFilters[key]    || [];
+    if (!selected.length) return 'ทั้งหมด';
+    if (selected.length === 1) {
+      var found = opts.filter(function(o){ return o[0]===selected[0]; })[0];
+      return found ? found[1] : selected[0];
     }
-    // AE
-    var aeSel = document.getElementById('ssd-f-ae');
-    if (aeSel) {
-      var aes = [...new Set(rows.map(function(r){ return r.ae || ''; }).filter(Boolean))].sort();
-      aeSel.innerHTML = '<option value="">ทั้งหมด</option>'
-        + aes.map(function(v){ return '<option value="'+v+'">'+v+'</option>'; }).join('');
-    }
-    // Expire Month
-    var expSel = document.getElementById('ssd-f-expire');
-    if (expSel) {
-      var exps = [...new Set(rows.map(function(r){ return r.expire_month || ''; }).filter(Boolean))].sort();
-      expSel.innerHTML = '<option value="">ทั้งหมด</option>'
-        + exps.map(function(v){ return '<option value="'+v+'">'+v+'</option>'; }).join('');
+    return selected.length + ' เลือก';
+  }
+
+  function _ssdUpdateFilterBtn(key) {
+    var hasActive = (_ssdFilters[key]||[]).length > 0;
+    var btn = document.getElementById('ssd-btn-'+key);
+    var lbl = document.getElementById('ssd-flabel-'+key);
+    if (lbl) lbl.textContent = _ssdFilterBtnLabel(key);
+    if (btn) {
+      btn.style.border      = '1.5px solid '+(hasActive?'#3b82f6':'#d1d5db');
+      btn.style.background  = hasActive ? '#eff6ff' : 'white';
+      btn.style.color       = hasActive ? '#1d4ed8' : '#374151';
+      btn.style.fontWeight  = hasActive ? '700' : '400';
     }
   }
 
-  // ── Apply current filter values ────────────────────────────
+  function _ssdRebuildPanel(key) {
+    var panel = document.getElementById('ssd-fpanel-'+key);
+    if (panel) panel.innerHTML = _buildPanelHTML(key);
+  }
+
+  // ── Global filter interaction functions ───────────────────
+  window._ssdToggleDropdown = function(key) {
+    var panel = document.getElementById('ssd-fpanel-'+key);
+    if (!panel) return;
+    var willOpen = panel.style.display === 'none';
+    // Close all
+    SSD_FILTER_DEFS.forEach(function(def) {
+      var p = document.getElementById('ssd-fpanel-'+def.key);
+      if (p) p.style.display = 'none';
+    });
+    if (willOpen) panel.style.display = 'block';
+  };
+
+  window._ssdToggleFilterVal = function(key, val) {
+    var arr = _ssdFilters[key] = _ssdFilters[key] || [];
+    var idx = arr.indexOf(val);
+    if (idx >= 0) arr.splice(idx, 1); else arr.push(val);
+    _ssdUpdateFilterBtn(key);
+    _ssdRebuildPanel(key);
+    window._ssdApplyFilters();
+  };
+
+  window._ssdSelectAllFilter = function(key) {
+    _ssdFilters[key] = (_ssdFilterOpts[key]||[]).map(function(o){ return o[0]; });
+    _ssdUpdateFilterBtn(key);
+    _ssdRebuildPanel(key);
+    window._ssdApplyFilters();
+  };
+
+  window._ssdClearOneFilter = function(key) {
+    _ssdFilters[key] = [];
+    _ssdUpdateFilterBtn(key);
+    _ssdRebuildPanel(key);
+    window._ssdApplyFilters();
+  };
+
+  // ── Apply current filter values (multi-select) ────────────
   window._ssdApplyFilters = function() {
-    var fCC     = (document.getElementById('ssd-f-cc')     || {}).value || '';
-    var fAE     = (document.getElementById('ssd-f-ae')     || {}).value || '';
-    var fGrade  = (document.getElementById('ssd-f-grade')  || {}).value || '';
-    var fPrice  = (document.getElementById('ssd-f-price')  || {}).value || '';
-    var fExpire = (document.getElementById('ssd-f-expire') || {}).value || '';
-    var fJob    = (document.getElementById('ssd-f-job')    || {}).value || '';
-    var fType   = (document.getElementById('ssd-f-type')   || {}).value || '';
-    var fHappy  = (document.getElementById('ssd-f-happy')  || {}).value || '';
-    var fRisk   = (document.getElementById('ssd-f-risk')   || {}).value || '';
+    var fCC     = _ssdFilters.cc     || [];
+    var fAE     = _ssdFilters.ae     || [];
+    var fGrade  = _ssdFilters.grade  || [];
+    var fPrice  = _ssdFilters.price  || [];
+    var fExpire = _ssdFilters.expire || [];
+    var fJob    = _ssdFilters.job    || [];
+    var fType   = _ssdFilters.type   || [];
+    var fHappy  = _ssdFilters.happy  || [];
+    var fRisk   = _ssdFilters.risk   || [];
 
     var filtered = _ssdAllRows.filter(function(r) {
-      // CC
-      if (fCC && (r.cc || '') !== fCC) return false;
-      // AE
-      if (fAE && (r.ae || '') !== fAE) return false;
-      // Grade
-      if (fGrade && (r.grade || '') !== fGrade) return false;
-      // Expire Month
-      if (fExpire && (r.expire_month || '') !== fExpire) return false;
-      // Price
-      var p = r.price || 0;
-      if (fPrice === '300k+'      && p < 300000) return false;
-      if (fPrice === '100k-299k'  && (p < 100000 || p >= 300000)) return false;
-      if (fPrice === '50k-99k'    && (p < 50000  || p >= 100000)) return false;
-      if (fPrice === 'lt50k'      && p >= 50000) return false;
-      // Job % — use hMap fallback
+      // CC (multi)
+      if (fCC.length && fCC.indexOf(r.cc||'') < 0) return false;
+      // AE (multi)
+      if (fAE.length && fAE.indexOf(r.ae||'') < 0) return false;
+      // Grade (multi)
+      if (fGrade.length && fGrade.indexOf(r.grade||'') < 0) return false;
+      // Expire Month (multi)
+      if (fExpire.length && fExpire.indexOf(r.expire_month||'') < 0) return false;
+      // Price (multi-range: each selected value is a range, pass if any range matches)
+      if (fPrice.length) {
+        var p = r.price || 0;
+        var priceOk = fPrice.some(function(fp) {
+          if (fp === '300k+')     return p >= 300000;
+          if (fp === '100k-299k') return p >= 100000 && p < 300000;
+          if (fp === '50k-99k')   return p >= 50000  && p < 100000;
+          if (fp === 'lt50k')     return p < 50000;
+          return false;
+        });
+        if (!priceOk) return false;
+      }
+      // Job % (multi-range)
       var _js = jobStats(r, _ssdHMap);
-      var jq = _js.quota;
-      var ju = _js.usage;
+      var jq = _js.quota, ju = _js.usage;
       var jp = (jq > 0 && jq !== 99999) ? (ju / jq * 100) : (jq === 99999 ? -1 : 0);
-      if (fJob === '0'    && !(jq > 0 && jq !== 99999 && jp === 0)) return false;
-      if (fJob === 'lt30' && !(jp > 0 && jp < 30)) return false;
-      if (fJob === '30-69'&& !(jp >= 30 && jp < 70)) return false;
-      if (fJob === '70+'  && !(jp >= 70)) return false;
-      if (fJob === 'unlim'&& jq !== 99999) return false;
-      // SSD Type
-      if (fType && ssdType(r, _ssdSelectedMonth, _ssdHMap) !== fType) return false;
-      // Happy Flag
+      if (fJob.length) {
+        var jobOk = fJob.some(function(fj) {
+          if (fj === '0')    return jq > 0 && jq !== 99999 && jp === 0;
+          if (fj === 'lt30') return jp > 0 && jp < 30;
+          if (fj === '30-69')return jp >= 30 && jp < 70;
+          if (fj === '70+')  return jp >= 70;
+          if (fj === 'unlim')return jq === 99999;
+          return false;
+        });
+        if (!jobOk) return false;
+      }
+      // SSD Type (multi)
+      if (fType.length && fType.indexOf(ssdType(r, _ssdSelectedMonth, _ssdHMap)) < 0) return false;
+      // Happy Flag (multi)
       var happy = (r.cc_happy_flag || '').trim() || 'ยังไม่รู้';
-      if (fHappy && happy !== fHappy) return false;
-      // Risk Level
+      if (fHappy.length && fHappy.indexOf(happy) < 0) return false;
+      // Risk Level (multi)
       var risk = (_ssdHMap[r.link] || {}).risk || 'Watch';
-      if (fRisk && risk !== fRisk) return false;
+      if (fRisk.length && fRisk.indexOf(risk) < 0) return false;
       return true;
     });
 
@@ -10662,10 +10733,13 @@ function buildRevenueRisk() {
 
   // ── Reset all filters ──────────────────────────────────────
   window._ssdResetFilters = function() {
-    ['ssd-f-cc','ssd-f-ae','ssd-f-grade','ssd-f-price','ssd-f-expire',
-     'ssd-f-job','ssd-f-type','ssd-f-happy','ssd-f-risk'].forEach(function(id) {
-      var el = document.getElementById(id);
-      if (el) el.value = '';
+    SSD_FILTER_DEFS.forEach(function(def) {
+      _ssdFilters[def.key] = [];
+    });
+    // Rebuild all buttons + panels
+    SSD_FILTER_DEFS.forEach(function(def) {
+      _ssdUpdateFilterBtn(def.key);
+      _ssdRebuildPanel(def.key);
     });
     window._ssdApplyFilters();
   };
@@ -10688,6 +10762,22 @@ function buildRevenueRisk() {
       _ssdSelectedMonth = months[0];
     }
     window._ssdSelectMonth(_ssdSelectedMonth);
+    // Close all dropdown panels when clicking outside
+    if (!window._ssdOutsideClickBound) {
+      window._ssdOutsideClickBound = true;
+      document.addEventListener('click', function(e) {
+        var inWrap = SSD_FILTER_DEFS.some(function(def) {
+          var w = document.getElementById('ssd-wrap-'+def.key);
+          return w && w.contains(e.target);
+        });
+        if (!inWrap) {
+          SSD_FILTER_DEFS.forEach(function(def) {
+            var p = document.getElementById('ssd-fpanel-'+def.key);
+            if (p) p.style.display = 'none';
+          });
+        }
+      });
+    }
   };
 
 })();
