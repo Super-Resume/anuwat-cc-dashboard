@@ -8759,15 +8759,12 @@ function fbOpenModal(link, company, currentData, sourceTab) {
   fbCurrentCompany = company;
   document.getElementById('fbCompanyName').textContent = company;
 
-  var saved = fbGetSaved(link);
-  // Only pre-fill from explicitly saved value — NOT from ccData default.
-  // Falling back to currentData.cc_happy_flag caused fbSave() to write the
-  // ccData default (e.g. "ยังไม่รู้") to Firebase on every save, even when
-  // the user never touched the Happy Flag field.
-  document.getElementById('fb_cc_happy_flag').value = (saved.cc_happy_flag || '');
-  document.getElementById('fb_pain_point').value = (saved.pain_point || currentData.pain_point || '');
-  document.getElementById('fb_note').value = (saved.note || '');
-  document.getElementById('fb_last_contact_date').value = (saved.last_contact_date || new Date().toISOString().split('T')[0]);
+  // Always start fresh — previous updates are visible in the Note/Log column,
+  // so the modal should be blank and ready for a new entry every time it opens.
+  document.getElementById('fb_cc_happy_flag').value = '';
+  document.getElementById('fb_pain_point').value = '';
+  document.getElementById('fb_note').value = '';
+  document.getElementById('fb_last_contact_date').value = new Date().toISOString().split('T')[0];
 
   document.getElementById('fbOverlay').classList.add('active');
 }
