@@ -6347,38 +6347,60 @@ function exportHealthCSV() {
   var data = healthFilteredData;
   if (data.length === 0) { alert('ไม่มีข้อมูลให้ Export'); return; }
   var BOM = '\uFEFF';
-  var headers = ['#','Risk','Risk Points','Risk Flags','Health Score (1-5)','บริษัท','Link','CC','AE','Grade','มูลค่า','Pkg End','Est.Remain (เดือน)','Job Quota','Job Used','Usage%','Avg Mo.Usage','Post 1M','Post 3M','Search%','Avg Apply Direct','Step ก้างปลา','Happy Flag','Branding','HRSay Potential','Yousay','Service Bookmark','Pain Point'];
+  var headers = [
+    '#','Risk','Risk Points','Risk Flags','Health Score',
+    'บริษัท','Link','CC','AE','Grade','มูลค่า',
+    'Pkg Start','Pkg End','Predict End','Est.Remain (เดือน)',
+    'Job Quota','Job Used','Usage%','Avg Mo.Usage',
+    'Post 1M','Post 3M','Search%',
+    'JobsDB','JobThai',
+    'จำนวน CC Service','Last CC Feedback',
+    'Happy Flag','Branding','HRSay Potential','Yousay',
+    'Segment','Service Bookmark',
+    'Latest Jobfair','Avg Apply Direct','Step ก้างปลา','Pain Point'
+  ];
   var csvRows = [headers.join(',')];
+  var kangplaNames = ['','Shortlist ผู้สมัคร','ส่งต่อเรซูเม่ให้พิจารณา','ลิสต์ต้องนัดสัมภาษณ์ / ไม่ผ่านพิจารณา','ปฏิทินสัมภาษณ์ / ยกเลิกนัด','ผ่านสัมภาษณ์/ ไม่ผ่านสัมภาษณ์/ ไม่มาสัมภาษณ์','รับเข้าทำงาน'];
+  var q = function(v) { return '"' + String(v || '').replace(/"/g, '""') + '"'; };
   data.forEach(function(d, i) {
+    var seg = (typeof calcSegment === 'function') ? calcSegment(d) : '';
     var row = [
       i + 1,
       d.risk || '',
       d.risk_pts || 0,
-      '"' + ((d.risk_flags || []).join(', ')).replace(/"/g, '""') + '"',
+      q((d.risk_flags || []).join(', ')),
       d.health_score || 0,
-      '"' + (d.company || '').replace(/"/g, '""') + '"',
+      q(d.company),
       d.link || '',
       d.cc || '',
       d.ae || '',
       d.grade || '',
       d.price || 0,
-      d.pkg_end ? d.pkg_end.substring(0,10) : '',
+      d.pkg_start ? d.pkg_start.substring(0,10) : '',
+      d.pkg_end   ? d.pkg_end.substring(0,10)   : '',
+      d.predict_end || '',
       d.est_remain > 0 ? d.est_remain.toFixed(1) : '',
       d.job_quota === 99999 ? 'Unlimited' : (d.job_quota || 0),
       d.job_usage || 0,
-      d.job_quota === 99999 ? 'Unlimited' : (d.usage_pct || 0).toFixed(0),
+      d.job_quota === 99999 ? 'Unlimited' : (d.usage_pct || 0).toFixed(0) + '%',
       d.avg_month_usage > 0 ? d.avg_month_usage.toFixed(1) : '',
-      d.db1m || 0,
-      d.db3m || 0,
-      (d.search_pct || 0).toFixed(0),
-      d.avg_apply_direct > 0 ? d.avg_apply_direct.toFixed(1) : '',
-      d.kangpla_step > 0 ? ('S' + d.kangpla_step + ' ' + ['','Shortlist ผู้สมัคร','ส่งต่อเรซูเม่ให้พิจารณา','ลิสต์ต้องนัดสัมภาษณ์ / ไม่ผ่านพิจารณา','ปฏิทินสัมภาษณ์ / ยกเลิกนัด','ผ่านสัมภาษณ์/ ไม่ผ่านสัมภาษณ์/ ไม่มาสัมภาษณ์','รับเข้าทำงาน'][d.kangpla_step]) : '',
+      d.db1m != null ? d.db1m : 0,
+      d.db3m != null ? d.db3m : 0,
+      (d.search_pct || 0).toFixed(0) + '%',
+      d.jobsdb != null ? d.jobsdb : '',
+      d.jobthai != null ? d.jobthai : '',
+      d.cc_service_times || 0,
+      d.last_fb_cc ? d.last_fb_cc.substring(0,10) : '',
       d.happy_flag || '',
       d.branding_status || '',
       d.hrsay_potential || '',
       d.yousay_score > 0 ? d.yousay_score : '',
+      q(seg),
       d.bookmark_count || 0,
-      '"' + (d.pain_point || '').replace(/"/g, '""') + '"'
+      q(d.latest_jobfair),
+      d.avg_apply_direct > 0 ? d.avg_apply_direct.toFixed(1) : '',
+      d.kangpla_step > 0 ? ('S' + d.kangpla_step + ' ' + (kangplaNames[d.kangpla_step] || '')) : '',
+      q(d.pain_point)
     ];
     csvRows.push(row.join(','));
   });
