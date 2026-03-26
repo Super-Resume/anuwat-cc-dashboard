@@ -2031,8 +2031,6 @@
               <th class="h-sortable" data-hcol="job_usage" onclick="setHealthSort('job_usage')" style="cursor:pointer;user-select:none;text-align:center;">Used <span id="hsort-job_usage">↕</span></th>
               <th class="h-sortable" data-hcol="usage_pct" onclick="setHealthSort('usage_pct')" style="cursor:pointer;user-select:none;text-align:center;">Usage% <span id="hsort-usage_pct">↕</span></th>
               <th class="h-sortable" data-hcol="avg_month_usage" onclick="setHealthSort('avg_month_usage')" style="cursor:pointer;user-select:none;text-align:center;">Avg Mo.<br>Usage <span id="hsort-avg_month_usage">↕</span></th>
-              <th class="h-sortable" data-hcol="db1m" onclick="setHealthSort('db1m')" style="cursor:pointer;user-select:none;text-align:center;">Post 1M <span id="hsort-db1m">↕</span></th>
-              <th class="h-sortable" data-hcol="db3m" onclick="setHealthSort('db3m')" style="cursor:pointer;user-select:none;text-align:center;">Post 3M <span id="hsort-db3m">↕</span></th>
               <th class="h-sortable" data-hcol="search_pct" onclick="setHealthSort('search_pct')" style="cursor:pointer;user-select:none;text-align:center;">Search% <span id="hsort-search_pct">↕</span></th>
               <th class="h-sortable" data-hcol="jobsdb" onclick="setHealthSort('jobsdb')" style="cursor:pointer;user-select:none;text-align:center;">JobsDB <span id="hsort-jobsdb">↕</span></th>
               <th class="h-sortable" data-hcol="jobthai" onclick="setHealthSort('jobthai')" style="cursor:pointer;user-select:none;text-align:center;">JobThai <span id="hsort-jobthai">↕</span></th>
@@ -2042,6 +2040,7 @@
               <th style="text-align:center;">Branding</th>
               <th style="text-align:center;">HRSay Potential</th>
               <th class="h-sortable" data-hcol="yousay_score" onclick="setHealthSort('yousay_score')" style="cursor:pointer;user-select:none;text-align:center;">Yousay <span id="hsort-yousay_score">↕</span></th>
+              <th class="h-sortable" data-hcol="latest_jobfair" onclick="setHealthSort('latest_jobfair')" style="cursor:pointer;user-select:none;text-align:center;white-space:nowrap;">Latest Jobfair <span id="hsort-latest_jobfair">↕</span></th>
               <th class="h-sortable" data-hcol="segment" onclick="setHealthSort('segment')" style="cursor:pointer;user-select:none;text-align:center;">Segment <span id="hsort-segment">↕</span></th>
               <th class="h-sortable" data-hcol="bookmark_count" onclick="setHealthSort('bookmark_count')" style="cursor:pointer;user-select:none;text-align:center;">Service<br>Bookmark <span id="hsort-bookmark_count">↕</span></th>
               <th style="text-align:center;">Action</th>
@@ -6254,8 +6253,6 @@ function renderHealthTable() {
       <td style="text-align:center;">${d.job_usage}</td>
       <td style="text-align:center; font-weight:700; color:${usageColor};">${isUnlimited ? '<span style="font-size:11px; color:#6b7280;">Unlimited</span>' : d.usage_pct + '%'}</td>
       <td style="text-align:center; font-weight:600; color:${d.avg_month_usage > 0 ? '#0ea5e9' : '#9ca3af'};">${d.avg_month_usage > 0 ? d.avg_month_usage.toFixed(1) : '-'}</td>
-      <td style="text-align:center; ${d.job_quota > 0 && d.db1m === 0 ? 'color:#ef4444;' : ''}">${d.db1m}</td>
-      <td style="text-align:center; ${d.job_quota > 0 && d.db3m === 0 ? 'color:#ef4444;' : ''}">${d.db3m}</td>
       <td style="text-align:center; color:${d.search_quota > 0 && d.search_pct === 0 ? '#ef4444' : d.search_quota === 0 ? '#9ca3af' : '#22c55e'};">${d.search_quota === 0 ? '-' : d.search_pct + '%'}</td>
       <td style="text-align:center; font-weight:600; color:${d.jobsdb != null ? '#1d4ed8' : '#9ca3af'};">${d.jobsdb != null ? d.jobsdb : '-'}</td>
       <td style="text-align:center; font-weight:600; color:${d.jobthai != null ? '#0891b2' : '#9ca3af'};">${d.jobthai != null ? d.jobthai : '-'}</td>
@@ -6278,6 +6275,11 @@ function renderHealthTable() {
         d.hrsay_potential === 'received' ? '#22c55e' : d.hrsay_potential === 'interesting' ? '#f59e0b' : d.hrsay_potential === 'failed' ? '#ef4444' : '#9ca3af'
       }; font-weight:600;">${d.hrsay_potential || '-'}</td>
       <td style="text-align:center; font-size:12px;">${d.yousay_score > 0 ? '⭐' + d.yousay_score : '-'}</td>
+      <td style="text-align:center; font-size:11px;">${(function(){
+        var jf = d.latest_jobfair || '';
+        if (!jf) return '<span style="color:#d1d5db;">-</span>';
+        return '<span style="display:inline-block;padding:2px 8px;border-radius:8px;font-size:11px;font-weight:600;white-space:nowrap;background:#ede9fe;color:#6d28d9;">' + jf + '</span>';
+      })()}</td>
       <td style="text-align:center;">${(function(){
         var seg = calcSegment(d);
         var bgColor = seg === '1 Greeting' ? '#dcfce7' : seg === '2 BeforeHalfway' ? '#dbeafe' : seg === '3 Halfway / 40%<=Job<59%' ? '#fef9c3' : seg === '4 BeforeSSD2-3m' ? '#ffedd5' : seg === '5 BeforeSSD1m / 60%<=Job<70%' ? '#fee2e2' : seg === '6 SSD / 70%<=Job<99%' ? '#fca5a5' : seg === '7 Expired / Job=100%' ? '#1f2937' : seg === '9 PkgNotYetStart' ? '#f5f3ff' : '#f3f4f6';
@@ -6352,12 +6354,12 @@ function exportHealthCSV() {
     'บริษัท','Link','CC','AE','Grade','มูลค่า',
     'Pkg Start','Pkg End','Predict End','Est.Remain (เดือน)',
     'Job Quota','Job Used','Usage%','Avg Mo.Usage',
-    'Post 1M','Post 3M','Search%',
+    'Search%',
     'JobsDB','JobThai',
     'จำนวน CC Service','Last CC Feedback',
     'Happy Flag','Branding','HRSay Potential','Yousay',
-    'Segment','Service Bookmark',
-    'Latest Jobfair','Avg Apply Direct','Step ก้างปลา','Pain Point'
+    'Latest Jobfair','Segment','Service Bookmark',
+    'Avg Apply Direct','Step ก้างปลา','Pain Point'
   ];
   var csvRows = [headers.join(',')];
   var kangplaNames = ['','Shortlist ผู้สมัคร','ส่งต่อเรซูเม่ให้พิจารณา','ลิสต์ต้องนัดสัมภาษณ์ / ไม่ผ่านพิจารณา','ปฏิทินสัมภาษณ์ / ยกเลิกนัด','ผ่านสัมภาษณ์/ ไม่ผ่านสัมภาษณ์/ ไม่มาสัมภาษณ์','รับเข้าทำงาน'];
@@ -6384,10 +6386,8 @@ function exportHealthCSV() {
       d.job_usage || 0,
       d.job_quota === 99999 ? 'Unlimited' : (d.usage_pct || 0).toFixed(0) + '%',
       d.avg_month_usage > 0 ? d.avg_month_usage.toFixed(1) : '',
-      d.db1m != null ? d.db1m : 0,
-      d.db3m != null ? d.db3m : 0,
       (d.search_pct || 0).toFixed(0) + '%',
-      d.jobsdb != null ? d.jobsdb : '',
+      d.jobsdb  != null ? d.jobsdb  : '',
       d.jobthai != null ? d.jobthai : '',
       d.cc_service_times || 0,
       d.last_fb_cc ? d.last_fb_cc.substring(0,10) : '',
@@ -6395,9 +6395,9 @@ function exportHealthCSV() {
       d.branding_status || '',
       d.hrsay_potential || '',
       d.yousay_score > 0 ? d.yousay_score : '',
+      q(d.latest_jobfair),
       q(seg),
       d.bookmark_count || 0,
-      q(d.latest_jobfair),
       d.avg_apply_direct > 0 ? d.avg_apply_direct.toFixed(1) : '',
       d.kangpla_step > 0 ? ('S' + d.kangpla_step + ' ' + (kangplaNames[d.kangpla_step] || '')) : '',
       q(d.pain_point)
