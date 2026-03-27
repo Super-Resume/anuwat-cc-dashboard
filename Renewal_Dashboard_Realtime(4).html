@@ -6292,21 +6292,13 @@ function renderHealthTable() {
         return '<span style="display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;background:#dbeafe;color:#1d4ed8;">🔖 ' + bm + '</span>';
       })()}</td>
       <td style="text-align:center;"><button class="fb-btn fb-btn-sm" data-src="health" data-link="${d.link || ''}">อัพเดต</button></td>
-      ${(function(){
-        var latest = (typeof fbGetLatestLog === 'function') ? fbGetLatestLog(d.company) : null;
-        var note = (latest && latest.note) || '';
-        var at   = (latest && latest.at)   || '';
-        var noteCell = (note || at)
-            ? (at ? '<div style="font-size:10px;color:#6b7280;font-weight:600;margin-bottom:3px;">🕐 ' + at + '</div>' : '')
-              + (note ? '<span style="font-size:11px;color:#374151;">' + note + '</span>' : '')
-            : '<span style="color:#d1d5db;font-size:11px;">-</span>';
-        return '<td style="min-width:160px;max-width:220px;white-space:normal;word-break:break-word;vertical-align:middle;padding:6px 8px;">' + noteCell + '</td>';
-      })()}
+      <td class="fb-note-cell" data-company="${(d.company||'').replace(/"/g,'&quot;')}" style="min-width:160px;max-width:220px;white-space:normal;word-break:break-word;vertical-align:middle;padding:6px 8px;"><span style="color:#d1d5db;font-size:11px;">-</span></td>
     `;
     row.setAttribute('data-link', d.link || '');
+    row.setAttribute('data-company', d.company || '');
     tbody.appendChild(row);
   });
-  // Re-apply saved badges after every render
+  // Re-apply saved badges and note content after every render
   if (typeof fbRemarkAllRows === 'function') fbRemarkAllRows();
 }
 
@@ -9139,11 +9131,10 @@ function fbMarkRow(link, by, at) {
 
 function fbRemarkAllRows() {
   // Drive badges from fbLogStore (latest non-deleted entry per company)
-  // Falls back to fbStore if no log entries exist for a company
   document.querySelectorAll('tr[data-company]').forEach(function(row) {
     var company = row.getAttribute('data-company');
-    var link = row.getAttribute('data-link') || '';
     var latest = fbGetLatestLog(company);
+    // 1. Update the action-column badge (all tabs)
     var existing = row.querySelector('.fb-saved-badge');
     if (latest) {
       if (!existing) {
@@ -9156,8 +9147,22 @@ function fbRemarkAllRows() {
       }
       if (existing) existing.textContent = '✓ ' + (latest.by || '') + ' ' + (latest.at || '');
     } else {
-      // No log entry — remove badge if present
       if (existing) existing.remove();
+    }
+  });
+
+  // 2. Update Note cells in the health table (Tab 5) — these are static <td> placeholders
+  document.querySelectorAll('td.fb-note-cell[data-company]').forEach(function(cell) {
+    var company = cell.getAttribute('data-company');
+    var latest = (typeof fbGetLatestLog === 'function') ? fbGetLatestLog(company) : null;
+    var note = (latest && latest.note) || '';
+    var at   = (latest && latest.at)   || '';
+    if (note || at) {
+      cell.innerHTML =
+        (at   ? '<div style="font-size:10px;color:#6b7280;font-weight:600;margin-bottom:3px;">🕐 ' + at + '</div>' : '') +
+        (note ? '<span style="font-size:11px;color:#374151;">' + note + '</span>' : '');
+    } else {
+      cell.innerHTML = '<span style="color:#d1d5db;font-size:11px;">-</span>';
     }
   });
 }
