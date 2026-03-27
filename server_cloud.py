@@ -1252,6 +1252,27 @@ class FeedbackLogHandler(tornado.web.RequestHandler):
         self.write(json.dumps(log, ensure_ascii=False))
 
 
+class FeedbackByIdHandler(tornado.web.RequestHandler):
+    """Return note (and metadata) for a single company identified by id_emp."""
+    def set_default_headers(self):
+        self.set_header('Access-Control-Allow-Origin', '*')
+        self.set_header('Content-Type', 'application/json')
+
+    def get(self, id_emp):
+        company_link = f"https://aecall.superresume.com/ae/comse?id_emp={id_emp}"
+        all_fb = get_all_feedback()
+        fb = all_fb.get(company_link, {})
+        note_data = fb.get('note', {})
+        result = {
+            'id': id_emp,
+            'company_link': company_link,
+            'note': note_data.get('value', '') if note_data else '',
+            'updated_by': note_data.get('updated_by', '') if note_data else '',
+            'updated_at': note_data.get('updated_at', '') if note_data else ''
+        }
+        self.write(json.dumps(result, ensure_ascii=False))
+
+
 class WebSocketHandler(tornado.websocket.WebSocketHandler):
     def check_origin(self, origin):
         return True
@@ -1276,6 +1297,7 @@ def make_app():
         (r"/", DashboardHandler),
         (r"/admin", AdminHandler),
         (r"/ws", WebSocketHandler),
+        (r"/feedback/(\w+)", FeedbackByIdHandler),
         (r"/api/feedback", FeedbackAPIHandler),
         (r"/api/feedback/log", FeedbackLogHandler),
         (r"/api/upload-csv", CSVUploadHandler),
