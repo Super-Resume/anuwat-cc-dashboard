@@ -9179,11 +9179,29 @@ function fetchHealthNotesFromAPI() {
         return r.json();
       })
       .then(function(data) {
+        // Note cell
         var feedback = (data.feedback || '').trim();
         if (feedback) {
           cell.innerHTML = '<span style="font-size:11px;color:#374151;white-space:pre-wrap;">' + feedback + '</span>';
         } else {
           cell.innerHTML = '<span style="color:#d1d5db;font-size:11px;">-</span>';
+        }
+        // Action badge — show createFbDate only if no local fbLogStore badge exists
+        var createFbDate = (data.createFbDate || '').trim();
+        if (createFbDate) {
+          var row = cell.closest('tr');
+          if (row) {
+            var existing = row.querySelector('.fb-saved-badge');
+            if (!existing) {
+              var btn = row.querySelector('.fb-btn');
+              if (btn) {
+                var badge = document.createElement('span');
+                badge.className = 'fb-saved-badge';
+                badge.textContent = '✓ ' + createFbDate;
+                btn.parentNode.insertBefore(badge, btn.nextSibling);
+              }
+            }
+          }
         }
       })
       .catch(function() {
