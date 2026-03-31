@@ -1,5 +1,5 @@
 {
-     "rewrites": [
-       { "source": "/(.*)", "destination": "/Renewal_Dashboard_Realtime(4).html" }
-     ]
-   }
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/Renewal_Dashboard.html" }
+  ]
+}
