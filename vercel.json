@@ -1,4 +1,8 @@
 {
+  "version": 2,
+  "framework": null,
+  "buildCommand": "",
+  "outputDirectory": ".",
   "rewrites": [
     { "source": "/(.*)", "destination": "/Renewal_Dashboard.html" }
   ]
